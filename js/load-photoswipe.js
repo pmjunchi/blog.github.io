@@ -1,5 +1,5 @@
 /*
-Put this file in /static/js/load-photoswipe.js
+Put this file in /js/load-photoswipe.js
 Documentation and licence at https://github.com/liwenyip/hugo-easy-gallery/
 */
 
@@ -20,7 +20,7 @@ $( document ).ready(function() {
   $('.post-content p > img, figure').each(function () {
     var $this = $(this);
     var $a, $img, $src, $title, $msrc;
-    if ($this.attr('class') == 'no-photoswipe') return true; // ignore any figures where class="no-photoswipe"
+    if ($this.hasClass('no-photoswipe')) return true; // ignore any figures where class="no-photoswipe"
 
     // get image properties,
     if ($this[0].tagName === 'IMG') {
