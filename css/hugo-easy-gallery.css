@@ -59,7 +59,7 @@ Documentation and licence at https://github.com/liwenyip/hugo-easy-gallery/
 
 figure {
     position: relative;
-    /* purely to allow absolution positioning of figcaption */
+    /* purely to allow absolute positioning of figcaption */
     overflow: hidden;
 }
 
