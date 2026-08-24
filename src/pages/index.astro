@@ -3,43 +3,39 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base>
-  <section class="hero page-shell">
-    <div class="hero-copy">
-      <h1>把问题想清楚，<em>把产品做出来。</em></h1>
-      <p class="hero-intro">
-        我是吴俊驰，一名产品经理。这里记录产品、AI 与长期成长。
+  <section class="intro page-shell">
+    <div class="intro-copy">
+      <p class="intro-kicker">产品经理 · AI 实践者</p>
+      <h1>记录产品、AI，<em>和一个人如何持续变好。</em></h1>
+      <p class="intro-lede">
+        我是吴俊驰。这里不追逐每一个热点，只记录那些值得反复想清楚、亲手做出来，再交给时间验证的事情。
       </p>
-      <div class="hero-actions">
-        <a class="button primary" href="/writing/build-the-best-product/">阅读代表作 <span aria-hidden="true">→</span></a>
-        <a class="button quiet" href="/about/">了解我</a>
+      <div class="intro-actions">
+        <a class="button primary" href="/writing/">开始阅读 <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/about/">关于我</a>
+        <a class="text-link" href="https://github.com/pmjunchi" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <figure class="hero-card">
+    <figure class="intro-image">
       <img src="/workspace.jpg" alt="在桌面上记录产品思考" loading="eager" />
-      <figcaption class="hero-card-copy">
-        <h2>如何把 AI 放进真实工作流？</h2>
-        <p>从“能不能做”走向“值得不值得做”，记录产品判断，也记录实践过程。</p>
-      </figcaption>
-      <div class="focus-list">
-        <p>产品判断</p>
-        <p>AI 工作流</p>
-        <p>长期写作</p>
-      </div>
+      <figcaption><span>现在在想</span>如何把 AI 放进真实工作流？</figcaption>
     </figure>
   </section>
 
   <section class="manifesto page-shell">
-    <blockquote>
-      “打造只有你能打造的产品。”
-    </blockquote>
+    <div>
+      <p class="section-label">长期命题</p>
+      <blockquote>“打造只有你能打造的产品。”</blockquote>
+    </div>
     <p>
-      好产品不只是满足需求。它还要尊重规律、提供确定性，并带着创造者独有的经验与判断。这个博客，就是我对这条命题的长期回答。
+      好产品不只是满足需求。它还要尊重规律、提供确定性，并带着创造者独有的经验与判断。
     </p>
   </section>
 
   <section class="latest page-shell">
     <div class="section-heading">
       <div>
+        <p class="section-label">Latest writing</p>
         <h2>把一次思考，写成一条路。</h2>
       </div>
       <a href="/writing/">查看全部 <span aria-hidden="true">→</span></a>
@@ -50,29 +46,33 @@ import Base from "../layouts/Base.astro";
         <h3>打造最好的产品</h3>
         <p>从 2019 年的一句话开始，经过十四次认知迭代，重新回答什么是好产品，以及如何打造只有你能打造的产品。</p>
       </div>
-      <div class="article-date">2023.08.24 <span aria-hidden="true">↗</span></div>
+      <div class="article-date"><span>2023.08.24</span><span aria-hidden="true">↗</span></div>
     </a>
   </section>
 
   <section class="topics page-shell">
-    <div class="topic-grid">
-      <article class="topic-feature">
-        <span>PRODUCT</span>
-        <h3>产品不是功能集合</h3>
-        <p>从真实问题出发，连接用户价值、商业结果与长期演化。</p>
-      </article>
-      <div class="topic-stack">
-        <article>
-          <span>AI</span>
-          <h3>新工具如何改变工作</h3>
-          <p>关注 AI 从能力展示走向真实流程，以及人与智能体的协作边界。</p>
-        </article>
-        <article>
-          <span>GROWTH</span>
-          <h3>把自己当作长期产品</h3>
-          <p>阅读、写作、健身与实践，构成一个人可以持续迭代的系统。</p>
-        </article>
+    <div class="section-heading">
+      <div>
+        <p class="section-label">Topics</p>
+        <h2>我反复回到的三个问题。</h2>
       </div>
+    </div>
+    <div class="topic-list">
+      <article>
+        <span>01</span>
+        <div><h3>产品不是功能集合</h3><p>从真实问题出发，连接用户价值、商业结果与长期演化。</p></div>
+        <b aria-hidden="true">↗</b>
+      </article>
+      <article>
+        <span>02</span>
+        <div><h3>新工具如何改变工作</h3><p>关注 AI 从能力展示走向真实流程，以及人与智能体的协作边界。</p></div>
+        <b aria-hidden="true">↗</b>
+      </article>
+      <article>
+        <span>03</span>
+        <div><h3>把自己当作长期产品</h3><p>阅读、写作、健身与实践，构成一个人可以持续迭代的系统。</p></div>
+        <b aria-hidden="true">↗</b>
+      </article>
     </div>
   </section>
 </Base>
