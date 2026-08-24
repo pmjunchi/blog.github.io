@@ -884,12 +884,7 @@ p {
   font-weight: 800;
   letter-spacing: -0.075em;
   line-height: 1.08;
-}
-
-.intro h1 em {
-  display: block;
-  color: var(--accent);
-  font-style: normal;
+  white-space: nowrap;
 }
 
 .intro-lede {
@@ -951,8 +946,8 @@ p {
 
 .manifesto {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-  gap: clamp(28px, 7vw, 104px);
+  grid-template-columns: 1fr;
+  gap: 22px;
   padding: 48px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -982,11 +977,14 @@ p {
 }
 
 .manifesto > p:last-child {
-  align-self: end;
-  max-width: 460px;
+  max-width: none;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.85;
+}
+
+.page-intro h1 {
+  white-space: nowrap;
 }
 
 .latest,
@@ -1113,6 +1111,11 @@ p {
 @media (max-width: 600px) {
   .intro h1 {
     font-size: clamp(42px, 13vw, 62px);
+    white-space: normal;
+  }
+
+  .page-intro h1 {
+    white-space: normal;
   }
 
   .intro-actions {
