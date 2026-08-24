@@ -162,6 +162,7 @@ p {
 }
 
 .hero h1 em {
+  display: block;
   color: var(--accent);
   font-style: normal;
 }
@@ -209,50 +210,31 @@ p {
 }
 
 .hero-card {
+  margin: 0;
+  overflow: hidden;
   min-height: 410px;
-  padding: 28px;
   border-radius: 18px;
   background: var(--dark);
   color: #f4f1e9;
   box-shadow: 0 24px 50px rgba(23, 32, 51, 0.18);
 }
 
-.hero-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.issue {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-}
-
-.hero-card-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #60a5fa;
-  box-shadow: 0 0 0 7px rgba(96, 165, 250, 0.16);
+.hero-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
 }
 
 .hero-card-copy {
-  padding: 72px 0 64px;
-}
-
-.hero-card-label {
-  color: #93c5fd;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  padding: 28px 28px 24px;
 }
 
 .hero-card-copy h2 {
   max-width: 310px;
-  margin: 16px 0;
+  margin: 0 0 14px;
   font-family: var(--sans);
-  font-size: clamp(30px, 3vw, 44px);
+  font-size: clamp(28px, 3vw, 40px);
   letter-spacing: -0.05em;
   line-height: 1.15;
 }
@@ -264,6 +246,7 @@ p {
 }
 
 .focus-list {
+  margin: 0 28px 26px;
   border-top: 1px solid #3b465b;
 }
 
@@ -274,15 +257,10 @@ p {
   font-size: 13px;
 }
 
-.focus-list span {
-  color: #93c5fd;
-  font-family: var(--mono);
-}
-
 .manifesto {
   display: grid;
-  grid-template-columns: 0.55fr 1.45fr;
-  gap: 38px 70px;
+  grid-template-columns: 1fr;
+  gap: 28px;
   padding: 72px 0;
   border: 1px solid #bfdbfe;
   border-radius: 16px;
@@ -290,7 +268,7 @@ p {
 }
 
 .manifesto blockquote {
-  grid-column: 2;
+  grid-column: 1;
   margin: 0;
   font-family: var(--sans);
   font-size: clamp(32px, 4.5vw, 60px);
@@ -300,7 +278,7 @@ p {
 }
 
 .manifesto > p:last-child {
-  grid-column: 2;
+  grid-column: 1;
   max-width: 760px;
   color: #475467;
   font-size: 16px;
@@ -338,7 +316,7 @@ p {
 
 .article-card {
   display: grid;
-  grid-template-columns: 80px minmax(0, 1fr) 160px;
+  grid-template-columns: minmax(0, 1fr) 160px;
   gap: 32px;
   align-items: start;
   padding: 34px 28px;
@@ -356,7 +334,6 @@ p {
   transform: translateY(-3px);
 }
 
-.article-number,
 .article-date {
   font-family: var(--mono);
   font-size: 12px;
@@ -369,7 +346,7 @@ p {
   letter-spacing: -0.055em;
 }
 
-.article-card > div:nth-child(2) > p:last-child {
+.article-card > div:first-child > p:last-child {
   max-width: 700px;
   color: var(--muted);
   line-height: 1.8;
@@ -386,17 +363,28 @@ p {
 
 .topic-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 14px;
-  margin-top: 42px;
 }
 
 .topic-grid article {
-  min-height: 230px;
+  min-height: 180px;
   padding: 30px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
+}
+
+.topic-feature {
+  display: flex;
+  min-height: 374px !important;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.topic-stack {
+  display: grid;
+  gap: 14px;
 }
 
 .topic-grid span {
@@ -533,19 +521,13 @@ p {
 
 .principles li {
   display: grid;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: 1fr;
   padding: 34px 0;
   border-top: 1px solid var(--line);
 }
 
 .principles li:last-child {
   border-bottom: 1px solid var(--line);
-}
-
-.principles li > span {
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 12px;
 }
 
 .principles h2 {
@@ -683,8 +665,9 @@ p {
 
 .prose blockquote {
   padding: 20px 26px;
-  border-left: 4px solid var(--accent);
-  background: rgba(230, 74, 46, 0.07);
+  border: 1px solid var(--accent-soft);
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.07);
   font-family: var(--serif);
   font-size: 20px;
   font-weight: 700;
@@ -731,7 +714,7 @@ p {
   .hero {
     min-height: auto;
     grid-template-columns: 1fr;
-    padding-block: 76px 100px;
+    padding-block: 56px 72px;
   }
 
   .hero-card {
@@ -755,6 +738,10 @@ p {
 
   .topic-grid article {
     min-height: 220px;
+  }
+
+  .topic-feature {
+    min-height: 260px !important;
   }
 
   .about-hero {
@@ -800,7 +787,7 @@ p {
   }
 
   .hero-card {
-    min-height: 400px;
+    min-height: auto;
     box-shadow: 0 18px 34px rgba(23, 32, 51, 0.16);
   }
 
@@ -816,12 +803,12 @@ p {
   }
 
   .article-card {
-    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-columns: 1fr;
     gap: 16px;
   }
 
   .article-date {
-    grid-column: 2;
+    grid-column: 1;
   }
 
   .site-footer {
@@ -836,10 +823,6 @@ p {
 
   .writing-row time {
     grid-column: 1 / -1;
-  }
-
-  .principles li {
-    grid-template-columns: 54px 1fr;
   }
 
   .article-shell {
