@@ -15,13 +15,20 @@ import Base from "../layouts/Base.astro";
         <a class="button quiet" href="/about/">了解我</a>
       </div>
     </div>
-    <aside class="hero-card" aria-label="当前关注">
-      <span class="issue">ISSUE 01 / 持续更新</span>
-      <div class="orbit-mark" aria-hidden="true"><b>14</b><small>次迭代</small></div>
+    <aside class="hero-card" aria-label="现在关注">
+      <div class="hero-card-top">
+        <span class="issue">NOW / 2026</span>
+        <span class="hero-card-dot" aria-hidden="true"></span>
+      </div>
+      <div class="hero-card-copy">
+        <p class="hero-card-label">正在思考</p>
+        <h2>如何把 AI<br />放进真实工作流？</h2>
+        <p>从“能不能做”走向“值得不值得做”，记录产品判断，也记录实践过程。</p>
+      </div>
       <div class="focus-list">
-        <p><span>01</span> 产品与商业</p>
-        <p><span>02</span> AI 与新工具</p>
-        <p><span>03</span> 个体长期成长</p>
+        <p><span>01</span> 产品判断</p>
+        <p><span>02</span> AI 工作流</p>
+        <p><span>03</span> 长期写作</p>
       </div>
     </aside>
   </section>
@@ -39,7 +46,7 @@ import Base from "../layouts/Base.astro";
   <section class="latest page-shell">
     <div class="section-heading">
       <div>
-        <p class="section-label">最近写作</p>
+        <p class="section-label">精选文章</p>
         <h2>把一次思考，写成一条路。</h2>
       </div>
       <a href="/writing/">查看全部 <span aria-hidden="true">→</span></a>

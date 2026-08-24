@@ -1,11 +1,12 @@
 :root {
-  --paper: #f3f0e8;
-  --ink: #171713;
-  --muted: #67665e;
-  --line: #c9c5ba;
-  --accent: #e64a2e;
-  --accent-soft: #f5c8bb;
-  --dark: #1d201d;
+  --paper: #f8fafc;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #667085;
+  --line: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --dark: #172033;
   --serif: "Songti SC", "STSong", "SimSun", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -26,16 +27,6 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   text-rendering: optimizeLegibility;
-}
-
-body::before {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  background-image: linear-gradient(rgba(23, 23, 19, 0.025) 1px, transparent 1px);
-  background-size: 100% 8px;
-  content: "";
-  pointer-events: none;
 }
 
 a {
@@ -89,7 +80,8 @@ p {
 }
 
 .wordmark > span {
-  padding: 6px 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
   background: var(--ink);
   color: var(--paper);
   font-family: var(--mono);
@@ -100,7 +92,7 @@ p {
 .wordmark small {
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
 }
 
 .site-header nav {
@@ -149,11 +141,11 @@ p {
 
 .hero {
   display: grid;
-  min-height: 680px;
-  grid-template-columns: minmax(0, 1.55fr) minmax(310px, 0.72fr);
-  gap: clamp(54px, 8vw, 118px);
+  min-height: 610px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+  gap: clamp(54px, 7vw, 96px);
   align-items: center;
-  padding-block: clamp(72px, 10vw, 138px);
+  padding-block: clamp(64px, 8vw, 104px);
 }
 
 .hero h1,
@@ -161,12 +153,12 @@ p {
 .about-hero h1,
 .not-found h1 {
   max-width: 900px;
-  margin: 24px 0 28px;
-  font-family: var(--serif);
-  font-size: clamp(52px, 7.4vw, 106px);
-  font-weight: 900;
-  letter-spacing: -0.075em;
-  line-height: 1.06;
+  margin: 20px 0 24px;
+  font-family: var(--sans);
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
 }
 
 .hero h1 em {
@@ -175,10 +167,10 @@ p {
 }
 
 .hero-intro {
-  max-width: 690px;
-  color: #45453f;
-  font-size: clamp(17px, 1.7vw, 21px);
-  line-height: 1.9;
+  max-width: 610px;
+  color: #475467;
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.85;
 }
 
 .hero-actions {
@@ -195,6 +187,7 @@ p {
   gap: 22px;
   padding: 0 21px;
   border: 1px solid var(--ink);
+  border-radius: 7px;
   font-size: 14px;
   font-weight: 700;
   transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
@@ -202,8 +195,8 @@ p {
 
 .button:hover,
 .button:focus-visible {
-  transform: translate(-3px, -3px);
-  box-shadow: 4px 4px 0 var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.16);
 }
 
 .button.primary {
@@ -216,32 +209,18 @@ p {
 }
 
 .hero-card {
-  position: relative;
-  min-height: 454px;
-  padding: 24px;
+  min-height: 410px;
+  padding: 28px;
+  border-radius: 18px;
   background: var(--dark);
   color: #f4f1e9;
-  box-shadow: 14px 14px 0 var(--accent-soft);
-  transform: rotate(1.5deg);
+  box-shadow: 0 24px 50px rgba(23, 32, 51, 0.18);
 }
 
-.hero-card::before,
-.hero-card::after {
-  position: absolute;
-  border: 1px solid #4a4d47;
-  border-radius: 50%;
-  content: "";
-}
-
-.hero-card::before {
-  inset: 70px 35px 112px;
-}
-
-.hero-card::after {
-  top: 116px;
-  right: 78px;
-  bottom: 155px;
-  left: 80px;
+.hero-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .issue {
@@ -250,40 +229,42 @@ p {
   letter-spacing: 0.12em;
 }
 
-.orbit-mark {
-  position: absolute;
-  z-index: 1;
-  top: 142px;
-  left: 50%;
-  display: flex;
-  width: 128px;
-  height: 128px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+.hero-card-dot {
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--accent);
-  transform: translateX(-50%) rotate(-7deg);
+  background: #60a5fa;
+  box-shadow: 0 0 0 7px rgba(96, 165, 250, 0.16);
 }
 
-.orbit-mark b {
-  font-family: var(--serif);
-  font-size: 52px;
-  line-height: 0.9;
+.hero-card-copy {
+  padding: 72px 0 64px;
 }
 
-.orbit-mark small {
-  margin-top: 8px;
-  font-size: 11px;
-  letter-spacing: 0.2em;
+.hero-card-label {
+  color: #93c5fd;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.hero-card-copy h2 {
+  max-width: 310px;
+  margin: 16px 0;
+  font-family: var(--sans);
+  font-size: clamp(30px, 3vw, 44px);
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+
+.hero-card-copy > p:last-child {
+  max-width: 320px;
+  color: #b5bfd2;
+  line-height: 1.8;
 }
 
 .focus-list {
-  position: absolute;
-  right: 24px;
-  bottom: 22px;
-  left: 24px;
-  border-top: 1px solid #4a4d47;
+  border-top: 1px solid #3b465b;
 }
 
 .focus-list p {
@@ -294,7 +275,7 @@ p {
 }
 
 .focus-list span {
-  color: #8d9189;
+  color: #93c5fd;
   font-family: var(--mono);
 }
 
@@ -302,33 +283,34 @@ p {
   display: grid;
   grid-template-columns: 0.55fr 1.45fr;
   gap: 38px 70px;
-  padding-block: 110px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding: 72px 0;
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  background: #eff6ff;
 }
 
 .manifesto blockquote {
   grid-column: 2;
   margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(36px, 5.5vw, 76px);
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  line-height: 1.25;
+  font-family: var(--sans);
+  font-size: clamp(32px, 4.5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1.16;
 }
 
 .manifesto > p:last-child {
   grid-column: 2;
   max-width: 760px;
-  color: var(--muted);
-  font-size: 17px;
-  line-height: 1.9;
+  color: #475467;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
 .latest,
 .topics,
 .principles {
-  padding-block: 110px;
+  padding-block: 92px;
 }
 
 .section-heading {
@@ -341,9 +323,9 @@ p {
 
 .section-heading h2 {
   margin: 14px 0 0;
-  font-family: var(--serif);
-  font-size: clamp(30px, 4vw, 54px);
-  letter-spacing: -0.04em;
+  font-family: var(--sans);
+  font-size: clamp(28px, 3.4vw, 46px);
+  letter-spacing: -0.055em;
 }
 
 .section-heading > a,
@@ -359,16 +341,19 @@ p {
   grid-template-columns: 80px minmax(0, 1fr) 160px;
   gap: 32px;
   align-items: start;
-  padding: 36px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  transition: padding 180ms ease, color 180ms ease;
+  padding: 34px 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(23, 32, 51, 0.05);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .article-card:hover,
 .article-card:focus-visible {
-  padding-inline: 16px;
-  color: var(--accent);
+  border-color: #93c5fd;
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.12);
+  transform: translateY(-3px);
 }
 
 .article-number,
@@ -379,9 +364,9 @@ p {
 
 .article-card h3 {
   margin: 10px 0 14px;
-  font-family: var(--serif);
-  font-size: clamp(30px, 4.5vw, 56px);
-  letter-spacing: -0.04em;
+  font-family: var(--sans);
+  font-size: clamp(28px, 3.8vw, 50px);
+  letter-spacing: -0.055em;
 }
 
 .article-card > div:nth-child(2) > p:last-child {
@@ -402,16 +387,16 @@ p {
 .topic-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
+  gap: 14px;
   margin-top: 42px;
-  background: var(--line);
-  border: 1px solid var(--line);
 }
 
 .topic-grid article {
-  min-height: 260px;
+  min-height: 230px;
   padding: 30px;
-  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
 }
 
 .topic-grid span {
@@ -421,9 +406,10 @@ p {
 }
 
 .topic-grid h3 {
-  margin: 54px 0 18px;
-  font-family: var(--serif);
-  font-size: 26px;
+  margin: 48px 0 18px;
+  font-family: var(--sans);
+  font-size: 24px;
+  letter-spacing: -0.04em;
 }
 
 .topic-grid p {
@@ -433,7 +419,7 @@ p {
 
 .site-footer {
   display: flex;
-  min-height: 180px;
+  min-height: 140px;
   align-items: center;
   justify-content: space-between;
   gap: 40px;
@@ -444,8 +430,8 @@ p {
 
 .site-footer > p {
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: 20px;
+  font-family: var(--sans);
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -815,7 +801,7 @@ p {
 
   .hero-card {
     min-height: 400px;
-    box-shadow: 8px 8px 0 var(--accent-soft);
+    box-shadow: 0 18px 34px rgba(23, 32, 51, 0.16);
   }
 
   .latest,
