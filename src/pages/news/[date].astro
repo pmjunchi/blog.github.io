@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getNews, type NewsEntry } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const days = await getNews();
+  return days.map((day, index) => ({
+    params: { date: day.data.date },
+    props: { day, newer: days[index - 1], older: days[index + 1] },
+  }));
+}
+
+const { day, newer, older } = Astro.props as { day: NewsEntry; newer?: NewsEntry; older?: NewsEntry };
+const { date, items } = day.data;
+const title = day.data.title ?? `AI 资讯 · ${date}`;
+---
+
+<Base title={`${title}｜吴俊驰`} description={`${date} 的 AI 资讯：${items.map((item) => item.title).join("；")}`}>
+  <section class="page-intro page-shell">
+    <a class="back-link" href="/news/">← 返回资讯</a>
+    <p class="section-label">{date.replaceAll("-", ".")}</p>
+    <h1>{title}</h1>
+    <p>{items.length} 条资讯，每条附原文链接和一句洞察。</p>
+  </section>
+  <section class="news-list page-shell" aria-label={`${date} 资讯`}>
+    {items.map((item, index) => (
+      <article class="news-item">
+        <span class="news-index">{String(index + 1).padStart(2, "0")}</span>
+        <div>
+          <h2><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a></h2>
+          <p class="news-summary">{item.summary}</p>
+          <p class="news-insight"><span>洞察</span>{item.insight}</p>
+          <a class="text-link" href={item.url} target="_blank" rel="noreferrer">阅读原文 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    ))}
+  </section>
+  <nav class="news-pager page-shell" aria-label="翻页">
+    {newer ? <a href={`/news/${newer.data.date}/`}>← {newer.data.date}</a> : <span />}
+    {older ? <a href={`/news/${older.data.date}/`}>{older.data.date} →</a> : <span />}
+  </nav>
+</Base>
