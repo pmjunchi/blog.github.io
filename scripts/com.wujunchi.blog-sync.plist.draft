@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  草案，未安装、未加载。审核通过后才可能：
+    cp scripts/com.wujunchi.blog-sync.plist.draft ~/Library/LaunchAgents/com.wujunchi.blog-sync.plist
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.wujunchi.blog-sync.plist
+  当前参数只做 dry-run（不写入、不提交、不 push），结果写日志。
+  想让它真正写入并本地提交，在 ProgramArguments 末尾加一项 apply 参数（两个连字符 + apply）；
+  push 仍然需要 push 开关且 WJC_SYNC_ALLOW_PUSH=1，这里刻意不给。
+  时间：工作日 08:20（资讯脚本 07:58 运行之后）。
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.wujunchi.blog-sync</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/node</string>
+		<string>/Users/wujunchi/Projects/wujunchi-blog/scripts/sync-obsidian.mjs</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/Users/wujunchi/Projects/wujunchi-blog</string>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>20</integer></dict>
+		<dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>20</integer></dict>
+		<dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>20</integer></dict>
+		<dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>20</integer></dict>
+		<dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>20</integer></dict>
+	</array>
+	<key>StandardOutPath</key>
+	<string>/Users/wujunchi/Library/Logs/wujunchi-blog-sync/output.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/wujunchi/Library/Logs/wujunchi-blog-sync/error.log</string>
+</dict>
+</plist>

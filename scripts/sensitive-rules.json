@@ -1,0 +1,9 @@
+{
+  "_说明": "入库的自定义规则与白名单。私人规则（例如你自己的真实手机号、内部域名）请写进 scripts/sensitive-rules.local.json，它已被 .gitignore 排除。",
+  "rules": [],
+  "disable": [],
+  "allow": {
+    "literals": [],
+    "patterns": ["^[A-Za-z0-9._%+\\-]+@(?:example\\.(?:com|org|net)|users\\.noreply\\.github\\.com)$"]
+  }
+}

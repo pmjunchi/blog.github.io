@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "date": "2099-01-01",
+  "generated_at": "2099-01-01T08:00:00+08:00",
+  "_note": "【示例数据，非真实资讯】只用于验证同步脚本与页面构建，不得放进 src/content/news。",
+  "items": [
+    {
+      "title": "【示例】这是一条用于验证页面的假资讯标题",
+      "summary": "【示例】摘要占位文字，用于检查页面排版。不代表任何真实事件。",
+      "url": "https://example.com/news-example-1",
+      "insight": "【示例】洞察占位文字。",
+      "score": 8.6,
+      "score_detail": { "relevance": 4, "business_value": 4, "novelty": 4, "actionability": 4 }
+    },
+    {
+      "title": "【示例】第二条假资讯",
+      "summary": "【示例】第二条摘要占位。",
+      "url": "https://example.com/news-example-2",
+      "insight": "【示例】第二条洞察占位。",
+      "score": 7.1
+    }
+  ]
+}
