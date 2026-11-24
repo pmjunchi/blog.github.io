@@ -1147,3 +1147,11 @@ p {
     gap: 12px;
   }
 }
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 28px 0;
+  border: 1px solid var(--line);
+}

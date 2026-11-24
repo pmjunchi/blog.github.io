@@ -1,0 +1,18 @@
+---
+import { render } from "astro:content";
+import Article from "../../layouts/Article.astro";
+import { getWriting, type WritingEntry } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const entries = await getWriting();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: WritingEntry };
+const { Content } = await render(entry);
+const { title, description, date, updated, readingTime, tags, question } = entry.data;
+---
+
+<Article {title} {description} {date} {updated} {readingTime} {tags} {question}>
+  <Content />
+</Article>

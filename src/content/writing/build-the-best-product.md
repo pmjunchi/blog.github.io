@@ -1,10 +1,11 @@
 ---
-layout: ../../layouts/Article.astro
 title: 打造最好的产品
 description: 从 2019 年的一句话开始，经过十四次认知迭代，重新回答什么是好产品，以及如何打造只有你能打造的产品。
 date: 2019-08-26
 updated: 2023-08-24
 readingTime: 约 18 分钟
+excerpt: 十四次迭代后，我如何理解产品、规律、确定性与自我。
+question: 什么是最好的产品？我们又如何持续把它打造出来？
 tags:
   - 产品
   - 长期主义

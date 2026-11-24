@@ -1,5 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
+import { displayDate, dotDate, getWriting, tagLine, writingUrl } from "../lib/content";
+
+const latest = (await getWriting()).slice(0, 3);
 ---
 
 <Base>
@@ -40,14 +43,16 @@ import Base from "../layouts/Base.astro";
       </div>
       <a href="/writing/">查看全部 <span aria-hidden="true">→</span></a>
     </div>
-    <a class="article-card" href="/writing/build-the-best-product/">
-      <div>
-        <p class="article-kicker">产品 · 长期主义</p>
-        <h3>打造最好的产品</h3>
-        <p>从 2019 年的一句话开始，经过十四次认知迭代，重新回答什么是好产品，以及如何打造只有你能打造的产品。</p>
-      </div>
-      <div class="article-date"><span>2023.08.24</span><span aria-hidden="true">↗</span></div>
-    </a>
+    {latest.map((entry) => (
+      <a class="article-card" href={writingUrl(entry)}>
+        <div>
+          <p class="article-kicker">{tagLine(entry.data.tags)}</p>
+          <h3>{entry.data.title}</h3>
+          <p>{entry.data.description}</p>
+        </div>
+        <div class="article-date"><span>{dotDate(displayDate(entry))}</span><span aria-hidden="true">↗</span></div>
+      </a>
+    ))}
   </section>
 
   <section class="topics page-shell">

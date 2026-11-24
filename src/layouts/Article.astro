@@ -1,20 +1,24 @@
 ---
 import Base from "./Base.astro";
 
-const {
-  title,
-  description,
-  date,
-  updated,
-  readingTime,
-  tags = [],
-} = Astro.props.frontmatter;
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  updated?: Date;
+  readingTime?: string;
+  tags?: string[];
+  question?: string;
+}
+
+const { title, description, date, updated, readingTime, tags = [], question } = Astro.props;
 
 const displayDate = new Intl.DateTimeFormat("zh-CN", {
   year: "numeric",
   month: "long",
   day: "numeric",
-}).format(new Date(updated || date));
+  timeZone: "UTC",
+}).format(updated ?? date);
 ---
 
 <Base title={`${title}｜吴俊驰`} description={description} type="article">
@@ -26,13 +30,13 @@ const displayDate = new Intl.DateTimeFormat("zh-CN", {
       <div class="article-meta">
         <span>更新于 {displayDate}</span>
         {readingTime && <span>{readingTime}</span>}
-        {tags.map((tag: string) => <span>#{tag}</span>)}
+        {tags.map((tag) => <span>#{tag}</span>)}
       </div>
     </header>
     <div class="article-grid">
       <aside class="article-aside">
-        <span>这篇文章在回答</span>
-        <p>什么是最好的产品？我们又如何持续把它打造出来？</p>
+        <span>{question ? "这篇文章在回答" : "这篇文章讲了"}</span>
+        <p>{question ?? description}</p>
       </aside>
       <div class="prose">
         <slot />

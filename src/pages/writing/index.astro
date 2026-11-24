@@ -1,5 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { displayDate, dotDate, getWriting, isoDate, tagLine, writingUrl } from "../../lib/content";
+
+const entries = await getWriting();
 ---
 
 <Base title="文章｜吴俊驰" description="吴俊驰关于产品、AI 与个体成长的文章。">
@@ -9,14 +12,16 @@ import Base from "../../layouts/Base.astro";
     <p>我更愿意保留认知变化的过程，而不只留下一个看似正确的结论。</p>
   </section>
   <section class="writing-list page-shell" aria-label="文章列表">
-    <a class="writing-row" href="/writing/build-the-best-product/">
-      <time datetime="2023-08-24">2023.08.24</time>
-      <div>
-        <p>产品 · 长期主义</p>
-        <h2>打造最好的产品</h2>
-        <span>十四次迭代后，我如何理解产品、规律、确定性与自我。</span>
-      </div>
-      <b aria-hidden="true">↗</b>
-    </a>
+    {entries.map((entry) => (
+      <a class="writing-row" href={writingUrl(entry)}>
+        <time datetime={isoDate(displayDate(entry))}>{dotDate(displayDate(entry))}</time>
+        <div>
+          <p>{tagLine(entry.data.tags)}</p>
+          <h2>{entry.data.title}</h2>
+          <span>{entry.data.excerpt ?? entry.data.description}</span>
+        </div>
+        <b aria-hidden="true">↗</b>
+      </a>
+    ))}
   </section>
 </Base>
