@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-24",
+  "headline": "高管用 OpenClaw 自动化琐事；电力与基础设施被视为 AI 扩展的主要瓶颈",
+  "items": [
+    {
+      "title": "OpenClaw for executives: Automate every 1% annoyance | Ankit Maheshwari (Innovaccer)",
+      "summary": "Innovaccer 首席技术官 Ankit Maheshwari 使用个人 AI 助手 OpenClaw 处理工作任务和日常杂务。他为它设定明确规则，并配备专用辅助工具，以确保其可靠性。他还正在测试更便宜的 AI 模型，以降低成本。",
+      "url": "https://www.lennysnewsletter.com/p/openclaw-for-executives-automate"
+    },
+    {
+      "title": "20VC: Nvidia Without Jensen: Is Anthropic the Real Winner? | \"Fire the Bankers\": Why Most VCs Won't Survive AI | Why the Inference Layer is Uninvestable and Tranched Rounds Should Be Banned with Anjney Midha",
+      "summary": "摘要：前沿 AI 的发展本质上是一门能源生意，电力和实体基础设施的匮乏是扩展智能规模的主要瓶颈。为了保持竞争优势，该行业必须从通用算力转向专用、模块化的……",
+      "url": "https://app.podwise.ai/dashboard/episodes/9534122"
+    },
+    {
+      "title": "为下一代智算系统搭建开放模拟实验室，清华、无问芯穹开源系统级仿真平台Uni3Sim",
+      "summary": "从单卡到超节点，AI推理基础设施需要一座「数字实验室」",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651075779&idx=1&sn=636885b17d34d106010c6d8fbe0fb5bb"
+    },
+    {
+      "title": "NeurIPS 26｜新国立提出PEEK：扩散生成采样「偷看」一步，相同步数下FID可压49点，即插即用",
+      "summary": "FID最高下降49.3%",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651075779&idx=3&sn=ff8f20a1a0f4b849a0dbf430478343ba"
+    },
+    {
+      "title": "Slop Style",
+      "summary": "Slop（垃圾内容）是指 AI 生成的任何低劣产物。如今，它已成一个贬义侮辱词，通常用来指那些与人工创作内容一同出现在某个内容频道中的内容。TikTok、Instagram 和 YouTube 上看到的 AI 生成视频就是垃圾内容。Slop 是……继续阅读 →",
+      "url": "https://kk.org/thetechnium/slop-style/"
+    }
+  ]
+}
