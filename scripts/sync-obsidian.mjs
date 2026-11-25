@@ -27,7 +27,7 @@ const IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".a
 
 // ---------- 参数 ----------
 function parseArgs(argv) {
-  const args = { apply: false, push: false, scanAll: false, writing: true, news: true };
+  const args = { apply: false, push: false, scanAll: false, preview: false, writing: true, news: true };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = () => {
@@ -37,6 +37,9 @@ function parseArgs(argv) {
     if (a === "--apply") args.apply = true;
     else if (a === "--push") args.push = true;
     else if (a === "--scan-all") args.scanAll = true;
+    else if (a === "--preview") args.preview = true;
+    else if (a === "--only") args.only = next();
+    else if (a === "--slug") args.slug = next();
     else if (a === "--no-news") args.news = false;
     else if (a === "--no-writing") args.writing = false;
     else if (a === "--vault") args.vault = next();
@@ -52,6 +55,9 @@ function parseArgs(argv) {
   args.newsSource = path.resolve(args.newsSource ?? process.env.WJC_NEWS_EXPORT ?? path.join(args.vault, NEWS_DIR_REL));
   if (args.push && !args.apply) fail("--push 只能和 --apply 一起用。");
   if (args.scanAll && args.apply) fail("--scan-all 只做审计，不能和 --apply 一起用。");
+  if (args.preview && (args.apply || args.push)) fail("--preview 只写工作区、不提交，不能和 --apply/--push 一起用。");
+  if (args.only && !args.preview) fail("--only 只用于本地预览，必须和 --preview 一起用。");
+  if (args.slug && !args.only) fail("--slug 只能和 --only 一起用。");
   for (const p of [args.source, args.newsSource]) {
     const bad = DENY_SEGMENTS.find((seg) => p.split(path.sep).includes(seg));
     if (bad) fail(`拒绝读取：路径包含被排除的目录「${bad}」：${p}`);
@@ -241,7 +247,7 @@ function imageMarkdown(target, alt, art, ctx) {
 }
 
 function loadArticles(ctx) {
-  const mdFiles = walk(ctx.source, (f) => f.toLowerCase().endsWith(".md"));
+  const mdFiles = ctx.onlyFile ? [ctx.onlyFile] : walk(ctx.source, (f) => f.toLowerCase().endsWith(".md"));
   const candidates = [];
   const parseErrors = [];
   for (const file of mdFiles) {
@@ -256,7 +262,9 @@ function loadArticles(ctx) {
         continue;
       }
     }
-    if (fm.publish !== true) continue;
+    // --only：本地预览指定文件，不要求 publish: true（源文件不改）
+    if (fm.publish !== true && !ctx.onlyFile) continue;
+    if (ctx.onlyFile && ctx.slug) fm = { ...fm, slug: ctx.slug };
     candidates.push({ file, raw, fm, body, bodyStartLine });
   }
   return { total: mdFiles.length, candidates, parseErrors };
@@ -276,7 +284,12 @@ function prepareArticle(c, ctx) {
   };
   const fm = c.fm;
   const h1 = c.body.match(/^#\s+(.+)$/m)?.[1]?.trim();
-  art.title = (typeof fm.title === "string" && fm.title.trim()) || h1 || path.basename(c.file, ".md");
+  const fromName = path
+    .basename(c.file, ".md")
+    .replace(/^\d{4}年\d{1,2}月\d{1,2}日\s*[｜|\-—:：]?\s*/, "")
+    .replace(/[（(]候选[）)]\s*$/, "")
+    .trim();
+  art.title = (typeof fm.title === "string" && fm.title.trim()) || h1 || fromName || path.basename(c.file, ".md");
   art.date = toIsoDate(fm.date) ?? dateFromFilename(path.basename(c.file));
   if (!art.date) art.errors.push("缺少日期：frontmatter 加 date: YYYY-MM-DD");
   art.updated = toIsoDate(fm.updated);
@@ -383,6 +396,7 @@ function planWriting(ctx, plan) {
     plan.published.push({ title: a.title, slug: a.slug, source: a.sourceRel, images: a.images.length });
   }
   for (const [slug, ex] of existing) {
+    if (ctx.onlyFile) break; // 只看单篇时不推断删除
     if (!ex.synced || keepIds.has(ex.sourceId)) continue;
     plan.deletes.push({ path: ex.file, note: "源文章已删除或不再 publish: true" });
     for (const f of walk(path.join(REPO, IMAGES_OUT, slug), () => true)) plan.deletes.push({ path: f, note: "随文章删除" });
@@ -417,20 +431,27 @@ function planNews(ctx, plan) {
       const out = {};
       for (const k of NEWS_FIELDS) {
         const v = typeof item?.[k] === "string" ? item[k].trim() : "";
-        if (!v) reasons.push(`第 ${i + 1} 条缺少 ${k}`);
+        if (!v && k !== "insight") reasons.push(`第 ${i + 1} 条缺少 ${k}`);
+        if (!v) continue; // 没有洞察就不写这个字段，绝不补编
         out[k] = v;
         findings.push(...ctx.scanner.scanText(v, `第 ${i + 1} 条.${k}`).map((f) => ({ ...f, line: null })));
       }
       if (out.url && !/^https?:\/\//i.test(out.url)) reasons.push(`第 ${i + 1} 条 url 不是 http(s)`);
-      if (/example\.(com|org|net)/i.test(out.url) || /【示例】/.test(out.title + out.summary + out.insight))
+      if (/example\.(com|org|net)/i.test(out.url ?? "") || /【示例】/.test(`${out.title}${out.summary}${out.insight ?? ""}`))
         reasons.push(`第 ${i + 1} 条是示例数据，禁止发布`);
       return out; // 只保留公开字段：score / score_detail 等全部丢弃
     });
+    // 可选的一句话提炼：校验长度并同样做敏感扫描；没有就不写，页面会用第一条标题兜底
+    const headline = typeof data.headline === "string" ? data.headline.trim() : "";
+    if (headline) {
+      if ([...headline].length > 80) reasons.push("headline 超过 80 字");
+      findings.push(...ctx.scanner.scanText(headline, "headline").map((f) => ({ ...f, line: null })));
+    }
     if (reasons.length || findings.length) {
       plan.blocked.push({ kind: "资讯", source: path.basename(file), reasons, findings });
       continue;
     }
-    const output = `${JSON.stringify({ date, ...(typeof data.title === "string" ? { title: data.title } : {}), items: clean }, null, 2)}\n`;
+    const output = `${JSON.stringify({ date, ...(typeof data.title === "string" ? { title: data.title } : {}), ...(headline ? { headline } : {}), items: clean }, null, 2)}\n`;
     addWrite(plan, path.join(REPO, NEWS_OUT, `${date}.json`), Buffer.from(output, "utf8"), `资讯 ${date}（${clean.length} 条，已丢弃评分字段）`);
   }
 }
@@ -447,7 +468,7 @@ function printFindings(findings) {
 }
 
 function report(plan, ctx) {
-  console.log(`\n== Obsidian → 网站同步（${ctx.apply ? "APPLY" : "DRY-RUN，不写入任何文件"}）==`);
+  console.log(`\n== Obsidian → 网站同步（${ctx.apply ? "APPLY" : ctx.preview ? "PREVIEW，只写工作区、不提交" : "DRY-RUN，不写入任何文件"}）==`);
   console.log(`仓库：${REPO}`);
   console.log(`文章来源（只读）：${ctx.source}`);
   console.log(`敏感规则：内置 ${ctx.scanner.rules.filter((r) => !r.custom).length} 条 + 自定义 ${ctx.scanner.rules.filter((r) => r.custom).length} 条；配置文件：${ctx.scanner.configFiles.map(rel).join("、") || "无"}`);
@@ -530,6 +551,12 @@ function scanAll(ctx) {
 // ---------- main ----------
 const args = parseArgs(process.argv.slice(2));
 if (!fs.existsSync(args.source)) fail(`文章来源目录不存在：${args.source}`);
+if (args.only) {
+  const real = fs.existsSync(args.only) ? fs.realpathSync(args.only) : null;
+  if (!real || !real.toLowerCase().endsWith(".md")) fail(`--only 文件不存在或不是 .md：${args.only}`);
+  if (!isInside(real, fs.realpathSync(args.source))) fail(`--only 文件不在可同步目录内：${args.only}`);
+  args.onlyFile = real;
+}
 // 统一用真实路径（macOS 上 /tmp → /private/tmp 等符号链接），保证「是否在可同步目录内」判断准确
 args.source = fs.realpathSync(args.source);
 if (fs.existsSync(args.vault)) args.vault = fs.realpathSync(args.vault);
@@ -547,6 +574,14 @@ const plan = { adds: [], updates: [], deletes: [], unchanged: [], blocked: [], w
 if (args.writing) planWriting(ctx, plan);
 if (args.news) planNews(ctx, plan);
 report(plan, ctx);
+if (args.preview) {
+  for (const w of [...plan.adds, ...plan.updates]) {
+    fs.mkdirSync(path.dirname(w.path), { recursive: true });
+    fs.writeFileSync(w.path, w.content);
+  }
+  console.log(`\n✔ 预览：已写入工作区 ${plan.adds.length + plan.updates.length} 个文件（未删除、未提交、未 push）。撤回：git checkout / git clean 这些文件。`);
+  process.exit(plan.blocked.length ? 3 : 0);
+}
 if (args.apply) apply(plan, ctx);
 else console.log("\n（dry-run：未写入任何文件。确认无误后加 --apply 写入并本地提交。）");
 process.exit(plan.blocked.length ? 3 : 0);

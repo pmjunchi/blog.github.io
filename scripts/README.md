@@ -86,13 +86,15 @@ node scripts/sync-obsidian.mjs --scan-all # 只读审计：扫描整个公众号
     "schema": 1,
     "date": "2026-11-24",
     "generated_at": "2026-11-24T08:00:12+08:00",
+    "headline": "当天一句话提炼，约 20–40 字（可选）",
     "items": [
       { "title": "…", "summary": "…", "url": "https://…", "insight": "…", "score": 8.6 }
     ]
   }
   ```
 
-- 同步时只保留 `title / summary / url / insight`，**`score`、`score_detail` 等其他字段一律丢弃**，
+- 顶层可选 `headline`：当天一句话提炼，列表页和首页只显示它；缺省时页面用「第一条标题（截断）等 N 条」兜底。
+- 条目只保留 `title / summary / url / insight`（`insight` 可选，没有就不写），**`score`、`score_detail` 等其他字段一律丢弃**，
   所以评分既不会上页面，也不会进公开仓库。写入 `src/content/news/YYYY-MM-DD.json`。
 - 校验：日期与文件名一致、字段非空、url 为 http(s)；`example.com` 或带「【示例】」的条目视为示例数据，拒绝发布。
 - 资讯只新增/更新，不自动删除。
