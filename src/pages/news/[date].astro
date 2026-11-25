@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getNews, type NewsEntry } from "../../lib/content";
+import { getNews, newsHeadline, type NewsEntry } from "../../lib/content";
 
 export async function getStaticPaths() {
   const days = await getNews();
@@ -15,12 +15,13 @@ const { date, items } = day.data;
 const title = day.data.title ?? `AI 资讯 · ${date}`;
 ---
 
-<Base title={`${title}｜吴俊驰`} description={`${date} 的 AI 资讯：${items.map((item) => item.title).join("；")}`}>
+<Base title={`${title}｜吴俊驰`} description={`${date} 的 AI 资讯：${newsHeadline(day)}`}>
   <section class="page-intro page-shell">
     <a class="back-link" href="/news/">← 返回资讯</a>
     <p class="section-label">{date.replaceAll("-", ".")}</p>
     <h1>{title}</h1>
-    <p>{items.length} 条资讯，每条附原文链接和一句洞察。</p>
+    {day.data.headline && <p class="news-day-headline">{day.data.headline}</p>}
+    <p>{items.length} 条资讯，每条附原文链接{items.some((item) => item.insight) ? "和一句洞察" : ""}。</p>
   </section>
   <section class="news-list page-shell" aria-label={`${date} 资讯`}>
     {items.map((item, index) => (
@@ -29,7 +30,7 @@ const title = day.data.title ?? `AI 资讯 · ${date}`;
         <div>
           <h2><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a></h2>
           <p class="news-summary">{item.summary}</p>
-          <p class="news-insight"><span>洞察</span>{item.insight}</p>
+          {item.insight && <p class="news-insight"><span>洞察</span>{item.insight}</p>}
           <a class="text-link" href={item.url} target="_blank" rel="noreferrer">阅读原文 <span aria-hidden="true">↗</span></a>
         </div>
       </article>

@@ -1,8 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import { displayDate, dotDate, getWriting, tagLine, writingUrl } from "../lib/content";
+import { displayDate, dotDate, getNews, getWriting, newsHeadline, newsUrl, tagLine, writingUrl } from "../lib/content";
 
 const latest = (await getWriting()).slice(0, 3);
+const latestNews = (await getNews())[0];
 ---
 
 <Base>
@@ -46,13 +47,23 @@ const latest = (await getWriting()).slice(0, 3);
     {latest.map((entry) => (
       <a class="article-card" href={writingUrl(entry)}>
         <div>
-          <p class="article-kicker">{tagLine(entry.data.tags)}</p>
+          {entry.data.tags.length > 0 && <p class="article-kicker">{tagLine(entry.data.tags)}</p>}
           <h3>{entry.data.title}</h3>
           <p>{entry.data.description}</p>
         </div>
         <div class="article-date"><span>{dotDate(displayDate(entry))}</span><span aria-hidden="true">↗</span></div>
       </a>
     ))}
+    {latestNews && (
+      <a class="latest-news" href={newsUrl(latestNews)}>
+        <time datetime={latestNews.data.date}>{latestNews.data.date.replaceAll("-", ".")}</time>
+        <div>
+          <p>今日资讯 · {latestNews.data.items.length} 条</p>
+          <strong>{newsHeadline(latestNews)}</strong>
+        </div>
+        <b aria-hidden="true">↗</b>
+      </a>
+    )}
   </section>
 
   <section class="topics page-shell">

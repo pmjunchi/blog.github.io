@@ -30,7 +30,7 @@ const displayDate = new Intl.DateTimeFormat("zh-CN", {
       <div class="article-meta">
         <span>更新于 {displayDate}</span>
         {readingTime && <span>{readingTime}</span>}
-        {tags.map((tag) => <span>#{tag}</span>)}
+        {tags.length > 0 && tags.map((tag) => <span>#{tag}</span>)}
       </div>
     </header>
     <div class="article-grid">

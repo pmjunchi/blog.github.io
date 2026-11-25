@@ -21,6 +21,15 @@ export async function getNews(): Promise<NewsEntry[]> {
   return entries.sort((a, b) => b.data.date.localeCompare(a.data.date));
 }
 
+/** 资讯目录用的一句话：优先 headline；没有就用第一条标题截断 + 「等 N 条」，绝不拼接全部标题。 */
+export function newsHeadline(entry: NewsEntry, maxChars = 28): string {
+  if (entry.data.headline) return entry.data.headline;
+  const items = entry.data.items;
+  const first = [...items[0].title.split(/\s*[|｜]\s*/)[0]];
+  const short = first.length > maxChars ? `${first.slice(0, maxChars).join("")}…` : first.join("");
+  return items.length > 1 ? `${short} 等 ${items.length} 条` : short;
+}
+
 /** 2023.08.24 */
 export function dotDate(date: Date): string {
   const y = date.getUTCFullYear();

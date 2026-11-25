@@ -1,28 +1,32 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getNews, newsUrl } from "../../lib/content";
+import UpdateCalendar from "../../components/UpdateCalendar.astro";
+import { getNews, newsHeadline, newsUrl } from "../../lib/content";
 
 const days = await getNews();
+const calendar = days.map((day) => ({ date: day.data.date, title: newsHeadline(day), url: newsUrl(day) }));
 ---
 
 <Base title="资讯｜吴俊驰" description="吴俊驰每天筛选的 AI 资讯：标题、摘要、原文链接和一句商业洞察。">
   <section class="page-intro page-shell">
     <p class="section-label">News log</p>
-    <h1>每天几条，值得多看一眼的 AI 资讯。</h1>
-    <p>从当天读到的资讯里挑出几条，附上摘要、原文链接和我的一句洞察。只做记录，不做排名。</p>
+    <h1>每天几条，值得多看一眼。</h1>
+    <p>从当天读到的资讯里挑出几条，附上摘要和原文链接。只做记录，不做排名。</p>
   </section>
-  <section class="writing-list page-shell" aria-label="资讯日志">
-    {days.length === 0 && <p class="news-empty">资讯日志还在准备中，第一期很快上线。</p>}
-    {days.map((day) => (
-      <a class="writing-row" href={newsUrl(day)}>
-        <time datetime={day.data.date}>{day.data.date.replaceAll("-", ".")}</time>
-        <div>
-          <p>{day.data.items.length} 条资讯</p>
-          <h2>{day.data.title ?? `AI 资讯 · ${day.data.date}`}</h2>
-          <span>{day.data.items.map((item) => item.title).join(" / ")}</span>
-        </div>
-        <b aria-hidden="true">↗</b>
-      </a>
-    ))}
-  </section>
+  <div class="list-with-calendar page-shell">
+    <UpdateCalendar entries={calendar} label="资讯日历" listSelector="#news-days" unit="天" />
+    <section class="writing-list" id="news-days" aria-label="资讯日志">
+      {days.length === 0 && <p class="news-empty">资讯日志还在准备中，第一期很快上线。</p>}
+      {days.map((day) => (
+        <a class="writing-row" href={newsUrl(day)} data-date={day.data.date} id={`date-${day.data.date}`}>
+          <time datetime={day.data.date}>{day.data.date.replaceAll("-", ".")}</time>
+          <div>
+            <p>{day.data.items.length} 条</p>
+            <h2 class="news-headline">{newsHeadline(day)}</h2>
+          </div>
+          <b aria-hidden="true">↗</b>
+        </a>
+      ))}
+    </section>
+  </div>
 </Base>

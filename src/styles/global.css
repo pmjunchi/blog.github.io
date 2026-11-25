@@ -139,45 +139,11 @@ p {
   text-transform: uppercase;
 }
 
-.hero {
-  display: grid;
-  min-height: 610px;
-  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
-  gap: clamp(54px, 7vw, 96px);
-  align-items: center;
-  padding-block: clamp(64px, 8vw, 104px);
-}
-
-.hero h1,
 .page-intro h1,
 .about-hero h1,
 .not-found h1 {
   max-width: 900px;
-  margin: 20px 0 24px;
   font-family: var(--sans);
-  font-size: clamp(48px, 6vw, 80px);
-  font-weight: 800;
-  letter-spacing: -0.065em;
-  line-height: 1.08;
-}
-
-.hero h1 em {
-  display: block;
-  color: var(--accent);
-  font-style: normal;
-}
-
-.hero-intro {
-  max-width: 610px;
-  color: #475467;
-  font-size: clamp(16px, 1.45vw, 19px);
-  line-height: 1.85;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 38px;
 }
 
 .button {
@@ -209,42 +175,6 @@ p {
   border-color: transparent;
 }
 
-.hero-card {
-  margin: 0;
-  overflow: hidden;
-  min-height: 410px;
-  border-radius: 18px;
-  background: var(--dark);
-  color: #f4f1e9;
-  box-shadow: 0 24px 50px rgba(23, 32, 51, 0.18);
-}
-
-.hero-card > img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1.5;
-  object-fit: cover;
-}
-
-.hero-card-copy {
-  padding: 28px 28px 24px;
-}
-
-.hero-card-copy h2 {
-  max-width: 310px;
-  margin: 0 0 14px;
-  font-family: var(--sans);
-  font-size: clamp(28px, 3vw, 40px);
-  letter-spacing: -0.05em;
-  line-height: 1.15;
-}
-
-.hero-card-copy > p:last-child {
-  max-width: 320px;
-  color: #b5bfd2;
-  line-height: 1.8;
-}
-
 .focus-list {
   margin: 0 28px 26px;
   border-top: 1px solid #3b465b;
@@ -271,10 +201,6 @@ p {
   grid-column: 1;
   margin: 0;
   font-family: var(--sans);
-  font-size: clamp(32px, 4.5vw, 60px);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 1.16;
 }
 
 .manifesto > p:last-child {
@@ -302,8 +228,6 @@ p {
 .section-heading h2 {
   margin: 14px 0 0;
   font-family: var(--sans);
-  font-size: clamp(28px, 3.4vw, 46px);
-  letter-spacing: -0.055em;
 }
 
 .section-heading > a,
@@ -340,10 +264,7 @@ p {
 }
 
 .article-card h3 {
-  margin: 10px 0 14px;
   font-family: var(--sans);
-  font-size: clamp(28px, 3.8vw, 50px);
-  letter-spacing: -0.055em;
 }
 
 .article-card > div:first-child > p:last-child {
@@ -433,10 +354,6 @@ p {
   border-bottom: 1px solid var(--ink);
 }
 
-.page-intro h1 {
-  font-size: clamp(48px, 7vw, 92px);
-}
-
 .page-intro > p:last-child {
   max-width: 620px;
   color: var(--muted);
@@ -470,9 +387,7 @@ p {
 }
 
 .writing-row h2 {
-  margin: 10px 0 14px;
   font-family: var(--serif);
-  font-size: clamp(28px, 4vw, 44px);
 }
 
 .writing-row div > span {
@@ -490,11 +405,6 @@ p {
   gap: 80px;
   padding-block: 120px;
   border-bottom: 1px solid var(--ink);
-}
-
-.about-hero h1 {
-  margin-bottom: 0;
-  font-size: clamp(48px, 6.3vw, 84px);
 }
 
 .about-intro {
@@ -558,13 +468,6 @@ p {
   font-size: 13px;
 }
 
-.article-header h1 {
-  margin: 22px 0 24px;
-  font-family: var(--serif);
-  font-size: clamp(46px, 7vw, 90px);
-  letter-spacing: -0.065em;
-  line-height: 1.08;
-}
 
 .article-deck {
   max-width: 740px;
@@ -616,8 +519,6 @@ p {
 
 .prose {
   min-width: 0;
-  font-size: 17px;
-  line-height: 2;
 }
 
 .prose > :first-child {
@@ -634,22 +535,16 @@ p {
 .prose h1,
 .prose h2,
 .prose h3 {
-  font-family: var(--serif);
-  letter-spacing: -0.035em;
   scroll-margin-top: 30px;
 }
 
 .prose h1 {
-  margin: 2.2em 0 0.8em;
   padding-top: 0.7em;
   border-top: 1px solid var(--ink);
-  font-size: 38px;
 }
 
 .prose h2 {
-  margin: 2.2em 0 0.8em;
   color: #272720;
-  font-size: 27px;
 }
 
 .prose h2::before {
@@ -669,8 +564,6 @@ p {
   border-radius: 12px;
   background: rgba(37, 99, 235, 0.07);
   font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 700;
 }
 
 .prose hr {
@@ -682,10 +575,6 @@ p {
 .not-found {
   min-height: 620px;
   padding-block: 130px;
-}
-
-.not-found h1 {
-  font-size: clamp(48px, 7vw, 86px);
 }
 
 .not-found > p:nth-of-type(2) {
@@ -709,17 +598,6 @@ p {
 
   .site-header nav a:first-child {
     display: none;
-  }
-
-  .hero {
-    min-height: auto;
-    grid-template-columns: 1fr;
-    padding-block: 56px 72px;
-  }
-
-  .hero-card {
-    width: min(100%, 430px);
-    justify-self: end;
   }
 
   .manifesto {
@@ -774,23 +652,6 @@ p {
     gap: 22px;
   }
 
-  .hero h1,
-  .page-intro h1,
-  .about-hero h1,
-  .not-found h1 {
-    letter-spacing: -0.06em;
-  }
-
-  .hero-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .hero-card {
-    min-height: auto;
-    box-shadow: 0 18px 34px rgba(23, 32, 51, 0.16);
-  }
-
   .latest,
   .topics,
   .principles {
@@ -842,9 +703,6 @@ p {
     padding-top: 54px;
   }
 
-  .prose {
-    font-size: 16px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -880,11 +738,6 @@ p {
 .intro h1 {
   max-width: 740px;
   margin: 0;
-  font-size: clamp(46px, 6vw, 78px);
-  font-weight: 800;
-  letter-spacing: -0.075em;
-  line-height: 1.08;
-  white-space: nowrap;
 }
 
 .intro-lede {
@@ -970,10 +823,6 @@ p {
 .manifesto blockquote {
   max-width: 650px;
   margin: 0;
-  font-size: clamp(28px, 3.4vw, 46px);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 1.18;
 }
 
 .manifesto > p:last-child {
@@ -981,10 +830,6 @@ p {
   color: var(--muted);
   font-size: 15px;
   line-height: 1.85;
-}
-
-.page-intro h1 {
-  white-space: nowrap;
 }
 
 .latest,
@@ -1000,7 +845,6 @@ p {
 .latest .section-heading h2,
 .topics .section-heading h2 {
   margin-top: 0;
-  font-size: clamp(30px, 4vw, 50px);
 }
 
 .article-card {
@@ -1019,11 +863,6 @@ p {
   border-color: var(--ink);
   box-shadow: none;
   transform: none;
-}
-
-.article-card h3 {
-  margin: 10px 0 12px;
-  font-size: clamp(30px, 4.6vw, 56px);
 }
 
 .article-card > div:first-child > p:last-child {
@@ -1063,8 +902,6 @@ p {
 
 .topic-list h3 {
   margin: 0 0 8px;
-  font-size: clamp(20px, 2.4vw, 28px);
-  letter-spacing: -0.04em;
 }
 
 .topic-list p {
@@ -1084,10 +921,6 @@ p {
 .prose h2,
 .prose h3 {
   font-family: var(--sans);
-}
-
-.article-header h1 {
-  letter-spacing: -0.06em;
 }
 
 @media (max-width: 860px) {
@@ -1110,11 +943,6 @@ p {
 
 @media (max-width: 600px) {
   .intro h1 {
-    font-size: clamp(42px, 13vw, 62px);
-    white-space: normal;
-  }
-
-  .page-intro h1 {
     white-space: normal;
   }
 
@@ -1226,3 +1054,463 @@ p {
     gap: 12px;
   }
 }
+
+/* ---------- 更新日历 ---------- */
+.update-calendar {
+  max-width: 360px;
+  margin-bottom: 8px;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.calendar-nav {
+  display: none;
+  gap: 6px;
+}
+
+.update-calendar.is-enhanced .calendar-nav {
+  display: flex;
+}
+
+.calendar-nav button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  cursor: pointer;
+}
+
+.calendar-nav button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.calendar-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.calendar-month + .calendar-month {
+  margin-top: 22px;
+}
+
+.update-calendar.is-enhanced .calendar-month + .calendar-month {
+  margin-top: 0;
+}
+
+.calendar-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.calendar-title strong {
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.calendar-title span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-weekday {
+  padding-bottom: 4px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: center;
+}
+
+.calendar-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  color: #b4bac6;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.calendar-cell.has-entry {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.calendar-cell.has-entry:hover,
+.calendar-cell.has-entry:focus-visible,
+.calendar-cell.has-entry.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.calendar-cell sup {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 9px;
+}
+
+.calendar-filter {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.calendar-filter a {
+  color: var(--accent);
+}
+
+.is-dimmed {
+  opacity: 0.3;
+}
+
+.list-with-calendar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 56px;
+  align-items: start;
+}
+
+.list-with-calendar > .update-calendar {
+  position: sticky;
+  top: 32px;
+  order: 2;
+  margin-top: 44px;
+}
+
+@media (max-width: 860px) {
+  .list-with-calendar {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .list-with-calendar > .update-calendar {
+    position: static;
+    order: 0;
+    max-width: none;
+    margin-top: 0;
+  }
+}
+
+/* ---------- 首页最新资讯 ---------- */
+.latest-news {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 30px;
+  gap: 28px;
+  margin-top: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.latest-news time,
+.latest-news b {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.latest-news p {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.latest-news strong {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 20px;
+}
+
+.latest-news:hover strong,
+.latest-news:focus-visible strong {
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .latest-news {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+.news-day-headline {
+  max-width: 720px;
+  margin-bottom: 10px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.calendar-filter[hidden],
+.calendar-month[hidden] {
+  display: none;
+}
+
+/* === typography v1 (审美专家 2026-11-24) START === */
+/* ===== 排版令牌（追加到 global.css 末尾；后写的规则覆盖前面的重复定义） ===== */
+:root {
+  /* 字号 / 行高（桌面） */
+  --fs-display: 44px;   --lh-display: 1.25;  /* 首页大标题 .intro h1 */
+  --fs-title: 36px;     --lh-title: 1.3;     /* 页面标题、文章标题 */
+  --fs-section: 28px;   --lh-section: 1.35;  /* 首页区块标题、长期命题引文、正文内 h1 */
+  --fs-h2: 24px;        --lh-h2: 1.4;        /* 正文 h2 */
+  --fs-h3: 20px;        --lh-h3: 1.5;        /* 正文 h3 */
+  --fs-item: 22px;      --lh-item: 1.45;     /* 列表条目标题（文章/资讯） */
+  --fs-item-sm: 19px;   --lh-item-sm: 1.5;   /* 资讯单条标题、首页今日资讯、话题标题、关于页原则 */
+  --fs-lede: 18px;      --lh-lede: 1.8;      /* 简介、导语、文章摘要 deck */
+  --fs-body: 17px;      --lh-body: 1.8;      /* 正文 */
+  --fs-small: 15px;     --lh-small: 1.75;    /* 列表摘要、资讯摘要、洞察 */
+  --fs-meta: 13px;      --lh-meta: 1.5;      /* 日期、阅读时长、标签、返回链接 */
+  --fs-label: 12px;                          /* 英文/等宽小标签（WRITING、Latest writing） */
+  --fs-nav: 15px;
+
+  --fw-display: 700;    /* 原 800 */
+  --fw-title: 600;      /* 黑体标题 */
+  --fw-serif: 700;      /* 宋体标题（宋体没有 600，600 会落到 Bold） */
+  --ls-cjk: 0;          /* 中文标题不再用负字距 */
+  --ls-label: 0.08em;   /* 只给纯英文/数字的等宽标签 */
+
+  /* 阅读宽度 */
+  --measure: 640px;     /* 17px 正文约 37–38 个汉字/行；16px 约 40 字 */
+
+  /* 间距 */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --page-top: 64px;        /* 页面标题区上内边距 */
+  --page-bottom: 40px;     /* 页面标题区下内边距 */
+  --section-gap: 80px;     /* 首页区块上下 */
+  --row-pad: 28px;         /* 列表条目上下内边距 */
+  --para-gap: 1.2em;       /* 段距 */
+  --cal-width: 288px;      /* 日历宽度 */
+  --cal-cell-font: 13px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --fs-display: 32px;   --lh-display: 1.3;
+    --fs-title: 28px;     --lh-title: 1.35;
+    --fs-section: 22px;
+    --fs-h2: 20px;
+    --fs-h3: 18px;
+    --fs-item: 19px;      --lh-item: 1.5;
+    --fs-item-sm: 17px;
+    --fs-lede: 16px;      --lh-lede: 1.75;
+    --fs-body: 16px;      --lh-body: 1.75;
+    --fs-small: 14px;
+    --fs-meta: 12px;
+    --page-top: 40px;  --page-bottom: 28px;
+    --section-gap: 56px;
+    --row-pad: 20px;
+  }
+}
+
+/* ===== 选择器映射 ===== */
+.site-header nav { font-size: var(--fs-nav); font-weight: 500; }
+
+.section-label, .intro-kicker, .eyebrow, .article-kicker {
+  font-size: var(--fs-label); letter-spacing: var(--ls-label);
+}
+
+/* 首页 */
+.intro { padding-block: var(--space-9) var(--space-8); }
+.intro h1 {
+  font-size: var(--fs-display); line-height: var(--lh-display);
+  font-weight: var(--fw-display); letter-spacing: var(--ls-cjk);
+}
+.intro-lede { margin-top: var(--space-5); font-size: var(--fs-lede); line-height: var(--lh-lede); }
+.intro-actions { margin-top: var(--space-6); }
+.manifesto { padding-block: var(--space-7); gap: var(--space-4); }
+.manifesto blockquote {
+  font-size: var(--fs-section); line-height: var(--lh-section);
+  font-weight: var(--fw-title); letter-spacing: var(--ls-cjk);
+}
+.latest, .topics { padding-block: var(--section-gap); }
+.latest .section-heading, .topics .section-heading { margin-bottom: var(--space-5); }
+.section-heading h2, .latest .section-heading h2, .topics .section-heading h2 {
+  font-size: var(--fs-section); line-height: var(--lh-section);
+  font-weight: var(--fw-title); letter-spacing: var(--ls-cjk);
+}
+.article-card { padding-block: var(--space-5); }
+.article-card h3 {
+  margin: var(--space-2) 0 var(--space-2);
+  font-size: var(--fs-item); line-height: var(--lh-item);
+  font-weight: var(--fw-title); letter-spacing: var(--ls-cjk);
+}
+.article-card > div:first-child > p:last-child { font-size: var(--fs-small); line-height: var(--lh-small); }
+.article-date, .writing-row time, .writing-row > b, .latest-news time, .latest-news b, .news-index {
+  font-size: var(--fs-meta); line-height: var(--lh-meta);
+}
+.latest-news { padding-block: var(--space-5); }
+.latest-news strong { font-size: var(--fs-item-sm); line-height: var(--lh-item-sm); }
+.topic-list article { padding-block: var(--space-5); }
+.topic-list h3 {
+  font-size: var(--fs-item-sm); line-height: var(--lh-item-sm);
+  font-weight: var(--fw-title); letter-spacing: var(--ls-cjk);
+}
+.topic-list p { font-size: var(--fs-small); line-height: var(--lh-small); }
+
+/* 页面标题：/writing/ /news/ /news/日期/ /about/ 404 */
+.page-intro { padding-block: var(--page-top) var(--page-bottom); }
+.page-intro h1, .about-hero h1, .not-found h1 {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: var(--fs-title); line-height: var(--lh-title);
+  font-weight: var(--fw-title); letter-spacing: var(--ls-cjk);
+  white-space: normal; text-wrap: balance;
+}
+.page-intro > p:last-child { font-size: var(--fs-lede); line-height: var(--lh-lede); }
+.page-intro .back-link { margin-bottom: var(--space-6); }
+.about-hero { padding-block: var(--space-8); gap: var(--space-8); }
+.about-intro { font-size: var(--fs-body); line-height: var(--lh-body); gap: var(--space-4); }
+.principles h2 { font-size: var(--fs-item-sm); line-height: var(--lh-item-sm); }
+.principles li { padding-block: var(--space-5); }
+
+/* 列表：/writing/ 与 /news/ */
+.writing-row { padding-block: var(--row-pad); gap: var(--space-5); }
+.writing-row h2, .news-headline {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--fs-item);
+  line-height: var(--lh-item); font-weight: var(--fw-serif);
+}
+.writing-row div > span { font-size: var(--fs-small); line-height: var(--lh-small); }
+.list-with-calendar { grid-template-columns: minmax(0, 1fr) var(--cal-width); gap: var(--space-7); }
+.list-with-calendar > .update-calendar { margin-top: var(--row-pad); }
+
+/* 资讯每日页 */
+.news-day-headline {
+  max-width: var(--measure); margin-bottom: var(--space-2);
+  font-size: var(--fs-lede); line-height: var(--lh-lede); font-weight: 600;
+}
+.news-item { padding-block: var(--space-6); }
+@media (min-width: 861px) { .news-item { grid-template-columns: 150px minmax(0, var(--measure)); } }
+.news-item h2 { margin-bottom: var(--space-2); font-size: var(--fs-item-sm); line-height: var(--lh-item-sm); }
+.news-summary, .news-insight { font-size: var(--fs-small); line-height: var(--lh-small); }
+.news-insight { margin: var(--space-3) 0; }
+
+/* 文章页 */
+.article-header { padding-block: var(--space-7) var(--space-7); max-width: 760px; }
+.article-header .back-link { margin-bottom: var(--space-7); font-size: var(--fs-meta); }
+.article-header h1 {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: var(--fs-title); line-height: var(--lh-title);
+  font-weight: var(--fw-title); letter-spacing: var(--ls-cjk); text-wrap: balance;
+}
+.article-deck { font-size: var(--fs-lede); line-height: var(--lh-lede); }
+.article-meta { margin-top: var(--space-5); font-size: var(--fs-meta); }
+.article-grid {
+  grid-template-columns: 200px minmax(0, var(--measure));
+  gap: var(--space-8); padding-block: var(--space-7) var(--space-9);
+}
+.article-aside span { font-size: var(--fs-label); }
+.article-aside p { font-size: var(--fs-small); line-height: var(--lh-small); }
+.prose { font-size: var(--fs-body); line-height: var(--lh-body); }
+.prose p, .prose ul, .prose ol, .prose blockquote { margin: 0 0 var(--para-gap); }
+.prose h1, .prose h2, .prose h3 { letter-spacing: var(--ls-cjk); font-weight: var(--fw-title); }
+.prose h1 { margin: 2.4em 0 0.8em; font-size: var(--fs-section); line-height: var(--lh-section); }
+.prose h2 { margin: 2em 0 0.6em; font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.prose h3 { margin: 1.6em 0 0.5em; font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.prose blockquote { font-size: var(--fs-lede); line-height: var(--lh-lede); font-weight: 600; }
+.prose hr { margin: var(--space-7) 0; }
+
+/* 日历 */
+.update-calendar { padding: var(--space-4) var(--space-4) var(--space-3); }
+.calendar-head { margin-bottom: var(--space-2); }
+.calendar-title strong { font-size: var(--fs-small); }
+.calendar-title span, .calendar-filter { font-size: var(--fs-meta); }
+.calendar-weekday { font-size: 11px; }
+.calendar-cell { font-size: var(--cal-cell-font); }
+.calendar-cell sup { font-size: 9px; }
+.calendar-nav button { width: 28px; height: 28px; }
+
+@media (max-width: 860px) {
+  .list-with-calendar { grid-template-columns: 1fr; gap: 0; }
+  .list-with-calendar > .update-calendar { margin: var(--space-5) 0 var(--space-2); max-width: 360px; }
+  .article-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+  .about-hero { gap: var(--space-6); }
+}
+@media (max-width: 600px) {
+  .intro { padding-block: var(--space-7) var(--space-8); }
+  .intro h1 { font-size: var(--fs-display); }
+  .article-header { padding-top: var(--space-6); }
+  .article-header .back-link { margin-bottom: var(--space-6); }
+  .about-hero { padding-block: var(--space-7); }
+  /* 手机上日历在列表上方，压扁格子，免得把第一条文章挤到首屏以外 */
+  .calendar-grid { gap: 2px; }
+  .calendar-cell { aspect-ratio: auto; height: 34px; }
+}
+/* === typography v1 (审美专家 2026-11-24) END === */
+
+/* === typography v1.1 (首页配图 / 今日资讯 / 手机折行，2026-11-24) START === */
+/* 1) 列表条目标题平衡换行，避免最后一行只剩一个字 */
+.writing-row h2,
+.news-headline,
+.article-card h3,
+.latest-news strong,
+.news-item h2,
+.topic-list h3 {
+  text-wrap: balance;
+}
+
+/* 2) 首页「今日资讯」与上方文章卡片同一套样式：黑体标题、内容在左、日期 + ↗ 在右侧同一列 */
+.latest-news {
+  grid-template-columns: minmax(0, 1fr) 140px;
+  gap: 32px;
+  align-items: start;
+  margin-top: 0;
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.latest-news > div { grid-column: 1; grid-row: 1; }
+.latest-news time { grid-column: 2; grid-row: 1; color: var(--muted); }
+.latest-news b { grid-column: 2; grid-row: 1; justify-self: end; }
+.latest-news p {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+}
+.latest-news strong {
+  margin: var(--space-2) 0 0;
+  font-family: var(--sans);
+  font-size: var(--fs-item);
+  line-height: var(--lh-item);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--ls-cjk);
+}
+@media (max-width: 600px) {
+  .latest-news { grid-template-columns: 1fr; gap: var(--space-3); }
+  .latest-news time { grid-column: 1; grid-row: 2; }
+  .latest-news b { grid-column: 1; grid-row: 2; }
+}
+/* 3) 首页配图：桌面改横向 1.2（原 0.92 竖图在 44px 标题旁过重）；860px 以下不变 */
+@media (min-width: 861px) {
+  .intro-image img { aspect-ratio: 1.2; }
+}
+/* === typography v1.1 END === */

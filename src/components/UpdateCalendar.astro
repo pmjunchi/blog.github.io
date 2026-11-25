@@ -1,0 +1,141 @@
+---
+/**
+ * 更新日历：构建时按「有内容的月份」静态生成每个月的日历，少量原生 JS 负责翻月和日期筛选。
+ * - 某天只有 1 条：日期直接链接到该条。
+ * - 某天有多条：日期链接到 #date-YYYY-MM-DD，列表按 data-date 高亮当天条目。
+ * - 没有 JS 时所有月份都显示，链接照样可用。
+ */
+export interface CalendarEntry {
+  date: string; // YYYY-MM-DD
+  title: string;
+  url: string;
+}
+
+interface Props {
+  entries: CalendarEntry[];
+  label: string;
+  /** 列表容器的选择器，用于多条时筛选高亮 */
+  listSelector?: string;
+  /** 计数单位，如「篇」「天」 */
+  unit?: string;
+}
+
+const { entries, label, listSelector = "", unit = "篇" } = Astro.props;
+
+const byDay = new Map<string, CalendarEntry[]>();
+for (const e of entries) {
+  if (!byDay.has(e.date)) byDay.set(e.date, []);
+  byDay.get(e.date)!.push(e);
+}
+
+const monthKeys = [...new Set(entries.map((e) => e.date.slice(0, 7)))].sort();
+const weekdays = ["一", "二", "三", "四", "五", "六", "日"];
+
+const months = monthKeys.map((key) => {
+  const [y, m] = key.split("-").map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1));
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const lead = (first.getUTCDay() + 6) % 7; // 周一开头
+  const cells: ({ day: number; date: string; items: CalendarEntry[] } | null)[] = Array(lead).fill(null);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = `${key}-${String(d).padStart(2, "0")}`;
+    cells.push({ day: d, date, items: byDay.get(date) ?? [] });
+  }
+  while (cells.length % 7) cells.push(null);
+  const count = entries.filter((e) => e.date.startsWith(key)).length;
+  return { key, title: `${y} 年 ${m} 月`, cells, count };
+});
+
+const latestKey = monthKeys[monthKeys.length - 1];
+---
+
+{months.length > 0 && (
+  <section class="update-calendar" aria-label={label} data-calendar data-list={listSelector} data-unit={unit}>
+    <div class="calendar-head">
+      <p class="section-label">{label}</p>
+      <div class="calendar-nav">
+        <button type="button" data-prev aria-label="上一个有更新的月份">←</button>
+        <button type="button" data-next aria-label="下一个有更新的月份">→</button>
+      </div>
+    </div>
+    {months.map((month) => (
+      <div class="calendar-month" data-month={month.key} data-latest={month.key === latestKey ? "" : undefined}>
+        <p class="calendar-title">
+          <strong>{month.title}</strong>
+          <span>{month.count} {unit}</span>
+        </p>
+        <div class="calendar-grid" role="grid">
+          {weekdays.map((w) => <span class="calendar-weekday" aria-hidden="true">{w}</span>)}
+          {month.cells.map((cell) =>
+            !cell ? (
+              <span class="calendar-cell is-empty" />
+            ) : cell.items.length === 0 ? (
+              <span class="calendar-cell">{cell.day}</span>
+            ) : (
+              <a
+                class="calendar-cell has-entry"
+                href={cell.items.length === 1 ? cell.items[0].url : `#date-${cell.date}`}
+                data-date={cell.date}
+                data-multi={cell.items.length > 1 ? "" : undefined}
+                title={cell.items.map((i) => i.title).join(" / ")}
+                aria-label={`${cell.date}：${cell.items.length} ${unit}`}
+              >
+                {cell.day}
+                {cell.items.length > 1 && <sup>{cell.items.length}</sup>}
+              </a>
+            ),
+          )}
+        </div>
+      </div>
+    ))}
+    <p class="calendar-filter" data-filter hidden>
+      <span data-filter-text></span>
+      <a href="#" data-clear>显示全部</a>
+    </p>
+  </section>
+)}
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-calendar]")) {
+    const months = [...root.querySelectorAll<HTMLElement>("[data-month]")];
+    const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
+    let index = Math.max(0, months.findIndex((m) => m.hasAttribute("data-latest")));
+
+    const show = (i: number) => {
+      index = Math.min(Math.max(i, 0), months.length - 1);
+      months.forEach((m, k) => (m.hidden = k !== index));
+      prev.disabled = index === 0;
+      next.disabled = index === months.length - 1;
+    };
+    root.classList.add("is-enhanced");
+    show(index);
+    prev.addEventListener("click", () => show(index - 1));
+    next.addEventListener("click", () => show(index + 1));
+
+    // 多条同日：按 hash 高亮列表里的当天条目
+    const list = root.dataset.list ? document.querySelector<HTMLElement>(root.dataset.list) : null;
+    const filter = root.querySelector<HTMLElement>("[data-filter]")!;
+    const filterText = root.querySelector<HTMLElement>("[data-filter-text]")!;
+    const applyHash = () => {
+      const match = location.hash.match(/^#date-(\d{4}-\d{2}-\d{2})$/);
+      root.querySelectorAll(".has-entry").forEach((a) => a.classList.toggle("is-active", !!match && (a as HTMLElement).dataset.date === match[1]));
+      if (!list) return;
+      const rows = [...list.querySelectorAll<HTMLElement>("[data-date]")];
+      rows.forEach((r) => r.classList.toggle("is-dimmed", !!match && r.dataset.date !== match[1]));
+      filter.hidden = !match;
+      if (match) {
+        filterText.textContent = `${match[1]} 共 ${rows.filter((r) => r.dataset.date === match[1]).length} ${root.dataset.unit ?? ""}`;
+        const monthIdx = months.findIndex((m) => m.dataset.month === match[1].slice(0, 7));
+        if (monthIdx >= 0) show(monthIdx);
+      }
+    };
+    root.querySelector("[data-clear]")!.addEventListener("click", (e) => {
+      e.preventDefault();
+      history.replaceState(null, "", location.pathname);
+      applyHash();
+    });
+    window.addEventListener("hashchange", applyHash);
+    applyHash();
+  }
+</script>

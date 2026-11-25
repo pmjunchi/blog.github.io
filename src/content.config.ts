@@ -34,7 +34,8 @@ const newsItem = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
   url: z.url({ protocol: /^https?$/ }),
-  insight: z.string().min(1),
+  /** 没有洞察时不写该字段（不补编）。 */
+  insight: z.string().min(1).optional(),
 });
 
 const news = defineCollection({
@@ -42,6 +43,8 @@ const news = defineCollection({
   schema: z.object({
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     title: z.string().optional(),
+    /** 当天一句话提炼（约 20–40 字），列表页和首页只显示这句话。 */
+    headline: z.string().min(1).max(80).optional(),
     items: z.array(newsItem).min(1),
   }),
 });
