@@ -98,7 +98,7 @@ node scripts/sync-obsidian.mjs --scan-all # 只读审计：扫描整个公众号
   所以评分既不会上页面，也不会进公开仓库。写入 `src/content/news/YYYY-MM-DD.json`。
 - 校验：日期与文件名一致、字段非空、url 为 http(s)；`example.com` 或带「【示例】」的条目视为示例数据，拒绝发布。
 - 资讯只新增/更新，不自动删除。
-- 资讯脚本目前还不产出这个文件，改造方案见 `scripts/news-export-proposal.md`（只是草案，未改原脚本）。
+- 资讯脚本在筛选和洞察完成后（不依赖云之家是否发送成功）会写出该文件；headline 优先用现有模型提炼一句，失败则用第一条标题（截到 40 字）。改造前备份见资讯目录 `backups/资讯推送20260408.py.2026-11-29-before-site-export`。更早的方案草案仍在 `scripts/news-export-proposal.md`（其中「推送成功后才导出」已被后来的授权覆盖）。
 
 ## --apply 与 push
 
@@ -114,4 +114,20 @@ node scripts/sync-obsidian.mjs --scan-all # 只读审计：扫描整个公众号
 
 ## 定时运行
 
-`scripts/com.wujunchi.blog-sync.plist.draft` 是 LaunchAgent 草案，**没有安装、没有加载**。审过后再决定。
+已安装 `local.wujunchi.site-sync`：每天 08:30（资讯任务 07:58 之后）运行 `scripts/site-sync.sh`，
+先 `git pull --ff-only`，再执行本目录的 `sync-obsidian.mjs --apply --push`（需 `WJC_SYNC_ALLOW_PUSH=1`，脚本已设置）。
+敏感扫描命中则整篇/整天拦下、不推送该内容。无变化或当天没有资讯文件时正常退出。
+日志：`~/Library/Logs/wujunchi-site-sync.log` 与 `wujunchi-site-sync.error.log`。
+
+```bash
+# 停用
+launchctl unload ~/Library/LaunchAgents/local.wujunchi.site-sync.plist
+
+# 重新启用
+launchctl load ~/Library/LaunchAgents/local.wujunchi.site-sync.plist
+
+# 查看
+launchctl list | grep wujunchi.site-sync
+```
+
+仓库里的安装副本是 `scripts/local.wujunchi.site-sync.plist`。更早的 `scripts/com.wujunchi.blog-sync.plist.draft` 仍是未采用的草案（当时是工作日 08:20、默认 dry-run），不要加载它。
