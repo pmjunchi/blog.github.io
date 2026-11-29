@@ -772,6 +772,7 @@ p {
 .intro-image img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 0.92;
   object-fit: cover;
   border-radius: 16px;
