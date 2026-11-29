@@ -1514,3 +1514,8 @@ p {
   .intro-image img { aspect-ratio: 1.2; }
 }
 /* === typography v1.1 END === */
+
+/* === typography v1.2 (homepage daily news section, 2026-11-29) START === */
+.daily-news { padding-block: var(--section-gap); }
+.daily-news .section-heading { margin-bottom: var(--space-5); }
+/* === typography v1.2 END === */

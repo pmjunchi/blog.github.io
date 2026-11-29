@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { displayDate, dotDate, getNews, getWriting, newsHeadline, newsUrl, tagLine, writingUrl } from "../lib/content";
 
 const latest = (await getWriting()).slice(0, 3);
-const latestNews = (await getNews())[0];
+const recentNews = (await getNews()).slice(0, 3);
 ---
 
 <Base>
@@ -54,17 +54,28 @@ const latestNews = (await getNews())[0];
         <div class="article-date"><span>{dotDate(displayDate(entry))}</span><span aria-hidden="true">↗</span></div>
       </a>
     ))}
-    {latestNews && (
-      <a class="latest-news" href={newsUrl(latestNews)}>
-        <time datetime={latestNews.data.date}>{latestNews.data.date.replaceAll("-", ".")}</time>
-        <div>
-          <p>今日资讯 · {latestNews.data.items.length} 条</p>
-          <strong>{newsHeadline(latestNews)}</strong>
-        </div>
-        <b aria-hidden="true">↗</b>
-      </a>
-    )}
   </section>
+
+  {recentNews.length > 0 && (
+    <section class="daily-news page-shell">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">Daily news</p>
+          <h2>每天一句，记录 AI 在发生什么。</h2>
+        </div>
+        <a href="/news/">查看全部 <span aria-hidden="true">→</span></a>
+      </div>
+      {recentNews.map((day) => (
+        <a class="article-card" href={newsUrl(day)}>
+          <div>
+            <p class="article-kicker">{day.data.items.length} 条</p>
+            <h3>{newsHeadline(day)}</h3>
+          </div>
+          <div class="article-date"><span>{day.data.date.replaceAll("-", ".")}</span><span aria-hidden="true">↗</span></div>
+        </a>
+      ))}
+    </section>
+  )}
 
   <section class="topics page-shell">
     <div class="section-heading">
