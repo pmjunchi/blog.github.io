@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-26",
+  "headline": "AI实验室做个性化系统应用；模型评测与循环架构，具身智能受通用模型冲击",
+  "items": [
+    {
+      "title": "AI labs will take over the OS with personalized apps, so I'm buying Big Tech and Big AI stock",
+      "summary": "就在一个月前，这种说法还极具争议；如今已成为现实：Claude 正在打造自己的个性化 macOS 应用，接下来很可能就是 iOS 应用……",
+      "url": "https://levels.io/ai-labs-take-over-the-os"
+    },
+    {
+      "title": "Gemini 4 Neon beat GPT-6.2 and Claude in my 25-task AI benchmark",
+      "summary": "Claire Vo 用 25 项任务测试了六款 AI 模型，涵盖编程、写作和创意工作。Gemini 4 Neon 胜出，GPT-6.2 表现不及预期，而 Opus 5.5 仍是她最喜欢使用的模型。她还设计了一项测试，用于衡量各模型在实际使用中会带来多大的挫败感。",
+      "url": "https://www.lennysnewsletter.com/p/gemini-4-neon-beat-gpt-62-and-claude"
+    },
+    {
+      "title": "AI 101: GLM-5.4, Inkling 2 Mini - Why Looped Transformers, and Why Now?",
+      "summary": "Z.ai 和 Thinking Machines 通过复用模型层能获得什么，以及其他研究人员为何也在尝试这种方法",
+      "url": "https://www.turingpost.com/p/glm-5-4-inkling-2-mini-why-looped-transformers-and-why-now"
+    },
+    {
+      "title": "通用大模型已经杀进来了，具身智能靠「微调续命」还能撑多久？",
+      "summary": "零样本泛化离我们还遥远吗？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651076132&idx=1&sn=b275d89079bea4d585f24b284a83baa0"
+    }
+  ]
+}

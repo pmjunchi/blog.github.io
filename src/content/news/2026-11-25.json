@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-25",
+  "headline": "工程提速与机器人点云操作；本地记忆、医疗开源模型与 Exa 融资传闻",
+  "items": [
+    {
+      "title": "Engineering at Machine Speed",
+      "summary": "Artemis Security 联合创始人兼 CTO Dan Shiebler 做客 Office Hours 节目，探讨如何以机器般的速度做工程。Artemis 如何在一个季度内合并超过 31,000 个拉取请求（PR），并在一天内交付大部分功能需求；为什么每位工程师都并行运行 4 到 8 个编程智能体；以及评估流程如何……",
+      "url": "https://tomtunguz.com/engineering-at-machine-speed-office-hours/"
+    },
+    {
+      "title": "从2D图像到3D点云，机器人操作性能能提升多少？北大等团队提出JEPA4R",
+      "summary": "一个点云世界模型，让机器人学会抓取、推动和灵巧操作",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651075852&idx=3&sn=c8d8005bb205d8b88bfb2215f9066f8b"
+    },
+    {
+      "title": "Neo4j Releases Relate: Open-Source, Local Memory for AI Agents",
+      "summary": "直接从你的应用中查询已连接的数据",
+      "url": "https://www.turingpost.com/p/neo4j-relate-local-memory-for-ai-agents"
+    },
+    {
+      "title": "SCOOP: AI Search Platform Exa in Talks to Raise Fresh Funds at Around a $7 Billion Valuation",
+      "summary": "Exa 正洽谈一轮 D 轮融资，估值 70 亿美元，预计由 Menlo Ventures 领投。",
+      "url": "https://www.newcomer.co/p/scoop-ai-search-platform-exa-in-talks"
+    },
+    {
+      "title": "560B开源，医疗健康版DeepSeek来了！",
+      "summary": "让AI学会像医生一样思考。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651075852&idx=1&sn=583b80f42ea942315343c859db884807"
+    }
+  ]
+}

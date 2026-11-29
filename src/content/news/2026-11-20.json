@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-20",
+  "headline": "关注智能体安全与落地；英伟达提升记忆吞吐，模型试做蛋白质推理",
+  "items": [
+    {
+      "title": "Your AI agents are moving at machine speed. Is your security? 🛡️",
+      "summary": "Rubrik 指南：AI 智能体的 15 种现实世界风险",
+      "url": "https://www.turingpost.com/p/15-ai-agent-risks-rubrik-recommends"
+    },
+    {
+      "title": "写入记忆，何必读完整个网络？英伟达SEED每GPU吞吐最高提升42%",
+      "summary": "NVIDIA 拆解混合模型的\"读写不对称性\"。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651075302&idx=3&sn=3638e59c38cbc04d5ff6d800abd49c51"
+    },
+    {
+      "title": "语言模型推理折叠蛋白质？把3D结构塞进思维链，超越AlphaFold3、IsoDDE与Claude Opus",
+      "summary": "SimpleX 开放Tetra-1 Preview 试用，迈向微观世界的生物推理。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651075302&idx=1&sn=1badc9c3cd5176dcd98e705345707a2d"
+    },
+    {
+      "title": "#9: The Brutal Truth of AI Adoption: Nobody Needs Your Agent",
+      "summary": "让我们讨论 AI 落地如何成为 IT 部门的问题。",
+      "url": "https://www.turingpost.com/p/brutal-truth-of-ai-adoption-nobody-needs-your-agent"
+    },
+    {
+      "title": "Simon Willison on AI Agents, the Future of Software, and Why We Should Build Weirder Things",
+      "summary": "西蒙·威利森与克谢尼娅·塞探讨测试 AI 编程智能体、自动化为何反而可能让工作更繁重，以及当任何人都能开发千奇百怪的软件时会发生什么。",
+      "url": "https://www.turingpost.com/p/simon-willison-on-ai-agents-the-future-of-software-and-why-we-should-build-weirder-things"
+    }
+  ]
+}
