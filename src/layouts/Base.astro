@@ -24,6 +24,7 @@ const currentPath = Astro.url.pathname;
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />

@@ -1273,6 +1273,11 @@ p {
   display: none;
 }
 
+/* 有 JS 时先按增强后的样子排版，避免脚本运行前所有月份堆叠导致布局跳动（CLS） */
+.js .update-calendar .calendar-nav { display: flex; }
+.js .update-calendar .calendar-month + .calendar-month { margin-top: 0; }
+.js .update-calendar:not(.is-enhanced) .calendar-month:not([data-latest]) { display: none; }
+
 /* === typography v1 (审美专家 2026-11-24) START === */
 /* ===== 排版令牌（追加到 global.css 末尾；后写的规则覆盖前面的重复定义） ===== */
 :root {
