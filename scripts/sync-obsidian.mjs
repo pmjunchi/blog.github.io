@@ -11,6 +11,29 @@ import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import { loadScanner } from "./lib/sensitive-scan.mjs";
 
+// ---------- 分段计时（写进日志，方便看慢在哪一步）----------
+const T0 = performance.now();
+let tPrev = T0;
+const timings = [];
+function mark(label) {
+  const now = performance.now();
+  timings.push([label, now - tPrev]);
+  tPrev = now;
+}
+/** 读取 Obsidian 目录这一步超过这个秒数，多半是 macOS 在等「文稿」文件夹访问授权弹窗。 */
+const SLOW_SOURCE_SECONDS = 30;
+function printTimings() {
+  const fmt = (ms) => (ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${Math.round(ms)}ms`);
+  console.log(`\n耗时：${timings.map(([l, ms]) => `${l} ${fmt(ms)}`).join("；")}；合计 ${fmt(performance.now() - T0)}`);
+  const srcMs = timings.filter(([l]) => l === "访问 Obsidian 目录" || l === "读取文章来源").reduce((n, [, ms]) => n + ms, 0);
+  if (srcMs > SLOW_SOURCE_SECONDS * 1000) {
+    console.log(
+      `  ! 读取 Obsidian 目录用了 ${fmt(srcMs)}：通常是 macOS 弹出了「node 想访问文稿文件夹」的授权窗口，脚本一直等到有人点「允许」。` +
+        `可在 系统设置 → 隐私与安全性 → 文件和文件夹 里给 node 打开「文稿」权限（升级 node 后可能需要重新授权）。`,
+    );
+  }
+}
+
 const SCRIPTS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(SCRIPTS_DIR, "..");
 const DEFAULT_VAULT = path.join(os.homedir(), "Documents/打造最好的产品");
@@ -383,6 +406,7 @@ function planWriting(ctx, plan) {
       continue;
     }
     const target = path.join(REPO, WRITING_OUT, `${a.slug}.md`);
+    const changesBefore = plan.adds.length + plan.updates.length + plan.deletes.length;
     addWrite(plan, target, Buffer.from(a.output, "utf8"), `文章《${a.title}》 ← ${a.sourceRel}`);
     const imgDir = path.join(REPO, IMAGES_OUT, a.slug);
     const wanted = new Set();
@@ -392,7 +416,8 @@ function planWriting(ctx, plan) {
       addWrite(plan, dest, fs.readFileSync(img.src), `图片 ← ${path.relative(ctx.source, img.src)}`);
     }
     for (const f of walk(imgDir, () => true)) if (!wanted.has(f)) plan.deletes.push({ path: f, note: "文章不再引用的图片" });
-    if (a.warnings.length) plan.warnings.push({ source: a.sourceRel, warnings: a.warnings });
+    const changed = plan.adds.length + plan.updates.length + plan.deletes.length > changesBefore;
+    if (a.warnings.length) plan.warnings.push({ source: a.sourceRel, warnings: a.warnings, changed });
     plan.published.push({ title: a.title, slug: a.slug, source: a.sourceRel, images: a.images.length });
   }
   for (const [slug, ex] of existing) {
@@ -492,8 +517,12 @@ function report(plan, ctx) {
     }
   }
   if (plan.warnings.length) {
+    // 日常 --apply 只展开本次有改动文章的提醒；未改动文章的既有提醒（如微信图床）每天重复，只给计数。dry-run 仍全部列出。
+    const shown = ctx.apply ? plan.warnings.filter((w) => w.changed !== false) : plan.warnings;
+    const hidden = plan.warnings.length - shown.length;
     console.log(`\n提醒`);
-    for (const w of plan.warnings) for (const msg of w.warnings) console.log(`  ! ${w.source}：${msg}`);
+    for (const w of shown) for (const msg of w.warnings) console.log(`  ! ${w.source}：${msg}`);
+    if (hidden) console.log(`  （另有 ${hidden} 篇未改动文章的既有提醒，如微信图床防盗链，未展开；不带 --apply 运行可查看全部）`);
   }
 }
 
@@ -509,20 +538,24 @@ function apply(plan, ctx) {
     fs.writeFileSync(w.path, w.content);
   }
   for (const d of plan.deletes) fs.rmSync(d.path, { force: true });
+  mark("写入文件");
   git(["add", "-A", "--", ...MANAGED_PATHS]);
   const staged = git(["diff", "--cached", "--name-only", "--", ...MANAGED_PATHS]).trim();
   if (!staged) {
     console.log("\n没有需要提交的变化。");
+    mark("git 检查");
     return;
   }
   const stamp = new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
   const msg = `sync: 新增 ${plan.adds.length} / 更新 ${plan.updates.length} / 删除 ${plan.deletes.length}（${stamp} UTC+8）`;
   git(["commit", "-m", msg, "--", ...MANAGED_PATHS], { stdio: ["ignore", "pipe", "pipe"] });
   console.log(`\n✔ 已在本地提交：${git(["log", "-1", "--format=%h %s"]).trim()}`);
+  mark("git 提交");
   if (ctx.push) {
     if (process.env.WJC_SYNC_ALLOW_PUSH !== "1") fail("拒绝 push：需要同时设置环境变量 WJC_SYNC_ALLOW_PUSH=1。本地提交已保留。");
     git(["push", "origin", "HEAD:main"], { stdio: "inherit" });
     console.log("✔ 已 push 到 origin/main");
+    mark("git push");
   } else {
     console.log("未 push（push 需要 --push 且 WJC_SYNC_ALLOW_PUSH=1）。");
   }
@@ -550,6 +583,7 @@ function scanAll(ctx) {
 
 // ---------- main ----------
 const args = parseArgs(process.argv.slice(2));
+mark("启动与参数");
 if (!fs.existsSync(args.source)) fail(`文章来源目录不存在：${args.source}`);
 if (args.only) {
   const real = fs.existsSync(args.only) ? fs.realpathSync(args.only) : null;
@@ -560,28 +594,36 @@ if (args.only) {
 // 统一用真实路径（macOS 上 /tmp → /private/tmp 等符号链接），保证「是否在可同步目录内」判断准确
 args.source = fs.realpathSync(args.source);
 if (fs.existsSync(args.vault)) args.vault = fs.realpathSync(args.vault);
+mark("访问 Obsidian 目录");
 const ctx = {
   ...args,
   sourceReal: args.source,
   scanner: loadScanner(SCRIPTS_DIR),
 };
+mark("加载敏感规则");
 if (args.scanAll) {
   scanAll(ctx);
   process.exit(0);
 }
 ctx.imageIndex = buildImageIndex(args.source);
+mark("读取文章来源");
 const plan = { adds: [], updates: [], deletes: [], unchanged: [], blocked: [], warnings: [], published: [] };
 if (args.writing) planWriting(ctx, plan);
+mark("文章转换与敏感扫描");
 if (args.news) planNews(ctx, plan);
+mark("资讯");
 report(plan, ctx);
 if (args.preview) {
   for (const w of [...plan.adds, ...plan.updates]) {
     fs.mkdirSync(path.dirname(w.path), { recursive: true });
     fs.writeFileSync(w.path, w.content);
   }
+  mark("写入预览");
+  printTimings();
   console.log(`\n✔ 预览：已写入工作区 ${plan.adds.length + plan.updates.length} 个文件（未删除、未提交、未 push）。撤回：git checkout / git clean 这些文件。`);
   process.exit(plan.blocked.length ? 3 : 0);
 }
 if (args.apply) apply(plan, ctx);
 else console.log("\n（dry-run：未写入任何文件。确认无误后加 --apply 写入并本地提交。）");
+printTimings();
 process.exit(plan.blocked.length ? 3 : 0);
