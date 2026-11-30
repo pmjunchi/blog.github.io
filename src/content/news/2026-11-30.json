@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "headline": "AI代码生成与自主优化并行，价值重心转向验证、协作和行业场景",
+  "items": [
+    {
+      "title": "AI自主优化昇腾Kernel：探索自己的RSI路径，引起Anthropic联合创始人Jack Clark关注",
+      "summary": "当 AI 开始参与优化运行 AI 的计算基础设施，算力效率提升也有机会成为 AI 自主改进的重要组成部分。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651076822&idx=3&sn=cf2cdb6dd460200c737fd87e239c5f6c",
+      "insight": "若AI自主优化昇腾Kernel能形成稳定闭环，芯片厂商与云服务商有望通过降低适配成本、提升算力利用率来强化基础设施壁垒。"
+    },
+    {
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "summary": "人工智能模型如今可以通过编写代码来创作精美图像。与图像生成模型生成的图片相比，这些图像更易于编辑和复用。专用图像模型在生成照片级逼真图像方面仍然很有用。",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "insight": "代码驱动的AI图像更易编辑和复用，其商业价值在于把一次性视觉生成转化为可嵌入企业设计流程的持续性生产资料。"
+    },
+    {
+      "title": "NeurIPS 2026｜基模告别重训！港科大、混元开源Rosetta：终结基模「学新忘旧」",
+      "summary": "只要在已有基模上「长新能力」，都可以用这套通解。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651076720&idx=2&sn=d375259d0dfaea462ea23093a9ae08bd",
+      "insight": "Rosetta若能以较低成本为基模持续扩展能力，模型厂商可减少重复训练投入并加快功能商业化，但实际收益仍取决于兼容性和落地效果。"
+    },
+    {
+      "title": "Coding is solved—now what do we do? | Simon Willison",
+      "summary": "西蒙·威利森表示，过去一年人工智能对软件工程的影响，超过了他整个职业生涯中的影响。如今，人工智能可以帮助人们开发游戏，并解决过去被认为不可能的问题。工程师必须适应快速变化，找到创造价值的新方式。",
+      "url": "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do",
+      "insight": "随着代码编写环节的自动化程度提升，企业竞争优势将更多转向问题定义、结果验证与行业流程整合，而非单纯采购开发工具。"
+    },
+    {
+      "title": "What Does AI Abundance Actually Mean? Google DeepMind's Alex Imas on Jobs, Agents, and Who Gets to Benefit",
+      "summary": "AGI 经济学的指南",
+      "url": "https://www.turingpost.com/p/what-does-ai-abundance-actually-mean-google-deepmind-s-alex-imas-on-jobs-agents-and-who-gets-to-bene",
+      "insight": "AI普及后的商业机会可能从通用人力替代转向代理系统、分配机制和行业场景创新，而收益归属取决于企业如何设计采用与协作模式。"
+    }
+  ]
+}
