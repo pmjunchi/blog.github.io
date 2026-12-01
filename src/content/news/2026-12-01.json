@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-01",
+  "headline": "AI正从个人提效转向团队协作与流程自动化，技术降本加速规模化商用",
+  "items": [
+    {
+      "title": "My AI video stack: 5 workflows with Gemini 4 Neon and Claude Opus 5.5",
+      "summary": "Claire Vo 分享了五种用于制作视频及其他创意内容的 AI 工作流。她利用 AI 将录音、产品更新和博客文章转化为短视频、音乐视频和播客。她还为自己的孩子制作视频，并创建了自定义美颜滤镜。",
+      "url": "https://www.lennysnewsletter.com/p/my-ai-video-stack-5-workflows-with",
+      "insight": "其商业价值在于用可复用工作流将音频、文档等素材批量转化为多格式内容，从而缩短制作周期、扩大传播覆盖并支持个性化服务。"
+    },
+    {
+      "title": "不加数据、不扩参数，训练速度狂飙近7倍！这家公司让AI自己重构网络架构",
+      "summary": "元模型为世界模型重新设计网络架构，进一步挖掘模型潜力。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651077091&idx=1&sn=e0ac6ecfb1a4fae9cd0c88b8ab21065c",
+      "insight": "若自动重构网络架构的效果可稳定复现，企业可在不增加数据和参数规模的前提下降低训练成本、加快模型迭代并提升算力投资效率。"
+    },
+    {
+      "title": "线性注意力大「瘦身」！循环状态无损压到6-bit",
+      "summary": "一个面向Delta规则循环状态的时空联合后训练量化框架",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651077091&idx=2&sn=c7e238b5f0cab22298d3d2f4f9196b44",
+      "insight": "循环状态压缩至6-bit且保持无损，有望降低大模型推理的显存与带宽成本，为长上下文和资源受限场景的规模化商用创造条件。"
+    },
+    {
+      "title": "The Organizational AI Gap",
+      "summary": "AI 让少数员工的生产力大幅提升，但大多数 AI 工具都是为个人独立使用而设计的。各家公司正在尝试将 AI 应用于团队协作、共享工具和自动化工作流，但每种方式都面临挑战。核心任务是设计一种能与人良好协作、并帮助整个……的 AI。",
+      "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+      "insight": "企业AI的价值重心正从个人提效工具转向团队协作、共享知识与流程自动化，能否打通组织系统并建立治理机制将直接决定付费与续用意愿。"
+    },
+    {
+      "title": "Standards vs Differences",
+      "summary": "复杂系统需要共享规则和基础组件，以支持多样性。标准 AI 协议将帮助 AI 智能体协同工作。归根结底，各具特色的 AI 可以帮助每个人表达自身的独特之处。",
+      "url": "https://kk.org/thetechnium/standards-vs-differences/",
+      "insight": "标准协议与差异化智能体并存可降低系统集成和供应商替换成本，同时保留垂直场景的独特能力，为开放型AI服务生态创造商业空间。"
+    }
+  ]
+}
