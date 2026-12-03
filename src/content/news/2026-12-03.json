@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-03",
+  "headline": "主权AI融资与欧盟AI法案正重塑资本配置和AI行业格局",
+  "items": [
+    {
+      "title": "SCOOP: Khosla Ventures to Back UK Sovereign AI Startup Valarian in Tranched Round",
+      "summary": "Valarian是一家英国主权AI初创公司，正洽谈约2.5亿美元的一轮融资。Khosla Ventures可能参与投资，若交易达成，公司估值最高可达15亿美元。该公司受到关注，反映出人们对政府系统和敏感应用遭到网络攻击的担忧日益加剧。",
+      "url": "https://www.newcomer.co/p/scoop-khosla-ventures-to-back-uk",
+      "insight": "若约2.5亿美元融资按最高15亿美元估值落地，主权AI将更容易吸引风险资本与政府预算，但高估值也会把订单转化、交付可靠性和持续收入变成核心检验。"
+    },
+    {
+      "title": "The EU AI Act outlawed AI just as it mattered and cemented a historic wealth transfer to the US",
+      "summary": "这也确实很重要。2023年，随着著名的《欧盟人工智能法案》出台，欧洲几乎迅速全面禁止了人工智能，而恰逢地缘政治形势变得极其……",
+      "url": "https://levels.io/eu-ai-act-wealth-transfer-us",
+      "insight": "《欧盟人工智能法案》提高市场准入的合规固定成本，可能促使资源有限的中小企业退出或转向美国平台，同时放大具备合规、算力和全球部署能力供应商的商业价值。"
+    },
+    {
+      "title": "Anthropic & OpenAI should release their secret internal models",
+      "summary": "阿莫戴先生，如果您追求透明，如果希望Anthropic和OpenAI的发展节奏可控，如果追求目标对齐，就来到这道门前。阿莫戴先生，打开这道门！阿莫戴先生，拆掉这堵墙！",
+      "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+      "insight": "围绕内部模型公开的争论将影响AI行业的信任与生态格局，分层披露、开放接口和可验证评测或比完整开源更能兼顾透明度、知识产权与安全护城河。"
+    },
+    {
+      "title": "Joining Engram and seeing the magic",
+      "summary": "作者加入Engram，探索处理知识的新方式。他们相信，伟大技术源于从工作中发现美与可能性，而不只是关注技术产生的影响。Engram旨在打造能够与人类共同学习的模型，让这种奇妙感变得具体可感。",
+      "url": "https://thesephist.com/posts/engram/",
+      "insight": "把知识处理和人机协同转化为可感知的生产率体验，可能比单纯强调模型性能更能形成企业级AI的采用壁垒与定价空间，但最终仍需以用户留存和付费转化验证。"
+    }
+  ]
+}
