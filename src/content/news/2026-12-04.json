@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04",
+  "headline": "AI智能体提升开发效率，产品决策质量与运行时安全治理成为关键",
+  "items": [
+    {
+      "title": "The PRD Is Now the Most Important Document",
+      "summary": "Artemis 利用 AI 智能体，以惊人的速度构建并交付软件。\n当编写代码的成本变得低廉，关键技能便是决定要开发什么，并验证其是否正常运行。\n清晰的产品规划有助于团队拒绝低价值需求。",
+      "url": "https://tomtunguz.com/dan-shiebler-office-hours-debrief/",
+      "insight": "当开发效率因 AI 提升后，企业竞争力将更多取决于产品决策质量，强化需求筛选与上线验证有望减少研发浪费并提升投入产出。"
+    },
+    {
+      "title": "Attackers move at machine speed. So do your AI agents🛡️",
+      "summary": "现场演示：在运行时管控 AI 智能体，无需全面恢复即可撤销其错误操作",
+      "url": "https://www.turingpost.com/p/attackers-move-at-machine-speed-so-do-your-ai-agents",
+      "insight": "支持智能体运行时监管与错误操作回滚，可将安全治理嵌入业务执行流程，成为企业采用自主智能体时降低风险与运维成本的关键卖点。"
+    },
+    {
+      "title": "20VC: Leopold's $1 Trillion AI Revenue Prediction | OpenAI Spends $45BN in a Year & Fundraise Hits a Wall | a16z Targets $20 Billion New Fund | Why YC is the Rolex of Startups",
+      "summary": "摘要\n随着 AI 驱动的公司为增长需要前所未有的资本，风险投资正经历结构性转变，转向超大规模、平台级基金。利奥波德·阿申布伦纳近期对 AI 发展的分析指出，当前收入预测与快速扩张之间可能存在脱节……",
+      "url": "https://app.podwise.ai/dashboard/episodes/9706418",
+      "insight": "若 AI 企业持续依赖巨额资本，超大基金可能进一步向少数具备规模化收入和融资能力的平台型公司集中，从而重塑行业竞争格局与融资门槛。"
+    },
+    {
+      "title": "Massively Surveilling Ourselves",
+      "summary": "大规模监控我们自己\nAI 对上下文需求的终点",
+      "url": "https://feedyour.email/posts/5nvvs9x60y426xzwkfu1h3d4",
+      "insight": "个人上下文与持续感知能力可能催生新的数据服务和智能体产品，但隐私授权、合规边界与用户信任将直接决定其商业化空间。"
+    }
+  ]
+}
