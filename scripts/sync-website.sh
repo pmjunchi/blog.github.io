@@ -21,15 +21,7 @@ stage=$(mktemp -d "${TMPDIR:-/tmp}/wjc-site.XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
 status=0
 # 仅复制公开导出，不读取私有发送记录。当天无导出时单独跑官网采集，周末照常。
-if [[ -d "$EXPORT" ]]; then
-  for file in "$EXPORT"/????-??-??.json; do
-    [[ -f "$file" && ! -L "$file" ]] || continue
-    cp "$file" "$stage/"
-  done
-else
-  echo 'site-sync: 资讯导出目录不存在，请核对来源路径' >&2
-  status=1
-fi
+node scripts/website-sources.mjs news "$EXPORT" "$stage" || status=1
 # 前一天断网或升级时错过一轮，可于下一次运行补齐。已有日文件绝不重生成。
 for day in $(node -e 'for (const n of [1, 0]) console.log(new Date(Date.now()-n*86400000).toLocaleDateString("sv-SE",{timeZone:"Asia/Shanghai"}))'); do
   [[ ! -f "$stage/$day.json" && ! -f "src/content/news/$day.json" ]] || continue
@@ -55,10 +47,10 @@ sync_content() {
 }
 sync_content --no-writing --source "$stage" --news-source "$stage"
 if [[ "$writing" -eq 1 ]]; then
-  if [[ -d "$WRITING" && -n "$(find "$WRITING" -type f -name '*.md' -print -quit)" ]]; then
+  if node scripts/website-sources.mjs writing "$WRITING"; then
     sync_content --no-news --source "$WRITING"
   else
-    echo 'site-sync: 公众号目录缺失或为空，保留已发布文章，资讯阶段独立执行' >&2
+    echo 'site-sync: 公众号目录不可用或为空，保留已发布文章，资讯阶段独立执行' >&2
     status=1
   fi
 fi
