@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-10",
+  "headline": "企业AI智能体加速落地，数据连接与可观测性成为关键",
+  "items": [
+    {
+      "title": "How Metaview hit 90% AI adoption company-wide | Nick Mayhew (CTO, Metaview)",
+      "summary": "Metaview raised company-wide AI adoption from under 20% to nearly 90% in less than a year.  \nIts teams used Claude Code and an MCP to make company data easy to query in plain English.  \nThe CTO also shares lessons from building Rook, an internal Slack coding agent.",
+      "url": "https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company",
+      "insight": "将企业数据自然语言查询与内部编码智能体结合，有助于提升知识流通和研发效率，为企业规模化落地生成式AI提供可复制路径。"
+    },
+    {
+      "title": "算力卡扛Prefill，平头哥PPU扛Decode：阿里跨机房异构推理实测，单位卡成本吞吐最高飙升1.82倍",
+      "summary": "从「拼单卡参数」到「拼系统工程」！",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651079314&idx=1&sn=10a29303aa4dcf8823d6a34b31d62332",
+      "insight": "跨机房异构推理及Prefill与Decode分工有望提升算力利用率、降低单位推理成本，为大规模AI服务部署创造成本优势。"
+    },
+    {
+      "title": "长程机器人智能体新基准｜RoboEscape：让大模型操控机器人逃密室，最强的也只逃出18.8%",
+      "summary": "机器人密室逃脱，最强模型也犯难。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651079314&idx=3&sn=4957744bfe273206f7b4e1cff505009b",
+      "insight": "RoboEscape的低通过率凸显长程机器人智能体仍面临可靠性瓶颈，相关企业需在评测、仿真和安全工程环节持续投入。"
+    },
+    {
+      "title": "AI 101: Why does everyone want AI agent traces?",
+      "summary": "一次运行就能显示智能体在哪里出了问题、较小的模型能学到什么，以及工作流本身何时需要修复。",
+      "url": "https://www.turingpost.com/p/why-does-everyone-want-ai-agent-traces",
+      "insight": "智能体运行轨迹与诊断能力可降低调试和治理成本，并可能成为企业采购AI智能体时关注的核心可观测性能力。"
+    },
+    {
+      "title": "Search Is Different in the AI Era: Our Investment in Exa",
+      "summary": "Agents have exploded over the last couple of years, and yet we’re still in the very early innings. At their core, AI agents consist of three things: 1) intelligence, 2) data, and 3) connectivity—the ability to work with other agents and systems. Intelligence reasons, connectivity lets an agent colla",
+      "url": "https://menlovc.com/perspective/search-is-different-in-the-ai-era-our-investment-in-exa/",
+      "insight": "Exa押注智能体检索，表明连接企业数据、工具与多智能体协作的基础设施可能成为AI平台竞争的关键入口。"
+    }
+  ]
+}

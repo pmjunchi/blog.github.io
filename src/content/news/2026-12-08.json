@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-08",
+  "headline": "AI应用正走向垂直场景产品化，成本控制与专业能力嵌入成为关键",
+  "items": [
+    {
+      "title": "How Prices Change with User Sophistication in AI",
+      "summary": "人工智能服务的价格正在下降，但智能体消耗的词元数量远多于以往，可能推高成本。企业可以采用按用量定价、设置限额、提供补贴或使用更高效的模型来应对。最佳方案取决于具体业务以及客户使用人工智能的方式。",
+      "url": "https://tomtunguz.com/how-prices-change-with-user-sophistication-in-ai/",
+      "insight": "企业可将AI定价与实际调用成本绑定，通过分层套餐、用量预算和模型路由兼顾收入可预测性与毛利保护。"
+    },
+    {
+      "title": "How two basketball coaches built an AI assistant coach with Claude Code | Bill Dettering and Mike Murphy (Hoopsalytics)",
+      "summary": "两名篮球教练曾利用人工智能将比赛统计数据转化为摘要、球探报告和阵容建议。他们使用 Claude Code，并根据自身的执教经验设计提示词，打造了这款助手。该工具帮助教练作出更清晰的决策，并以自己的语言分享见解。",
+      "url": "https://www.lennysnewsletter.com/p/how-two-basketball-coaches-built",
+      "insight": "将教练经验嵌入提示词并融入阵容决策流程，可形成具有专业壁垒和信任壁垒的垂直决策产品，为俱乐部、球探机构及青训平台提供订阅或私有化部署机会。"
+    },
+    {
+      "title": "A web app for running live transcription through Cohere Transcribe 2",
+      "summary": "西蒙·威利森开发了一款网页应用，用于试用 Cohere 的新型语音转文本模型。它可以转录上传的音频或麦克风录音，并可选择使用其中一个模型或同时使用两个模型。实时模式会在说话停顿期间处理语音，并随着用户讲话持续更新结果。",
+      "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+      "insight": "将实时转写封装为易嵌入的产品体验，并支持按准确率、延迟和成本比较多个模型，有助于从开发者试用转化出面向会议、媒体和无障碍场景的按量或订阅收入。"
+    },
+    {
+      "title": "国产安全大模型的最强扫地僧！跨越从发现到利用漏洞的天堑",
+      "summary": "揭秘扫地僧模型的技术跨越",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078752&idx=1&sn=dedbe4e81488ef1684307de2218b6d78",
+      "insight": "该模型若能以可验证方式打通漏洞发现、利用验证与修复闭环，将有机会降低企业安全工具链整合成本并支撑按席位、调用量或私有化部署收费，但“最强”仍需真实任务基准与合规审查佐证。"
+    },
+    {
+      "title": "LoomFormer：当Transformer学会逐Token重织回路",
+      "summary": "让每个头在每个 token 处，自己用注意力机制决定去连接前面任意层的哪些头。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078752&idx=3&sn=68799fae734093826e46f6784327fe77",
+      "insight": "若逐Token动态跨层连接能在保持模型效果的同时减少无效计算，便可能降低大模型推理成本与延迟，为长上下文、边缘部署及高并发AI服务创造成本优势。"
+    }
+  ]
+}

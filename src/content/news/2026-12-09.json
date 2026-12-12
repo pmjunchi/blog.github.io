@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-09",
+  "headline": "AI竞争正转向推理降本与数据产出效率",
+  "items": [
+    {
+      "title": "Inference Providers Move to Invest in GPUs as Neoclouds Demand Upfront Payment",
+      "summary": "Demand for AI inference is growing rapidly, bringing big funding rounds for companies like Baseten, Modal, and Fireworks. As GPU costs rise, cloud providers are requiring large upfront payments. Inference companies are now considering buying their own GPUs instead of renting them.",
+      "url": "https://www.newcomer.co/p/inference-providers-move-to-invest",
+      "insight": "推理算力采购正从弹性租用转向重资产自建，资金实力、融资成本与GPU利用率将成为云服务之外的竞争门槛。"
+    },
+    {
+      "title": "The Neapolitan AI Harness : Three Flavors for Optimum Performance",
+      "summary": "最佳的 AI 配置由三个模型组成：强大的规划模型、可靠的执行模型，以及快速且低成本的决策模型。规划模型只处理困难任务，执行模型完成大部分工作，决策模型负责分流请求。这种组合能以较低成本取得出色效果，并可处理许多任务。",
+      "url": "https://tomtunguz.com/the-three-models-every-ai-harness-needs/",
+      "insight": "规划、执行与决策模型的协同编排有望在保证任务质量的同时降低推理成本，为AI平台形成成本优势和商业差异化。"
+    },
+    {
+      "title": "刚刚，具身Scaling Law被改写！500小时跑赢5000小时",
+      "summary": "当具身智能还在拼数据量，千寻开始拼数据效率。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078949&idx=1&sn=a251fd046648e09c4eadaa1efa6713b6",
+      "insight": "具身智能的价值衡量正由数据数量转向数据产出效率，更高的单位小时训练收益有助于降低采集成本并加快商业化迭代。"
+    },
+    {
+      "title": "NeurIPS 2026 | 手机摄像头实时测心率，清华、微面科技等提出首个连续流式心跳状态空间模型FacePhys",
+      "summary": "把心跳当作动力系统来建模",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078949&idx=3&sn=1c5fc08ba405846ace7e0247c22c0e8e",
+      "insight": "若连续心率测量能在手机端实现稳定、低功耗运行，将为无感健康监测和算法授权打开新场景，但临床可靠性仍是商业化门槛。"
+    },
+    {
+      "title": "6000余支团队角逐AI创新！第三届「兴智杯」总决赛深圳龙岗收官",
+      "summary": "AI创新从赛场走向市场。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078949&idx=2&sn=9321bc9e7efd4a9ad8bf924dc64a7591",
+      "insight": "赛事型AI创新平台可连接人才、场景与产业资本，其持续商业价值取决于项目孵化和订单转化而非参赛规模。"
+    }
+  ]
+}

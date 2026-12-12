@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "headline": "多智能体团队如何分工，以及如何在噪声中提取目标人声",
+  "items": [
+    {
+      "title": "How to Organize a Team of AI Agents: 15+ Ways",
+      "summary": "Turing Post 梳理了 18 种多智能体协作方式，围绕三个问题展开讨论：哪些任务可以委派、哪些智能体需要直接沟通、由谁检查结果。",
+      "url": "https://www.turingpost.com/p/how-to-organize-a-team-of-ai-agents-15-ways"
+    },
+    {
+      "title": "NeurIPS 2026｜在嘈杂中听清目标人声：Falcon的高效流式提取",
+      "summary": "文章介绍 Falcon 的流式语音提取方法，目标是在有其他声音干扰时，持续分离出指定说话人的声音。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078644&idx=3&sn=820a791c93e190f2322f493fefc80dfc"
+    },
+    {
+      "title": "全栈国产、模型开源、训练直播，一家央企的大模型新玩法",
+      "summary": "文章以一家央企的大模型项目为例，介绍国产技术栈、模型开源和公开展示训练过程的做法。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078644&idx=1&sn=c1c48be47234a1b1e51212aefe9f77a2"
+    }
+  ]
+}

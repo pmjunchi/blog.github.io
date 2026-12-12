@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "headline": "基础模型竞争趋于开源，算力与企业落地能力成为核心壁垒",
+  "items": [
+    {
+      "title": "20VC: Why New Chip Companies are Uninvestable & World Models Are Overrated | Why Foundation Model Companies Are a Race to the Bottom | How I Lost Billions Missing Out on Investing in Cursor with Richard Socher @ Recursive",
+      "summary": "理查德·索彻探讨了开发可自我改进 AI 的竞赛，以及基础模型公司为何可能难以脱颖而出。他认为开源 AI 进展迅速，但算力仍是主要制约因素。他还分享了对 AI 智能体、世界模型以及错失的投资机会的看法。",
+      "url": "https://app.podwise.ai/dashboard/episodes/9733273",
+      "insight": "基础模型开源化与算力门槛并存，意味着投资回报更可能集中在稀缺算力、差异化代理能力及能捕获应用层价值的公司，而非仅靠模型叙事。"
+    },
+    {
+      "title": "Cybersecurity Fears & the Jensen Huang Scandal Make for a Volatile Week in AI",
+      "summary": "对 AI 驱动型黑客攻击的担忧震动了加密货币市场，尽管专家们对危险的迫近程度存在分歧。立法者就向中国出口芯片以及他的商业关系，严厉质询了英伟达 CEO 黄仁勋。数据表明，AI 智能体目前大多仍在正常营业时间内工作，且仍需人类监督。",
+      "url": "https://www.newcomer.co/p/cybersecurity-fears-and-the-jensen",
+      "insight": "AI黑客能力、芯片出口管制与高管合规风险正在叠加为AI企业的双重变量：安全投入可能增加，但涉华业务与治理透明度不足会抬高经营和交易风险。"
+    },
+    {
+      "title": "Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)",
+      "summary": "前线部署工程师会直接与客户一起开发软件，以解决客户的需求。随着 AI 让定制解决方案更容易开发，这一岗位正迅速增长。优秀的 FDE 既具备技术能力和客户理解力，也懂得设定边界。",
+      "url": "https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role",
+      "insight": "前线部署工程师的快速扩张表明，AI商业化瓶颈正从模型能力转向企业流程落地，兼具交付能力与客户理解的复合型人才可能成为服务商的新渠道壁垒。"
+    },
+    {
+      "title": "GPT-6 Astra挑战3D视觉最强方法！16项测试赢下15项",
+      "summary": "通用模型也要改写3D视觉领域了吗？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078644&idx=2&sn=93564b678b50e517ed0b8e95b5057763",
+      "insight": "GPT-6 Astra在3D视觉测试中的表现提示通用模型可能加速挤压专用视觉方案的市场空间，企业应关注模型成本、垂直数据资产与场景化部署的防御价值。"
+    },
+    {
+      "title": "NeurIPS 2026｜抛弃Mask，拥抱语音Token几何！GibbsTTS为度量诱导的离散流匹配补上两块关键拼图",
+      "summary": "以几何结构重塑语音生成。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078367&idx=3&sn=16d2c6315ba326a40788ee40b6c3eba9",
+      "insight": "若几何语音Token路线能以更低计算成本提升生成质量，语音AI的价值重心将从“能合成”转向低成本长时交互，进而利好陪伴、客服与本地化部署的规模化商业化。"
+    }
+  ]
+}

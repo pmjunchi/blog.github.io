@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-05",
+  "headline": "AI 如何改变用工成本，循环式模型又能如何复用计算",
+  "items": [
+    {
+      "title": "AI is making capital & labor interchangeable",
+      "summary": "Elad Gil 认为，企业购买算力就能扩充 AI 智能体承担的工作量。与招聘相比，这种做法扩展更快，但监督和问责仍需要人来承担。",
+      "url": "https://blog.eladgil.com/p/ai-is-making-capital-and-labor-interchangeable"
+    },
+    {
+      "title": "AI 101: What is Mixture-of-Loops Transformer (MoLT)? A Non-Trivial Looped Architecture",
+      "summary": "Turing Post 介绍了循环式架构 MoLT，讨论如何让模型在循环中复用键值缓存，减少对词元的重复处理。",
+      "url": "https://www.turingpost.com/p/what-is-mixture-of-loops-transformer-molt-a-non-trivial-looped-architecture"
+    },
+    {
+      "title": "别再把AI当外星生物：DeepMind新论文反击末日论",
+      "summary": "文章介绍了 DeepMind 研究人员将智能视为一种资源的观点，并从这一角度讨论人们对 AI 风险的判断。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651078367&idx=2&sn=f2dcdb9f299fe2f6235b2d7a283e4dd5"
+    }
+  ]
+}

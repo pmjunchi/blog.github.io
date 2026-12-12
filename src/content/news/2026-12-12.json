@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-12",
+  "headline": "推理投入带来多少收益，AI 编程和机器人训练有哪些新实践",
+  "items": [
+    {
+      "title": "An A for Effort",
+      "summary": "Tomasz Tunguz 对比了笔记本电脑上的本地模型与云端模型。他的测试显示，增加推理投入带来的效果因模型而异，本地模型在这组测试中的提升有限。",
+      "url": "https://tomtunguz.com/state-of-the-art-on-your-laptop/"
+    },
+    {
+      "title": "I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind.",
+      "summary": "Claire Vo 分享了用 GPT-6.3 Astra 和 Codex 持久模式整理代码、自动处理任务和制作动画的体验。她也指出，长任务中仍会出现目标偏移，创意表现也有局限。",
+      "url": "https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed"
+    },
+    {
+      "title": "Agent能在自己搭建的仿真世界里，练出真机可用的策略吗？伯克利、英伟达等提出Real2Worlds2Real",
+      "summary": "研究团队提出 Real2Worlds2Real，让智能体构建仿真环境，在其中采集数据、训练并迭代策略，探索如何将学到的策略用于真实机器人。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651079922&idx=3&sn=f37cbf59c6063f28ac55143b62e52b7e"
+    },
+    {
+      "title": "openJiuwen首发多模型自适应编排MoA：降本超八成，效果逼近旗舰，沉淀经验还能持续提分",
+      "summary": "文章介绍 openJiuwen 的多模型自适应编排方案。该方案根据任务选择模型组合，尝试在降低推理成本的同时保持输出质量，已在 WorkSwarm 上线。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651079922&idx=2&sn=656428d64dfec5f294978331cbdc96e5"
+    }
+  ]
+}
