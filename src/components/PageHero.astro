@@ -12,6 +12,8 @@ interface Props {
 const { scene, label, title, mark, lead, back } = Astro.props;
 const offset = mark ? title.lastIndexOf(mark) : -1;
 const home = scene === "home";
+// The CDN cached a 404 for the unversioned desktop illustration during rollout.
+const desktopArt = scene === "about" ? "about.avif?v=ae6138b" : `${scene}.avif`;
 const split = !back && offset > 0 ? title.indexOf("，") + 1 : 0;
 ---
 
@@ -41,7 +43,7 @@ const split = !back && offset > 0 ? title.indexOf("，") + 1 : 0;
     ) : (
       <>
         <source media="(max-width: 600px)" srcset={`/images/editorial/${scene}-small.avif`} />
-        <img src={`/images/editorial/${scene}.avif`} width="880" height="440" fetchpriority="high" alt="" />
+        <img src={`/images/editorial/${desktopArt}`} width="880" height="440" fetchpriority="high" alt="" />
       </>
     )}
   </picture>
