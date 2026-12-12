@@ -1,25 +1,19 @@
-# Blog design direction
+# 吴俊驰的个人博客
 
-## Direction
+## 首页
 
-This is a content-first personal product and AI blog. The homepage answers three questions in order:
+读者先了解作者，再直接看到最近的文章和 AI 资讯。三个长期关注的话题链接到已发布的文章，最后回到《打造最好的产品》。
 
-1. Who is writing?
-2. What is the latest piece worth reading?
-3. Which themes does the author return to?
+- 保留原有路由和已发布原文。文章更新顺序、阅读时长、资讯条数和日历取自内容集合。
+- 使用暖白底、墨色正文和蓝色链接。首页山景的日出与站标的橙色圆点呼应，原工作台照片保留在关于页。
+- 首页三张题图共用一张三等分的竖向插画。更换素材时维持 4:5 比例，各段约为 2.4:1。更新 src/pages/index.astro 的 covers 映射可以为新文章指定其中一幅，未指定时依次使用余下的插画。
+- 桌面端按三列展示最近的文章，手机端采用文字在左、插画在右的列表。优化时检查 1440×900、1280×800 和 390×844 的首屏标题数量，另测 320px 窄屏。
+- 浅色为默认主题，深色偏好保存在读者本机。尊重系统的减少动态效果设置。
 
-The visual language takes cues from high-signal personal sites such as [Leerob](https://leerob.com/), [MLDangelo](https://mldangelo.com/), [PaperMod](https://adityatelange.github.io/hugo-PaperMod/), and [Halfrost](https://halfrost.com/): short identity-led introductions, readable article rows, explicit topic navigation, restrained color, and generous whitespace.
+## 阅读与导航
 
-## System
-
-- **Palette:** cool paper `#f8fafc`, ink `#172033`, muted slate `#667085`, blue accent `#2563eb`.
-- **Typography:** system sans for identity and navigation; monospace for dates, labels, and metadata.
-- **Layout:** 1180px desktop shell, one-column mobile flow, reading width kept narrower than the page shell.
-- **Motion:** small hover lifts and underline transitions only; reduced-motion users receive no animated scrolling or transitions.
-- **Imagery:** one real editorial workspace image supports the introduction instead of decorative cards or stock-like collage.
-
-## Content rules
-
-- Keep existing routes and published copy stable.
-- Do not invent counts, testimonials, projects, or activity metrics.
-- Add a new visual treatment only when it clarifies identity, writing, or navigation.
+- 全局颜色、字型、导航与按钮在 src/styles/global.css 中设置。首页、列表与正文样式随页面分别加载。
+- 正文字号 16–17px，阅读栏最宽 680px。代码与宽表格在栏内横向滚动。桌面端对至少有三个一至三级标题的文章显示目录。
+- 日历有更新的日期可点击，同日多篇可高亮并清除选择。小屏默认折叠日历，无脚本时全部月份可见。
+- 搜索面板首次打开时加载 /search-index.json。仅收录公开文章的题目、标签、摘要、日期和资讯的标题、日期。不要加入同步标识、源路径或草稿。
+- 使用 npm run build 检查类型和静态页面。核对搜索、深浅色、日历、旧链接和手机长文，保留原有 RSS 和站点地图。

@@ -1,4 +1,5 @@
 ---
+import "../../styles/archive.css";
 import Base from "../../layouts/Base.astro";
 import { getNews, newsHeadline, type NewsEntry } from "../../lib/content";
 
@@ -16,9 +17,9 @@ const title = day.data.title ?? `AI 资讯 · ${date}`;
 ---
 
 <Base title={`${title}｜吴俊驰`} description={`${date} 的 AI 资讯：${newsHeadline(day)}`}>
-  <section class="page-intro page-shell">
+  <section class="page-intro page-shell edition">
     <a class="back-link" href="/news/">← 返回资讯</a>
-    <p class="section-label">{date.replaceAll("-", ".")}</p>
+    {day.data.title && <p class="section-label">{date.replaceAll("-", ".")}</p>}
     <h1>{title}</h1>
     {day.data.headline && <p class="news-day-headline">{day.data.headline}</p>}
     <p>{items.length} 条资讯，每条附原文链接{items.some((item) => item.insight) ? "和一句洞察" : ""}。</p>

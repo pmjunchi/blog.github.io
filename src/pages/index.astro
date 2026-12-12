@@ -1,105 +1,118 @@
 ---
 import Base from "../layouts/Base.astro";
-import { displayDate, dotDate, getNews, getWriting, newsHeadline, newsUrl, tagLine, writingUrl } from "../lib/content";
+import Icon from "../components/Icon.astro";
+import { displayDate, dotDate, getNews, getWriting, isoDate, newsHeadline, newsUrl, writingUrl } from "../lib/content";
+import "../styles/home.css";
 
-const latest = (await getWriting()).slice(0, 3);
-const recentNews = (await getNews()).slice(0, 3);
+const [writing, news] = await Promise.all([getWriting(), getNews()]);
+const latest = writing.slice(0, 3);
+const recentNews = news.slice(0, 3);
+
+// Keep artwork with its story as new posts arrive. Use the remaining illustrations for new entries.
+const covers: Record<string, string> = {
+  "ai-november-ipos-and-leadership-changes": "markets",
+  "how-to-price-ai-products": "pricing",
+  "connect-your-real-world-to-an-ai-assistant": "assistant",
+};
+const available = Object.values(covers).filter((name) => !latest.some((entry) => covers[entry.id] === name));
+
+const topics = [
+  { title: "产品不是功能集合", detail: "从真实问题出发，连接用户价值、商业结果与长期演化。", id: "find-the-real-problem-before-you-start" },
+  { title: "新工具如何改变工作", detail: "关注 AI 从能力展示走向真实流程，以及人与智能体的协作边界。", id: "from-human-only-to-human-plus-ai" },
+  { title: "把自己当作长期产品", detail: "阅读、写作、健身与实践，构成一个人可以持续迭代的系统。", id: "202608-review-focus-and-restraint" },
+];
 ---
 
 <Base>
   <section class="intro page-shell">
     <div class="intro-copy">
-      <p class="intro-kicker">产品经理 · AI 实践者</p>
-      <h1>打造最好的产品</h1>
-      <p class="intro-lede">
-        我是吴俊驰。这里不追逐每一个热点，只记录那些值得反复想清楚、亲手做出来，再交给时间验证的事情。
-      </p>
+      <p class="intro-kicker">产品经理 <span>·</span> AI 实践者</p>
+      <h1>打造最好的<span>产品<svg aria-hidden="true" viewBox="0 0 144 13" fill="currentColor">
+        <path d="M1 10Q55 -4 142 4Q146 6 141 8Q67 4 5 13Q-1 13 1 10Z" />
+      </svg></span></h1>
+      <p class="intro-lede">我是吴俊驰。这里不追逐每一个热点，只记录那些值得反复想清楚、亲手做出来，再交给时间验证的事情。</p>
       <div class="intro-actions">
-        <a class="button primary" href="/writing/">开始阅读 <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/about/">关于我</a>
-        <a class="text-link" href="https://github.com/pmjunchi" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="/writing/">开始阅读 <Icon name="arrow" size={18} /></a>
+        <a class="button" href="/about/"><Icon name="user" size={18} /> 关于我</a>
       </div>
     </div>
-    <figure class="intro-image">
-      <img src="/workspace.jpg" alt="在桌面上记录产品思考" loading="eager" fetchpriority="high" />
-      <figcaption><span>现在在想</span>如何把 AI 放进真实工作流？</figcaption>
-    </figure>
+    <picture class="landscape">
+      <source media="(max-width: 500px)" srcset="/images/editorial/mountain-600.avif" />
+      <img src="/images/editorial/mountain-600.avif"
+        srcset="/images/editorial/mountain-600.avif 600w, /images/editorial/mountain-1040.avif 1040w"
+        sizes="(max-width: 760px) min(92vw, 480px), min(54vw, 668px)" alt="松树下，一个人带着笔记本电脑坐在山间，远望云海和日出"
+        width="1040" height="520" fetchpriority="high" />
+    </picture>
   </section>
 
-  <section class="manifesto page-shell">
-    <div>
-      <p class="section-label">长期命题</p>
-      <blockquote>“打造只有你能打造的产品。”</blockquote>
-    </div>
-    <p>
-      好产品不只是满足需求。它还要尊重规律、提供确定性，并带着创造者独有的经验与判断。
-    </p>
-  </section>
-
-  <section class="latest page-shell">
-    <div class="section-heading">
-      <div>
-        <p class="section-label">Latest writing</p>
-        <h2>把一次思考，写成一条路。</h2>
+  {latest.length > 0 && (
+    <section class="latest home-section page-shell">
+      <div class="section-heading">
+        <h2><Icon name="pen" size={24} />最新文章</h2>
+        <a href="/writing/">全部文章 <Icon name="arrow" size={17} /></a>
       </div>
-      <a href="/writing/">查看全部 <span aria-hidden="true">→</span></a>
-    </div>
-    {latest.map((entry) => (
-      <a class="article-card" href={writingUrl(entry)}>
-        <div>
-          {entry.data.tags.length > 0 && <p class="article-kicker">{tagLine(entry.data.tags)}</p>}
-          <h3>{entry.data.title}</h3>
-          <p>{entry.data.description}</p>
-        </div>
-        <div class="article-date"><span>{dotDate(displayDate(entry))}</span><span aria-hidden="true">↗</span></div>
-      </a>
-    ))}
-  </section>
+      <div class="article-cards">
+        {latest.map((entry) => (
+          <a class="article-card" href={writingUrl(entry)}>
+            <picture class:list={["cover", covers[entry.id] ?? available.shift()]}>
+              <source media="(max-width: 520px)" srcset="/images/editorial/covers-348.avif" />
+              <img src="/images/editorial/covers-348.avif" alt="" width="348" height="435"
+                srcset="/images/editorial/covers-348.avif 348w, /images/editorial/covers-552.avif 552w"
+                sizes="(max-width: 760px) 140px, min(30vw, 368px)" loading="lazy" decoding="async" />
+            </picture>
+            <div class="card-copy">
+              <div class="card-meta">
+                <time datetime={isoDate(displayDate(entry))}>{dotDate(displayDate(entry))}</time>
+                {entry.data.readingTime && <span><Icon name="clock" size={14} />{entry.data.readingTime}</span>}
+              </div>
+              <h3>{entry.data.title}</h3>
+              <p>{entry.data.excerpt ?? entry.data.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   {recentNews.length > 0 && (
-    <section class="daily-news page-shell">
+    <section class="daily-news home-section page-shell">
       <div class="section-heading">
-        <div>
-          <p class="section-label">Daily news</p>
-          <h2>每天一句，记录 AI 在发生什么。</h2>
-        </div>
-        <a href="/news/">查看全部 <span aria-hidden="true">→</span></a>
+        <h2><Icon name="news" size={24} />AI 资讯</h2>
+        <a href="/news/">全部资讯 <Icon name="arrow" size={17} /></a>
       </div>
       {recentNews.map((day) => (
-        <a class="article-card" href={newsUrl(day)}>
-          <div>
-            <p class="article-kicker">{day.data.items.length} 条</p>
-            <h3>{newsHeadline(day)}</h3>
-          </div>
-          <div class="article-date"><span>{day.data.date.replaceAll("-", ".")}</span><span aria-hidden="true">↗</span></div>
+        <a class="news-link" href={newsUrl(day)}>
+          <time datetime={day.data.date}>{day.data.date.replaceAll("-", ".")}</time>
+          <h3>{newsHeadline(day)}</h3>
+          <span>{day.data.items.length} 条资讯</span>
+          <Icon name="arrow" size={18} />
         </a>
       ))}
     </section>
   )}
 
-  <section class="topics page-shell">
+  <section class="topics home-section page-shell">
     <div class="section-heading">
-      <div>
-        <p class="section-label">Topics</p>
-        <h2>我反复回到的三个问题。</h2>
-      </div>
+      <h2><Icon name="compass" size={24} />我反复回到的三个问题</h2>
     </div>
     <div class="topic-list">
-      <article>
-        <span>01</span>
-        <div><h3>产品不是功能集合</h3><p>从真实问题出发，连接用户价值、商业结果与长期演化。</p></div>
-        <b aria-hidden="true">↗</b>
-      </article>
-      <article>
-        <span>02</span>
-        <div><h3>新工具如何改变工作</h3><p>关注 AI 从能力展示走向真实流程，以及人与智能体的协作边界。</p></div>
-        <b aria-hidden="true">↗</b>
-      </article>
-      <article>
-        <span>03</span>
-        <div><h3>把自己当作长期产品</h3><p>阅读、写作、健身与实践，构成一个人可以持续迭代的系统。</p></div>
-        <b aria-hidden="true">↗</b>
-      </article>
+      {topics.map(({ title, detail, id }, index) => {
+        const article = writing.find((entry) => entry.id === id);
+        return (
+          <article>
+            <span>0{index + 1}</span>
+            <h3>{article ? <a href={writingUrl(article)}>{title} <Icon name="external" size={16} /></a> : title}</h3>
+            <p>{detail}</p>
+          </article>
+        );
+      })}
     </div>
+  </section>
+
+  <section class="manifesto home-section page-shell">
+    <p class="section-label">长期命题</p>
+    <blockquote>“打造只有你能打造的产品。”</blockquote>
+    <p>好产品不只是满足需求。它还要尊重规律、提供确定性，并带着创造者独有的经验与判断。</p>
+    <a href="/writing/build-the-best-product/" class="text-link">阅读《打造最好的产品》<Icon name="arrow" size={17} /></a>
   </section>
 </Base>

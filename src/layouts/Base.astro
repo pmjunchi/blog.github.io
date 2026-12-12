@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import SiteSearch from "../components/SiteSearch.astro";
 
 interface Props {
   title?: string;
@@ -18,19 +20,32 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
 const currentPath = Astro.url.pathname;
+const nav = [
+  ["/", "首页"],
+  ["/writing/", "文章"],
+  ["/news/", "AI 资讯"],
+  ["/about/", "关于"],
+];
 ---
 
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <script is:inline>document.documentElement.classList.add("js")</script>
+    <script is:inline>
+      const root = document.documentElement;
+      root.classList.add("js");
+      try {
+        if (localStorage.getItem("wjc-theme") === "dark") root.dataset.theme = "dark";
+      } catch {}
+    </script>
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="#fcfbf8" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="吴俊驰的博客" href="/rss.xml" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
@@ -46,26 +61,53 @@ const currentPath = Astro.url.pathname;
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="吴俊驰的博客首页">
-        <span>WJC</span>
-        <small>吴俊驰</small>
-      </a>
-      <nav aria-label="主导航">
-        <a class:list={[{ active: currentPath === "/" }]} href="/">首页</a>
-        <a class:list={[{ active: currentPath.startsWith("/writing") }]} href="/writing/">文章</a>
-        <a class:list={[{ active: currentPath.startsWith("/news") }]} href="/news/">资讯</a>
-        <a class:list={[{ active: currentPath.startsWith("/about") }]} href="/about/">关于</a>
-        <a href="https://github.com/pmjunchi" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
+      <div class="page-shell header-inner">
+        <a class="wordmark" href="/" aria-label="吴俊驰的博客首页">
+          <img src="/mark.svg" alt="" width="43" height="36" />
+          吴俊驰
+        </a>
+        <nav aria-label="主导航">
+          {nav.map(([href, label]) => (
+            <a href={href} aria-current={currentPath === href ? "page" :
+              href !== "/" && currentPath.startsWith(href) ? "location" : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div class="header-tools">
+          <SiteSearch />
+          <button type="button" class="icon-button theme-switch" aria-label="深色模式" aria-pressed="false" title="切换明暗模式">
+            <Icon name="moon" /><Icon name="sun" />
+          </button>
+          <a class="icon-button github" href="https://github.com/pmjunchi" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+            <Icon name="github" />
+          </a>
+        </div>
+      </div>
     </header>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(".theme-switch")!;
+      const root = document.documentElement;
+      function applyTheme(dark: boolean) {
+        root.dataset.theme = dark ? "dark" : "light";
+        toggle.setAttribute("aria-pressed", String(dark));
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(root).getPropertyValue("--paper").trim());
+      }
+      applyTheme(root.dataset.theme === "dark");
+      toggle.addEventListener("click", () => {
+        applyTheme(root.dataset.theme !== "dark");
+        try { localStorage.setItem("wjc-theme", root.dataset.theme!); } catch {}
+      });
+    </script>
     <main id="main">
       <slot />
     </main>
-    <footer class="site-footer">
+    <footer class="site-footer page-shell">
       <p>思考要落到行动，行动要经得起时间。</p>
       <div>
         <span>© {new Date().getFullYear()} 吴俊驰</span>
-        <a href="/rss.xml">RSS</a>
+        <a href="https://github.com/pmjunchi" target="_blank" rel="noreferrer">GitHub <Icon name="external" size={14} /></a>
+        <a href="/rss.xml"><Icon name="rss" size={16} /> RSS</a>
       </div>
     </footer>
   </body>

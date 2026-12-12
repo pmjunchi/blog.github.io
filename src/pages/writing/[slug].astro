@@ -5,14 +5,16 @@ import { getWriting, type WritingEntry } from "../../lib/content";
 
 export async function getStaticPaths() {
   const entries = await getWriting();
-  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, newer: entries[i - 1], older: entries[i + 1] },
+  }));
 }
 
-const { entry } = Astro.props as { entry: WritingEntry };
-const { Content } = await render(entry);
-const { title, description, date, updated, readingTime, tags, question } = entry.data;
+const { entry, newer, older } = Astro.props as { entry: WritingEntry; newer?: WritingEntry; older?: WritingEntry };
+const { Content, headings } = await render(entry);
 ---
 
-<Article {title} {description} {date} {updated} {readingTime} {tags} {question}>
+<Article {entry} {newer} {older} {headings}>
   <Content />
 </Article>

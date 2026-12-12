@@ -1,4 +1,5 @@
 ---
+import "../../styles/archive.css";
 import Base from "../../layouts/Base.astro";
 import UpdateCalendar from "../../components/UpdateCalendar.astro";
 import { getNews, newsHeadline, newsUrl } from "../../lib/content";
@@ -9,7 +10,7 @@ const calendar = days.map((day) => ({ date: day.data.date, title: newsHeadline(d
 
 <Base title="资讯｜吴俊驰" description="吴俊驰每天筛选的 AI 资讯：标题、摘要、原文链接和一句商业洞察。">
   <section class="page-intro page-shell">
-    <p class="section-label">News log</p>
+    <p class="section-label">AI 资讯 · {days.length} 期</p>
     <h1>每天几条，值得多看一眼。</h1>
     <p>从当天读到的资讯里挑出几条，附上摘要和原文链接。只做记录，不做排名。</p>
   </section>

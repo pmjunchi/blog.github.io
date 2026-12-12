@@ -51,6 +51,9 @@ const latestKey = monthKeys[monthKeys.length - 1];
 
 {months.length > 0 && (
   <section class="update-calendar" aria-label={label} data-calendar data-list={listSelector} data-unit={unit}>
+    <button class="calendar-disclosure" type="button" aria-expanded="false">
+      <span>{label}</span><span class="calendar-action">展开</span>
+    </button>
     <div class="calendar-head">
       <p class="section-label">{label}</p>
       <div class="calendar-nav">
@@ -64,7 +67,7 @@ const latestKey = monthKeys[monthKeys.length - 1];
           <strong>{month.title}</strong>
           <span>{month.count} {unit}</span>
         </p>
-        <div class="calendar-grid" role="grid">
+        <div class="calendar-grid">
           {weekdays.map((w) => <span class="calendar-weekday" aria-hidden="true">{w}</span>)}
           {month.cells.map((cell) =>
             !cell ? (
@@ -98,6 +101,12 @@ const latestKey = monthKeys[monthKeys.length - 1];
 <script>
   for (const root of document.querySelectorAll<HTMLElement>("[data-calendar]")) {
     const months = [...root.querySelectorAll<HTMLElement>("[data-month]")];
+    const disclosure = root.querySelector<HTMLButtonElement>(".calendar-disclosure")!;
+    const setExpanded = (open: boolean) => {
+      disclosure.setAttribute("aria-expanded", String(open));
+      disclosure.querySelector(".calendar-action")!.textContent = open ? "收起" : "展开";
+    };
+    disclosure.addEventListener("click", () => setExpanded(disclosure.getAttribute("aria-expanded") !== "true"));
     const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
     const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
     let index = Math.max(0, months.findIndex((m) => m.hasAttribute("data-latest")));
@@ -125,6 +134,7 @@ const latestKey = monthKeys[monthKeys.length - 1];
       rows.forEach((r) => r.classList.toggle("is-dimmed", !!match && r.dataset.date !== match[1]));
       filter.hidden = !match;
       if (match) {
+        setExpanded(true);
         filterText.textContent = `${match[1]} 共 ${rows.filter((r) => r.dataset.date === match[1]).length} ${root.dataset.unit ?? ""}`;
         const monthIdx = months.findIndex((m) => m.dataset.month === match[1].slice(0, 7));
         if (monthIdx >= 0) show(monthIdx);

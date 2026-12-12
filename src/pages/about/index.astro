@@ -4,10 +4,13 @@ import Base from "../../layouts/Base.astro";
 
 <Base title="关于｜吴俊驰" description="关于吴俊驰：产品经理，长期关注产品、AI 与个体成长。">
   <section class="about-hero page-shell">
-    <div>
-      <h1>做产品，也把自己当作产品。</h1>
-    </div>
+    <figure>
+      <img src="/workspace.jpg" alt="在桌面上记录产品思考" width="1536" height="1024" loading="eager" />
+      <figcaption><span>现在在想</span>如何把 AI 放进真实工作流？</figcaption>
+    </figure>
     <div class="about-intro">
+      <p class="section-label">关于我</p>
+      <h1>做产品，<br />也把自己当作产品。</h1>
       <p>我是吴俊驰，一名产品经理。</p>
       <p>过去几年，我持续在技术、业务、管理和个人成长之间寻找连接。我相信最好的产品没有统一答案，合适的才是最好的，而长期价值来自对客观规律的尊重。</p>
       <p>这个网站用来记录未必成熟、但足够真实的思考。每一篇文章都可以在未来被更新、被修正。</p>
@@ -22,3 +25,37 @@ import Base from "../../layouts/Base.astro";
     </ol>
   </section>
 </Base>
+
+<style>
+  .about-hero {
+    display: grid;
+    grid-template-columns: 1fr 45%;
+    align-items: center;
+    gap: clamp(32px, 7vw, 96px);
+    padding-block: clamp(44px, 6vw, 88px);
+  }
+  figure { order: 2; }
+  img { display: block; width: 100%; height: auto; border-radius: 16px; }
+  figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
+  figcaption span { color: var(--accent); margin-right: 14px; font-weight: 600; }
+  h1 { font-size: var(--title); line-height: 1.35; }
+  .about-intro { display: grid; justify-items: start; gap: 16px; }
+  .about-intro p:not(.section-label) { font-size: var(--body-size); color: var(--body); }
+  .principles ol {
+    margin: 0;
+    padding: 40px 0 72px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    list-style-type: decimal-leading-zero;
+    list-style-position: inside;
+    gap: 36px;
+  }
+  .principles li::marker { color: var(--accent); font-family: var(--mono); }
+  h2 { font-size: var(--item); margin: 12px 0 6px; }
+  .principles p { font-size: 15px; color: var(--muted); }
+  @media (max-width: 840px) {
+    .about-hero, .principles ol { grid-template-columns: 1fr; gap: 24px; }
+    .about-hero { padding-block: 36px; }
+  }
+</style>

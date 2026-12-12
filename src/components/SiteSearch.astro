@@ -1,0 +1,170 @@
+<button type="button" class="icon-button search-trigger" aria-label="搜索文章和资讯" title="搜索文章和资讯（⌘ / Ctrl + K）" aria-haspopup="dialog" aria-controls="site-search" hidden>
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="10.5" cy="10.5" r="7.5" />
+    <path d="m16 16 5 5" />
+  </svg>
+</button>
+<dialog id="site-search" aria-label="站内搜索">
+  <div class="search-box">
+    <div class="search-bar">
+      <input type="search" placeholder="搜索文章和资讯" aria-label="搜索文章和资讯" aria-controls="search-results" autocomplete="off" autofocus />
+      <button type="button" class="icon-button" aria-label="关闭搜索" data-close>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 6l12 12M6 18 18 6" />
+        </svg>
+      </button>
+    </div>
+    <div class="search-status">
+      <span role="status"></span>
+      <button type="button" data-retry hidden>重试</button>
+    </div>
+    <div id="search-results"></div>
+  </div>
+</dialog>
+
+<script>
+  import type { SearchEntry } from "../pages/search-index.json";
+
+  const trigger = document.querySelector<HTMLButtonElement>(".search-trigger")!;
+  const dialog = document.querySelector<HTMLDialogElement>("#site-search")!;
+  const input = dialog.querySelector("input")!;
+  const results = dialog.querySelector<HTMLElement>("#search-results")!;
+  const status = dialog.querySelector<HTMLElement>("[role=status]")!;
+  const retry = dialog.querySelector<HTMLButtonElement>("[data-retry]")!;
+  let entries: SearchEntry[] | undefined;
+  let loading = false;
+
+  function render() {
+    if (!entries) return;
+    const query = input.value.trim().toLowerCase();
+    const terms = query.split(/\s+/);
+    const matchesAll = (text: string) => terms.every((term) => text.includes(term));
+    const matches = query ? entries.filter(({ type, title, keywords, date }) => {
+      const text = [type, title, keywords, date, date.replaceAll("-", ".")].join(" ").toLowerCase();
+      return matchesAll(text);
+    }) : entries.slice(0, 6);
+    // 标题命中优先，同等相关度按索引中的日期顺序展示。
+    const titleHit = (entry: SearchEntry) => Number(matchesAll(entry.title.toLowerCase()));
+    if (query) matches.sort((a, b) => titleHit(b) - titleHit(a));
+
+    status.textContent = !matches.length ? "没有找到相关内容" : query ? `找到 ${matches.length} 条结果` : "最近更新";
+    results.replaceChildren(...matches.map((entry) => {
+      const link = document.createElement("a");
+      link.href = entry.url;
+      const meta = document.createElement("small");
+      meta.textContent = `${entry.type} · ${entry.date.replaceAll("-", ".")}`;
+      link.append(meta, entry.title);
+      return link;
+    }));
+    results.scrollTop = 0;
+  }
+
+  async function loadIndex() {
+    if (loading) return;
+    input.focus();
+    if (entries) return render();
+    loading = true;
+    retry.hidden = true;
+    status.textContent = "正在加载…";
+    try {
+      const response = await fetch("/search-index.json");
+      if (!response.ok) throw new Error();
+      entries = await response.json();
+      render();
+    } catch {
+      status.textContent = "暂时无法加载搜索内容";
+      retry.hidden = false;
+    } finally {
+      loading = false;
+    }
+  }
+
+  function openSearch() {
+    if (!dialog.open) dialog.showModal();
+    loadIndex();
+    input.select();
+  }
+
+  trigger.hidden = false;
+  trigger.addEventListener("click", openSearch);
+  retry.addEventListener("click", loadIndex);
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && !event.isComposing && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+  dialog.querySelector("[data-close]")!.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  input.addEventListener("input", (event) => {
+    if (!(event as InputEvent).isComposing) render();
+  });
+  input.addEventListener("compositionend", render);
+  dialog.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.key === "Process") return;
+    const first = results.querySelector("a");
+    if (!first) return;
+    if (event.target === input && event.key === "Enter") {
+      event.preventDefault();
+      first.click();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      const down = event.key === "ArrowDown";
+      const current = event.target;
+      if (current === input) {
+        event.preventDefault();
+        const target = down ? first : results.lastElementChild;
+        if (target instanceof HTMLElement) target.focus();
+      } else if (current instanceof HTMLAnchorElement) {
+        event.preventDefault();
+        const next = down ? current.nextElementSibling : current.previousElementSibling;
+        (next instanceof HTMLElement ? next : input).focus();
+      }
+    }
+  });
+</script>
+
+<style>
+  .search-trigger[hidden] { display: none; }
+  :global(html:has(#site-search[open])) { overflow: hidden; }
+  #site-search {
+    width: min(580px, 92vw);
+    margin: 12dvh auto auto;
+    padding: 0;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 20px 80px #101c3926;
+  }
+  #site-search::backdrop { background: #101c395c; }
+  .search-box { display: flex; flex-direction: column; max-height: 75dvh; }
+  .search-bar, .search-status { display: flex; align-items: center; gap: 12px; }
+  .search-bar { padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line); }
+  .search-bar input {
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: inherit;
+    font: 17px var(--sans);
+  }
+  .search-bar:focus-within { border-color: var(--accent); }
+  .search-status { padding: 16px 20px; color: var(--muted); font-size: 14px; }
+  .search-status button { background: none; color: var(--accent); border: 0; font: inherit; cursor: pointer; }
+  #search-results { overflow-y: auto; overscroll-behavior: contain; padding-inline: 8px; }
+  #search-results :global(a) {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  #search-results :global(a:is(:hover, :focus-visible)) { background: var(--accent-soft); color: var(--accent); outline-offset: -2px; }
+  #search-results :global(small) { display: block; font: 12px/1.8 var(--mono); color: var(--muted); }
+</style>

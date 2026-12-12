@@ -1,0 +1,136 @@
+.page-intro { padding-block: clamp(38px, 5vw, 72px) clamp(26px, 3vw, 42px); border-bottom: 1px solid var(--line); }
+.page-intro h1 { margin-block: 10px 14px; font-size: var(--title); line-height: 1.35; text-wrap: balance; }
+.page-intro > p:last-child { color: var(--muted); max-width: var(--measure); font-size: var(--body-size); }
+.page-intro .back-link { display: inline-block; margin-bottom: 28px; }
+.list-with-calendar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+  padding-bottom: 68px;
+}
+.writing-list { min-width: 0; }
+.writing-row {
+  display: grid;
+  grid-template-columns: 102px minmax(0, 1fr) 22px;
+  align-items: baseline;
+  gap: 22px;
+  padding-block: 26px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 30px;
+}
+.writing-row time, .news-index { font: 14px/1.6 var(--mono); color: var(--muted); }
+.writing-row > b { color: var(--accent); font-size: 18px; font-weight: 400; }
+.writing-row div > p { color: var(--accent); font-size: 13px; margin-bottom: 5px; }
+.writing-row h2 { font-size: var(--item); line-height: 1.55; }
+.writing-row div > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.writing-row.is-dimmed:not(:hover,:focus-visible) { opacity: .48; }
+.news-empty { padding-block: 30px; color: var(--muted); }
+
+/* Archive navigation */
+.calendar-disclosure { display: none; }
+.update-calendar {
+  position: sticky;
+  top: 24px;
+  order: 2;
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.calendar-head, .calendar-title, .calendar-filter:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.calendar-head { margin-bottom: 14px; }
+.calendar-head .section-label { font: 600 16px var(--sans); color: var(--ink); letter-spacing: 0; }
+.calendar-nav { display: none; gap: 4px; }
+.js .calendar-nav { display: flex; }
+.calendar-nav button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+}
+.calendar-nav button:hover:enabled { border-color: var(--accent); color: var(--accent); }
+.calendar-nav button:disabled { opacity: .38; cursor: default; }
+html:not(.js) .calendar-month + .calendar-month { margin-top: 24px; }
+.js .update-calendar:not(.is-enhanced) .calendar-month:not([data-latest]) { display: none; }
+.calendar-title { color: var(--body); font-size: 14px; margin-bottom: 10px; }
+.calendar-title span, .calendar-filter { color: var(--muted); font-size: 13px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.calendar-weekday { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.calendar-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 34px;
+  color: var(--muted);
+  border-radius: 7px;
+  font: 13px var(--mono);
+}
+.calendar-cell.has-entry { color: var(--accent); background: var(--accent-soft); font-weight: 650; }
+.calendar-cell.has-entry:is(:hover,:focus-visible,.is-active) { background: var(--primary); color: white; }
+.calendar-cell sup { position: absolute; top: 1px; right: 2px; font-size: 9px; }
+.calendar-filter { margin-top: 12px; }
+.calendar-filter a { color: var(--accent); }
+
+/* Daily edition */
+.edition, .news-list, .news-pager { max-width: 850px; }
+.news-day-headline { font-weight: 600; font-size: 19px; margin-bottom: 8px; }
+.news-item { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 24px; padding-block: 34px; border-bottom: 1px solid var(--line); }
+.news-index { font-size: 20px; color: var(--accent); }
+.news-item h2 { font-size: var(--item); margin-bottom: 12px; line-height: 1.5; }
+.news-item p { color: var(--body); line-height: 1.85; overflow-wrap: anywhere; white-space: pre-line; }
+.news-insight { margin-top: 16px; padding: 12px 18px; background: var(--accent-soft); border-radius: 10px; }
+.news-insight span { display: block; color: var(--accent); font-size: 14px; font-weight: 650; }
+.news-item .text-link { margin-top: 16px; }
+.news-pager { display: flex; justify-content: space-between; padding-block: 36px 72px; font: 14px var(--mono); }
+
+@media (max-width: 1080px) {
+  .writing-row { grid-template-columns: 1fr 20px; gap: 8px 16px; }
+  .writing-row time { grid-column: 1/-1; }
+}
+@media (max-width: 840px) {
+  .list-with-calendar { grid-template-columns: 1fr; gap: 0; }
+  .update-calendar { position: static; order: 0; width: min(100%, 380px); margin: 20px auto 0; padding: 14px; }
+  .js .update-calendar { padding-block: 0; }
+  .js .calendar-disclosure {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 0;
+    border: 0;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .calendar-action { color: var(--accent); font-size: 14px; font-weight: 500; }
+  .js .calendar-disclosure[aria-expanded="false"] ~ * { display: none; }
+  .js .calendar-head .section-label { display: none; }
+  .js .calendar-nav { margin-left: auto; }
+  .js .calendar-head { margin-bottom: 0; }
+  .js .calendar-title { margin: -30px 0 16px; max-width: calc(100% - 92px); }
+  .js .calendar-grid, .js .calendar-filter { margin-bottom: 14px; }
+  .calendar-grid { gap: 3px; }
+  .writing-row h2 { text-wrap: balance; }
+  .writing-row { padding-block: 20px; }
+  .writing-row div > span { font-size: 14px; }
+  .news-item { grid-template-columns: 1fr; gap: 8px; padding-block: 24px; }
+  .news-index { font-size: 15px; }
+  .news-day-headline { font-size: 17px; }
+  .news-item p { font-size: 15px; }
+}

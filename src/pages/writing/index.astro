@@ -1,4 +1,5 @@
 ---
+import "../../styles/archive.css";
 import Base from "../../layouts/Base.astro";
 import UpdateCalendar from "../../components/UpdateCalendar.astro";
 import { displayDate, dotDate, getWriting, isoDate, tagLine, writingUrl } from "../../lib/content";
@@ -11,7 +12,7 @@ const calendar = entries.map((entry) => ({ date: isoDate(displayDate(entry)), ti
 
 <Base title="文章｜吴俊驰" description="吴俊驰关于产品、AI 与个体成长的文章。">
   <section class="page-intro page-shell">
-    <p class="section-label">Writing</p>
+    <p class="section-label">文章 · {entries.length} 篇</p>
     <h1>持续思考，也持续修正。</h1>
     <p>我更愿意保留认知变化的过程，而不只留下一个看似正确的结论。</p>
   </section>
