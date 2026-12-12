@@ -30,15 +30,16 @@ else
   echo 'site-sync: 资讯导出目录不存在，请核对来源路径' >&2
   status=1
 fi
-today=$(date +%F)
-if [[ ! -f "$stage/$today.json" && ! -f "src/content/news/$today.json" ]]; then
+# 前一天断网或升级时错过一轮，可于下一次运行补齐。已有日文件绝不重生成。
+for day in $(node -e 'for (const n of [1, 0]) console.log(new Date(Date.now()-n*86400000).toLocaleDateString("sv-SE",{timeZone:"Asia/Shanghai"}))'); do
+  [[ ! -f "$stage/$day.json" && ! -f "src/content/news/$day.json" ]] || continue
   if [[ -x "$READER/.venv/bin/python" && -f "$READER/资讯推送20260408.py" ]]; then
-    "$READER/.venv/bin/python" -B scripts/website-digest.py --reader "$READER" --output "$stage" || status=1
+    "$READER/.venv/bin/python" -B scripts/website-digest.py --reader "$READER" --output "$stage" --date "$day" || status=1
   else
-    echo 'site-sync: 缺少今日导出且未找到 Readwise 运行环境' >&2
+    echo 'site-sync: 缺少资讯导出且未找到 Readwise 运行环境' >&2
     status=1
   fi
-fi
+done
 # 兼容本机的旧版同步器。它即使在 --no-writing 下也会检查并遍历 --source。
 # 资讯阶段只传入临时 JSON 目录，公众号搬迁、缺失均不影响资讯发布。
 sync_content() {
