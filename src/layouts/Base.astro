@@ -7,6 +7,8 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
+  redirect?: string;
   type?: "website" | "article";
 }
 
@@ -15,9 +17,11 @@ const {
   description = "吴俊驰的个人博客，记录关于产品、AI 与个体成长的长期思考。",
   image = "/og.png",
   type = "website",
+  noindex = false,
+  redirect,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(redirect ?? Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
 const currentPath = Astro.url.pathname;
 const nav = [
@@ -43,7 +47,9 @@ const nav = [
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fcfbf8" />
-    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {redirect && <meta http-equiv="refresh" content={`0;url=${redirect}`} />}
+    {(!noindex || redirect) && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="吴俊驰的博客" href="/rss.xml" />

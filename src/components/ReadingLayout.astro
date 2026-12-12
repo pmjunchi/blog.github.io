@@ -1,0 +1,49 @@
+---
+import Icon from "./Icon.astro";
+import "../styles/article.css";
+
+interface Link { title: string; href: string }
+interface Props {
+  label: string;
+  links: Link[];
+  newer?: Link;
+  older?: Link;
+  unit: "篇" | "期";
+}
+const { label, links, newer, older, unit } = Astro.props;
+const inPage = links.some(({ href }) => href.startsWith("#"));
+---
+
+<div class="reading-grid page-shell">
+  {links.length > 0 && (
+    <nav class:list={["reading-nav", "panel", { outline: inPage }]} aria-label={label}>
+      <details open={!inPage}>
+        <summary class="panel-heading"><Icon name={inPage ? "list" : "pen"} size={19} />{label}</summary>
+        <ol>
+          {links.map(({ title, href }, i) => (
+            <li><a href={href}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{title}</a></li>
+          ))}
+        </ol>
+      </details>
+      <script is:inline>
+        (() => {
+          const menu = document.querySelector(".reading-nav.outline details");
+          if (!menu) return;
+          const small = matchMedia("(max-width: 1000px)");
+          const resize = () => { menu.open = !small.matches; };
+          resize();
+          small.addEventListener("change", resize);
+        })();
+      </script>
+    </nav>
+  )}
+  <div class="reading-body">
+    <slot />
+    {(newer || older) && (
+      <nav class="reading-pager" aria-label={unit === "篇" ? "相邻文章" : "相邻资讯"}>
+        {newer && <a href={newer.href}><span><Icon name="arrow" size={16} />较新一{unit}</span>{newer.title}</a>}
+        {older && <a class="older" href={older.href}><span>较早一{unit}<Icon name="arrow" size={16} /></span>{older.title}</a>}
+      </nav>
+    )}
+  </div>
+</div>

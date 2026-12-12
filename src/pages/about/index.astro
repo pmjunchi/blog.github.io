@@ -1,61 +1,68 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
 ---
 
-<Base title="关于｜吴俊驰" description="关于吴俊驰：产品经理，长期关注产品、AI 与个体成长。">
-  <section class="about-hero page-shell">
-    <figure>
-      <img src="/workspace.jpg" alt="在桌面上记录产品思考" width="1536" height="1024" loading="eager" />
-      <figcaption><span>现在在想</span>如何把 AI 放进真实工作流？</figcaption>
-    </figure>
-    <div class="about-intro">
-      <p class="section-label">关于我</p>
-      <h1>做产品，<br />也把自己当作产品。</h1>
-      <p>我是吴俊驰，一名产品经理。</p>
+<Base title="关于｜吴俊驰" description="关于吴俊驰，产品经理，长期关注产品、AI 与个体成长。">
+  <PageHero scene="about" label="关于我" title="做产品，也把自己当作产品。" mark="产品"
+    lead="我是吴俊驰，一名产品经理。">
+    <Fragment slot="actions">
+      <a class="button primary" href="/writing/">读我的文章 <Icon name="arrow" size={18} /></a>
+      <a class="button" href="https://github.com/pmjunchi" target="_blank" rel="noreferrer"><Icon name="github" size={18} />GitHub</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="about-intro page-shell">
+    <div>
+      <h2 class="block-heading"><Icon name="pen" size={24} />我为什么写作</h2>
       <p>过去几年，我持续在技术、业务、管理和个人成长之间寻找连接。我相信最好的产品没有统一答案，合适的才是最好的，而长期价值来自对客观规律的尊重。</p>
       <p>这个网站用来记录未必成熟、但足够真实的思考。每一篇文章都可以在未来被更新、被修正。</p>
-      <a class="text-link" href="https://github.com/pmjunchi" target="_blank" rel="noreferrer">在 GitHub 找到我 <span aria-hidden="true">↗</span></a>
     </div>
+    <aside class="panel">
+      <p class="panel-heading"><Icon name="light" />现在在想</p>
+      <p>如何把 AI 放进真实工作流？</p>
+      <a class="text-link" href="/news/">看看最近的 AI 资讯 <Icon name="arrow" size={16} /></a>
+    </aside>
   </section>
+
   <section class="principles page-shell">
+    <h2 class="block-heading"><Icon name="compass" size={24} />我做产品的三个原则</h2>
     <ol>
-      <li><div><h2>尊重规律</h2><p>不把愿望当作事实，先理解系统真正如何运转。</p></div></li>
-      <li><div><h2>保持迭代</h2><p>不追求一次正确，让认知和产品一起在反馈中生长。</p></div></li>
-      <li><div><h2>回到自己</h2><p>利用独特的技能、知识与经验，打造只有自己能打造的东西。</p></div></li>
+      <li><h3>尊重规律</h3><p>不把愿望当作事实，先理解系统真正如何运转。</p></li>
+      <li><h3>保持迭代</h3><p>不追求一次正确，让认知和产品一起在反馈中生长。</p></li>
+      <li><h3>回到自己</h3><p>利用独特的技能、知识与经验，打造只有自己能打造的东西。</p></li>
     </ol>
   </section>
 </Base>
 
 <style>
-  .about-hero {
+  section { padding-block: clamp(30px, 3vw, 44px) clamp(40px, 4vw, 60px); }
+  .about-intro {
     display: grid;
-    grid-template-columns: 1fr 45%;
-    align-items: center;
-    gap: clamp(32px, 7vw, 96px);
-    padding-block: clamp(44px, 6vw, 88px);
+    grid-template-columns: minmax(0, var(--measure)) minmax(260px, 308px);
+    gap: 48px;
+    align-items: start;
+    justify-content: space-between;
   }
-  figure { order: 2; }
-  img { display: block; width: 100%; height: auto; border-radius: 16px; }
-  figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
-  figcaption span { color: var(--accent); margin-right: 14px; font-weight: 600; }
-  h1 { font-size: var(--title); line-height: 1.35; }
-  .about-intro { display: grid; justify-items: start; gap: 16px; }
-  .about-intro p:not(.section-label) { font-size: var(--body-size); color: var(--body); }
-  .principles ol {
-    margin: 0;
-    padding: 40px 0 72px;
-    border-top: 1px solid var(--line);
+  .about-intro div p { text-wrap: pretty; margin-top: 16px; font-size: var(--body-size); line-height: 1.9; color: var(--body); }
+  aside p + p { margin-block: 12px 20px; color: var(--body); }
+  .principles { border-top: 1px solid var(--line); }
+  ol {
+    margin: 26px 0 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0,1fr));
     list-style-type: decimal-leading-zero;
     list-style-position: inside;
     gap: 36px;
   }
-  .principles li::marker { color: var(--accent); font-family: var(--mono); }
-  h2 { font-size: var(--item); margin: 12px 0 6px; }
-  .principles p { font-size: 15px; color: var(--muted); }
+  li::marker { color: var(--accent); font-family: var(--mono); }
+  h3 { font-size: var(--item); margin: 8px 0 6px; }
+  li p { font-size: 15px; color: var(--muted); }
   @media (max-width: 840px) {
-    .about-hero, .principles ol { grid-template-columns: 1fr; gap: 24px; }
-    .about-hero { padding-block: 36px; }
+    .about-intro, ol { grid-template-columns: 1fr; gap: 22px; }
+    li h3 { display: inline; margin-left: 6px; }
+    li p { margin-top: 4px; }
   }
 </style>

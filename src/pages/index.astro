@@ -1,20 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import { displayDate, dotDate, getNews, getWriting, isoDate, newsHeadline, newsUrl, writingUrl } from "../lib/content";
+import PageHero from "../components/PageHero.astro";
+import ArticlePreview from "../components/ArticlePreview.astro";
+import { getNews, getWriting, latestCovers, newsHeadline, newsUrl, writingUrl } from "../lib/content";
 import "../styles/home.css";
 
 const [writing, news] = await Promise.all([getWriting(), getNews()]);
 const latest = writing.slice(0, 3);
 const recentNews = news.slice(0, 3);
 
-// Keep artwork with its story as new posts arrive. Use the remaining illustrations for new entries.
-const covers: Record<string, string> = {
-  "ai-november-ipos-and-leadership-changes": "markets",
-  "how-to-price-ai-products": "pricing",
-  "connect-your-real-world-to-an-ai-assistant": "assistant",
-};
-const available = Object.values(covers).filter((name) => !latest.some((entry) => covers[entry.id] === name));
+const covers = latestCovers(latest);
 
 const topics = [
   { title: "产品不是功能集合", detail: "从真实问题出发，连接用户价值、商业结果与长期演化。", id: "find-the-real-problem-before-you-start" },
@@ -24,52 +20,22 @@ const topics = [
 ---
 
 <Base>
-  <section class="intro page-shell">
-    <div class="intro-copy">
-      <p class="intro-kicker">产品经理 <span>·</span> AI 实践者</p>
-      <h1>打造最好的<span>产品<svg aria-hidden="true" viewBox="0 0 144 13" fill="currentColor">
-        <path d="M1 10Q55 -4 142 4Q146 6 141 8Q67 4 5 13Q-1 13 1 10Z" />
-      </svg></span></h1>
-      <p class="intro-lede">我是吴俊驰。这里不追逐每一个热点，只记录那些值得反复想清楚、亲手做出来，再交给时间验证的事情。</p>
-      <div class="intro-actions">
-        <a class="button primary" href="/writing/">开始阅读 <Icon name="arrow" size={18} /></a>
-        <a class="button" href="/about/"><Icon name="user" size={18} /> 关于我</a>
-      </div>
-    </div>
-    <picture class="landscape">
-      <source media="(max-width: 500px)" srcset="/images/editorial/mountain-600.avif" />
-      <img src="/images/editorial/mountain-600.avif"
-        srcset="/images/editorial/mountain-600.avif 600w, /images/editorial/mountain-1040.avif 1040w"
-        sizes="(max-width: 760px) min(92vw, 480px), min(54vw, 668px)" alt="松树下，一个人带着笔记本电脑坐在山间，远望云海和日出"
-        width="1040" height="520" fetchpriority="high" />
-    </picture>
-  </section>
+  <PageHero scene="home" label="产品经理 · AI 实践者" title="打造最好的产品" mark="产品"
+    lead="我是吴俊驰。这里不追逐每一个热点，只记录那些值得反复想清楚、亲手做出来，再交给时间验证的事情。">
+    <Fragment slot="actions">
+      <a class="button primary" href="/writing/">开始阅读 <Icon name="arrow" size={18} /></a>
+      <a class="button" href="/about/"><Icon name="user" size={18} /> 关于我</a>
+    </Fragment>
+  </PageHero>
 
   {latest.length > 0 && (
     <section class="latest home-section page-shell">
       <div class="section-heading">
-        <h2><Icon name="pen" size={24} />最新文章</h2>
+        <h2 class="block-heading"><Icon name="pen" size={24} />最新文章</h2>
         <a href="/writing/">全部文章 <Icon name="arrow" size={17} /></a>
       </div>
       <div class="article-cards">
-        {latest.map((entry) => (
-          <a class="article-card" href={writingUrl(entry)}>
-            <picture class:list={["cover", covers[entry.id] ?? available.shift()]}>
-              <source media="(max-width: 520px)" srcset="/images/editorial/covers-348.avif" />
-              <img src="/images/editorial/covers-348.avif" alt="" width="348" height="435"
-                srcset="/images/editorial/covers-348.avif 348w, /images/editorial/covers-552.avif 552w"
-                sizes="(max-width: 760px) 140px, min(30vw, 368px)" loading="lazy" decoding="async" />
-            </picture>
-            <div class="card-copy">
-              <div class="card-meta">
-                <time datetime={isoDate(displayDate(entry))}>{dotDate(displayDate(entry))}</time>
-                {entry.data.readingTime && <span><Icon name="clock" size={14} />{entry.data.readingTime}</span>}
-              </div>
-              <h3>{entry.data.title}</h3>
-              <p>{entry.data.excerpt ?? entry.data.description}</p>
-            </div>
-          </a>
-        ))}
+        {latest.map((entry, index) => <ArticlePreview {entry} cover={covers[index]} />)}
       </div>
     </section>
   )}
@@ -77,7 +43,7 @@ const topics = [
   {recentNews.length > 0 && (
     <section class="daily-news home-section page-shell">
       <div class="section-heading">
-        <h2><Icon name="news" size={24} />AI 资讯</h2>
+        <h2 class="block-heading"><Icon name="news" size={24} />AI 资讯</h2>
         <a href="/news/">全部资讯 <Icon name="arrow" size={17} /></a>
       </div>
       {recentNews.map((day) => (
@@ -93,7 +59,7 @@ const topics = [
 
   <section class="topics home-section page-shell">
     <div class="section-heading">
-      <h2><Icon name="compass" size={24} />我反复回到的三个问题</h2>
+      <h2 class="block-heading"><Icon name="compass" size={24} />我反复回到的三个问题</h2>
     </div>
     <div class="topic-list">
       {topics.map(({ title, detail, id }, index) => {

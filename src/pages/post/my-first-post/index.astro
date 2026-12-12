@@ -1,17 +1,12 @@
 ---
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import Icon from "../../../components/Icon.astro";
 const target = "/writing/build-the-best-product/";
 ---
 
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="robots" content="noindex" />
-    <meta http-equiv="refresh" content={`0;url=${target}`} />
-    <link rel="canonical" href={`https://www.wujunchi.com${target}`} />
-    <title>文章已迁移｜吴俊驰</title>
-  </head>
-  <body>
-    <p>文章已迁移，<a href={target}>点击继续阅读《打造最好的产品》</a>。</p>
-  </body>
-</html>
+<Base title="文章已迁移｜吴俊驰" redirect={target} noindex>
+  <PageHero scene="writing" label="文章已迁移" title="打造最好的产品" mark="产品">
+    <a slot="actions" class="button primary" href={target}>继续阅读 <Icon name="arrow" size={18} /></a>
+  </PageHero>
+</Base>

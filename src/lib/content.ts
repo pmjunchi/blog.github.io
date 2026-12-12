@@ -52,3 +52,15 @@ export function escapeXml(value: string): string {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
 }
+
+/** Both listings use the same covers. Keep an illustration with its story as new posts arrive. */
+export function latestCovers(entries: WritingEntry[]) {
+  const art: Record<string, string> = {
+    "ai-november-ipos-and-leadership-changes": "markets",
+    "how-to-price-ai-products": "pricing",
+    "connect-your-real-world-to-an-ai-assistant": "assistant",
+  };
+  const latest = entries.slice(0, 3);
+  const available = Object.values(art).filter((name) => !latest.some((entry) => art[entry.id] === name));
+  return latest.map((entry) => art[entry.id] ?? available.shift());
+}

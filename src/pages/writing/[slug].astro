@@ -7,14 +7,21 @@ export async function getStaticPaths() {
   const entries = await getWriting();
   return entries.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry, newer: entries[i - 1], older: entries[i + 1] },
+    props: {
+      entry,
+      newer: entries[i - 1],
+      older: entries[i + 1],
+      recent: entries.slice(0, 4).filter((item) => item.id !== entry.id).slice(0, 3),
+    },
   }));
 }
 
-const { entry, newer, older } = Astro.props as { entry: WritingEntry; newer?: WritingEntry; older?: WritingEntry };
+const { entry, newer, older, recent } = Astro.props as {
+  entry: WritingEntry; newer?: WritingEntry; older?: WritingEntry; recent: WritingEntry[];
+};
 const { Content, headings } = await render(entry);
 ---
 
-<Article {entry} {newer} {older} {headings}>
+<Article {entry} {newer} {older} {headings} {recent}>
   <Content />
 </Article>

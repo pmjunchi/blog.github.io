@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 /**
  * 更新日历：构建时按「有内容的月份」静态生成每个月的日历，少量原生 JS 负责翻月和日期筛选。
  * - 某天只有 1 条：日期直接链接到该条。
@@ -50,12 +51,12 @@ const latestKey = monthKeys[monthKeys.length - 1];
 ---
 
 {months.length > 0 && (
-  <section class="update-calendar" aria-label={label} data-calendar data-list={listSelector} data-unit={unit}>
+  <section class="update-calendar panel" aria-label={label} data-calendar data-list={listSelector} data-unit={unit}>
     <button class="calendar-disclosure" type="button" aria-expanded="false">
-      <span>{label}</span><span class="calendar-action">展开</span>
+      <span class="panel-heading"><Icon name="calendar" size={18} />{label}</span><span class="calendar-action">展开</span>
     </button>
     <div class="calendar-head">
-      <p class="section-label">{label}</p>
+      <p class="panel-heading"><Icon name="calendar" size={18} />{label}</p>
       <div class="calendar-nav">
         <button type="button" data-prev aria-label="上一个有更新的月份">←</button>
         <button type="button" data-next aria-label="下一个有更新的月份">→</button>

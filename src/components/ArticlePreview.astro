@@ -1,0 +1,93 @@
+---
+import Icon from "./Icon.astro";
+import { displayDate, dotDate, isoDate, tagLine, writingUrl, type WritingEntry } from "../lib/content";
+
+interface Props {
+  entry: WritingEntry;
+  cover?: string;
+  row?: boolean;
+  anchor?: string;
+}
+const { entry, cover, row, anchor } = Astro.props;
+const { title, readingTime, tags, description, excerpt } = entry.data;
+const date = displayDate(entry);
+---
+
+<a class:list={["article-card", { row }]} href={writingUrl(entry)} data-date={isoDate(date)} id={anchor}>
+  {cover && (
+    <picture class:list={["cover", cover]}>
+      <source media="(max-width: 520px)" srcset="/images/editorial/covers-348.avif" />
+      <img src="/images/editorial/covers-348.avif" alt="" width="348" height="435"
+        srcset="/images/editorial/covers-348.avif 348w, /images/editorial/covers-552.avif 552w"
+        sizes={row ? "180px" : "(max-width: 760px) 140px, min(30vw, 368px)"} loading="lazy" decoding="async" />
+    </picture>
+  )}
+  <div class="card-copy">
+    <div class="card-meta">
+      <time datetime={isoDate(date)}>{dotDate(date)}</time>
+      {readingTime && <span><Icon name="clock" size={14} />{readingTime}</span>}
+      {row && tags.length > 0 && <span class="tags">{tagLine(tags)}</span>}
+    </div>
+    <h3>{title}</h3>
+    <p>{excerpt ?? description}</p>
+  </div>
+</a>
+
+<style>
+  .article-card { display: block; min-width: 0; scroll-margin-top: 30px; }
+  .cover {
+    display: block;
+    aspect-ratio: 2.45;
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  /* Each illustration occupies one third of the shared vertical image. */
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .32s ease; }
+  :global([data-theme="dark"]) .cover img { filter: brightness(.85); }
+  .markets img { object-position: center top; }
+  .pricing img { object-position: center center; }
+  .assistant img { object-position: center bottom; }
+  .article-card:is(:hover,:focus-visible) .cover img { transform: scale(1.035); }
+  .card-meta, .card-meta span { display: flex; align-items: center; gap: 6px; }
+  .card-meta { color: var(--muted); flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-block: 18px 8px; }
+  .card-meta time { font: 13px/1.5 var(--mono); }
+  .card-meta span::before { content: ""; width: 3px; height: 3px; margin-right: 6px; border-radius: 50%; background: currentColor; }
+  .card-meta .tags { color: var(--accent); }
+  .card-copy h3 { font-size: var(--item); line-height: 1.5; }
+  .card-copy p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin-top: 8px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .row { border-bottom: 1px solid var(--line); padding-block: 24px; }
+  .row .card-meta { margin-top: 0; }
+  .row:has(.cover) { display: grid; grid-template-columns: 1fr min(28%, 188px); gap: 24px; align-items: center; }
+  .row .cover { order: 1; aspect-ratio: 1.65; display: flex; justify-content: center; }
+  .row .cover img { flex: 0 0 150%; width: 150%; }
+  @media (min-width: 761px) and (max-height: 850px) {
+    .card-meta { margin-block: 13px 6px; }
+  }
+  @media (max-width: 760px) {
+    .article-card:has(.cover) { display: grid; grid-template-columns: minmax(0,1fr) 31%; gap: 16px; align-items: center; }
+    .article-card { padding-block: 16px; }
+    .article-card:first-child { padding-top: 2px; }
+    .article-card:last-child { padding-bottom: 0; border-bottom: 0; }
+    .article-card:not(.row) + .article-card { border-top: 1px solid var(--line); }
+    .article-card .cover { order: 1; aspect-ratio: 1.45; border-radius: 8px; display: flex; justify-content: center; }
+    .article-card .cover img { flex: 0 0 170%; width: 170%; }
+    .card-meta { font-size: 12px; margin: 0 0 6px; gap: 4px 8px; }
+    .card-meta time { font-size: 12px; }
+    .card-meta span::before { margin-right: 2px; }
+    .card-copy h3 { font-size: 17px; line-height: 1.5; }
+    .article-card:not(.row):has(.cover) .card-copy p { display: none; }
+    .row:has(.cover) .card-copy p { -webkit-line-clamp: 1; }
+    .card-copy p { font-size: 14px; }
+  }
+</style>

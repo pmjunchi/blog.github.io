@@ -1,39 +1,30 @@
 ---
-import "../../styles/archive.css";
 import Base from "../../layouts/Base.astro";
+import ArticlePreview from "../../components/ArticlePreview.astro";
+import PageHero from "../../components/PageHero.astro";
+import Icon from "../../components/Icon.astro";
 import UpdateCalendar from "../../components/UpdateCalendar.astro";
-import { displayDate, dotDate, getWriting, isoDate, tagLine, writingUrl } from "../../lib/content";
+import { displayDate, getWriting, isoDate, latestCovers, writingUrl } from "../../lib/content";
+import "../../styles/archive.css";
 
 const entries = await getWriting();
-// 日历按列表显示的日期（有更新日期用更新日期）标注，和列表保持一致
+const covers = latestCovers(entries);
 const firstOfDay = new Set<string>();
 const calendar = entries.map((entry) => ({ date: isoDate(displayDate(entry)), title: entry.data.title, url: writingUrl(entry) }));
 ---
 
 <Base title="文章｜吴俊驰" description="吴俊驰关于产品、AI 与个体成长的文章。">
-  <section class="page-intro page-shell">
-    <p class="section-label">文章 · {entries.length} 篇</p>
-    <h1>持续思考，也持续修正。</h1>
-    <p>我更愿意保留认知变化的过程，而不只留下一个看似正确的结论。</p>
-  </section>
+  <PageHero scene="writing" label={`文章 · ${entries.length} 篇`} title="持续思考，也持续修正。" mark="修正"
+    lead="我更愿意保留认知变化的过程，而不只留下一个看似正确的结论。" />
   <div class="list-with-calendar page-shell">
     <UpdateCalendar entries={calendar} label="更新日历" listSelector="#writing-list" unit="篇" />
     <section class="writing-list" id="writing-list" aria-label="文章列表">
-      {entries.map((entry) => {
-        const date = isoDate(displayDate(entry));
-        const anchor = firstOfDay.has(date) ? undefined : `date-${date}`; // 同一天只给第一篇锚点，避免重复 id
+      <h2 class="block-heading"><Icon name="pen" size={24} />全部文章</h2>
+      {entries.map((entry, index) => {
+        const date = calendar[index].date;
+        const anchor = firstOfDay.has(date) ? undefined : `date-${date}`;
         firstOfDay.add(date);
-        return (
-          <a class="writing-row" href={writingUrl(entry)} data-date={date} id={anchor}>
-            <time datetime={date}>{dotDate(displayDate(entry))}</time>
-            <div>
-              {entry.data.tags.length > 0 && <p>{tagLine(entry.data.tags)}</p>}
-              <h2>{entry.data.title}</h2>
-              <span>{entry.data.excerpt ?? entry.data.description}</span>
-            </div>
-            <b aria-hidden="true">↗</b>
-          </a>
-        );
+        return <ArticlePreview row {entry} {anchor} cover={covers[index]} />;
       })}
     </section>
   </div>

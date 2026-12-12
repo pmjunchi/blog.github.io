@@ -1,53 +1,53 @@
 ---
 import type { MarkdownHeading } from "astro";
 import Base from "./Base.astro";
-import { displayDate, isoDate, writingUrl, type WritingEntry } from "../lib/content";
-import "../styles/article.css";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import ReadingLayout from "../components/ReadingLayout.astro";
+import { displayDate, isoDate, dotDate, writingUrl, type WritingEntry } from "../lib/content";
 
 interface Props {
   entry: WritingEntry;
   newer?: WritingEntry;
   older?: WritingEntry;
+  recent: WritingEntry[];
   headings: MarkdownHeading[];
 }
 
-const { entry, newer, older, headings } = Astro.props;
+const { entry, newer, older, headings, recent } = Astro.props;
 const { title, description, readingTime, tags, question, updated } = entry.data;
 const date = displayDate(entry);
-const formatted = new Intl.DateTimeFormat("zh-CN", {
-  year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
-}).format(date);
+// 剪藏时浏览器扩展附加的空面板不属于正文。过滤渲染结果，保留原始 Markdown。
+const body = (await Astro.slots.render("default"))
+  .replace(/<iframe\b[^>]*\ssrc=["']chrome-extension:\/\/[^"']+["'][^>]*>\s*<\/iframe>/gi, "")
+  // 外链配图按需加载，不向图片来源发送读者所在的页面地址。
+  .replace(/<img src="https:\/\/mmbiz\.qpic\.cn\//gi, '<img referrerpolicy="no-referrer" loading="lazy" decoding="async" src="https://mmbiz.qpic.cn/');
 const sections = headings.filter(({ depth }) => depth <= 3);
 const hasContents = sections.length >= 3;
+const link = (item: WritingEntry) => ({ title: item.data.title, href: writingUrl(item) });
+const links = hasContents
+  ? sections.map(({ text, slug }) => ({ title: text, href: `#${slug}` }))
+  : recent.map(link);
 ---
 
 <Base title={`${title}｜吴俊驰`} description={description} type="article">
-  <article class="article-shell page-shell">
-    <header class="article-header">
-      <a class="back-link" href="/writing/">← 返回文章</a>
-      <h1>{title}</h1>
-      {!entry.data.syncedFrom && <p class="article-deck">{description}</p>}
-      <div class="article-meta">
-        <time datetime={isoDate(date)}>{updated ? "更新于 " : ""}{formatted}</time>
-        {readingTime && <span>{readingTime}</span>}
-        {tags.map((tag) => <span>#{tag}</span>)}
+  <article>
+    <PageHero scene="writing" label="返回文章" back="/writing/" {title} lead={!entry.data.syncedFrom ? description : undefined}>
+      <div class="reading-meta">
+        <time datetime={isoDate(date)}><Icon name="calendar" size={16} />{updated ? "更新于 " : ""}{dotDate(date)}</time>
+        {readingTime && <span><Icon name="clock" size={16} />{readingTime}</span>}
+        {tags.map((tag) => <span class="tag">#{tag}</span>)}
       </div>
-    </header>
-    <div class:list={["article-grid", { "with-contents": hasContents }]}>
-      {hasContents && (
-        <nav class="contents" aria-label="文章目录">
-          <strong>文章目录</strong>
-          {sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
-        </nav>
+    </PageHero>
+    <ReadingLayout label={hasContents ? "文章目录" : "近期文章"} {links} unit="篇"
+      newer={newer && link(newer)} older={older && link(older)}>
+      {question && (
+        <aside class="callout">
+          <strong><Icon name="light" size={17} />这篇文章在回答</strong>
+          <p>{question}</p>
+        </aside>
       )}
-      <div class="article-body">
-        {question && <aside class="question"><strong>这篇文章在回答</strong><p>{question}</p></aside>}
-        <div class="prose"><slot /></div>
-        <nav class="article-pager" aria-label="相邻文章">
-          {newer && <a href={writingUrl(newer)}><span>← 较新一篇</span>{newer.data.title}</a>}
-          {older && <a class="older" href={writingUrl(older)}><span>较早一篇 →</span>{older.data.title}</a>}
-        </nav>
-      </div>
-    </div>
+      <div class="prose" set:html={body} />
+    </ReadingLayout>
   </article>
 </Base>

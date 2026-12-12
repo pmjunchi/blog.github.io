@@ -1,48 +1,8 @@
-.intro {
-  display: grid;
-  grid-template-columns: 44% 56%;
-  align-items: center;
-  padding-block: clamp(42px, 4vw, 60px) clamp(36px, 3.75vw, 54px);
-}
-.intro-kicker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  letter-spacing: .07em;
-  color: var(--accent);
-  font-size: 15px;
-}
-.intro-kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; }
-.intro h1 {
-  margin-block: 14px 22px;
-  font-size: clamp(41px, 4.65vw, 64px);
-  font-weight: 750;
-  line-height: 1.3;
-  letter-spacing: .01em;
-}
-.intro h1 span { position: relative; }
-.intro h1 svg { position: absolute; width: 108%; left: -3%; bottom: -.12em; color: var(--accent); }
-.intro-lede {
-  color: var(--body);
-  max-width: 27em;
-  font-size: var(--body-size);
-  line-height: 1.9;
-  text-wrap: pretty;
-}
-.intro-actions { display: flex; gap: 14px; margin-top: 28px; }
-.landscape img { display: block; width: 100%; height: auto; }
-.landscape { display: block; width: 103%; height: auto; mix-blend-mode: multiply; pointer-events: none; }
-[data-theme="dark"] .landscape { filter: invert(1) hue-rotate(175deg) saturate(.85); mix-blend-mode: screen; }
-[data-theme="dark"] .cover img { filter: brightness(.85); }
-
+.home-section + .home-section { border-top: 1px solid var(--line); }
 .home-section {
-  border-top: 1px solid var(--line);
   padding-block: clamp(30px, 2.7vw, 40px) clamp(42px, 4.5vw, 64px);
 }
 .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
-.section-heading h2 { display: flex; align-items: center; gap: 12px; font-size: var(--section); }
-.section-heading h2 .icon { color: var(--accent); }
 .section-heading > a {
   display: inline-flex;
   align-items: center;
@@ -55,33 +15,9 @@
 .section-heading .icon-arrow, .news-link .icon { transition: transform .18s; }
 .section-heading > a:hover .icon-arrow, .news-link:hover .icon { transform: translateX(4px); }
 .article-cards, .topic-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 30px); }
-.article-card { display: block; }
-.cover {
-  display: block;
-  aspect-ratio: 2.45;
-  background: var(--accent-soft);
-  border-radius: 12px;
-  overflow: hidden;
-}
-/* Three horizontal illustrations share a single responsive image request. */
-.cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .32s ease;
-}
-.markets img { object-position: center top; }
-.pricing img { object-position: center center; }
-.assistant img { object-position: center bottom; }
-.article-card:is(:hover,:focus-visible) .cover img { transform: scale(1.035); }
-.card-meta, .card-meta span { display: flex; align-items: center; gap: 6px; }
-.card-meta { color: var(--muted); gap: 12px; font-size: 13px; margin-block: 18px 8px; }
-.card-meta time, .news-link time { font: 13px/1.5 var(--mono); }
-.card-meta span::before { content: ""; width: 3px; height: 3px; margin-right: 6px; border-radius: 50%; background: currentColor; }
-.card-copy h3, .topic-list h3 { font-size: var(--item); line-height: 1.5; }
-.card-copy p, .topic-list p { margin-top: 8px; font-size: 15px; color: var(--muted); line-height: 1.75; }
-.card-copy p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.topic-list h3 { font-size: var(--item); line-height: 1.5; }
+.topic-list p { margin-top: 8px; font-size: 15px; color: var(--muted); line-height: 1.75; }
+.news-link time { font: 13px/1.5 var(--mono); }
 
 .daily-news .section-heading { margin-bottom: 10px; }
 .news-link {
@@ -104,38 +40,12 @@
 .manifesto p:not(.section-label) { color: var(--body); font-size: 15px; }
 .manifesto .text-link { margin-top: 20px; }
 
-@media (min-width: 761px) and (max-width: 1050px) {
-  .intro { grid-template-columns: 46% 54%; }
-  .intro h1 { font-size: 4.85vw; }
-  .intro-lede { max-width: 95%; }
-}
 @media (max-width: 760px) {
-  .intro { grid-template-columns: 1fr; padding-block: 36px 28px; gap: 22px; }
-  .intro-kicker { font-size: 14px; gap: 8px; }
-  .intro-kicker::before { width: 22px; }
-  .intro h1 { font-size: clamp(34px,10.3vw,52px); margin-block: 10px 16px; }
-  .intro-lede { font-size: 15px; line-height: 1.8; max-width: 32em; }
-  .intro-actions { margin-top: 20px; gap: 12px; }
-  .intro-actions .button { padding-inline: 18px; min-height: 43px; font-size: 14px; }
-  .landscape { width: min(100%, 480px); justify-self: center; }
   .home-section { padding-block: 22px 32px; }
   .section-heading { margin-bottom: 14px; }
-  .section-heading h2 { font-size: 21px; gap: 8px; }
-  .section-heading h2 .icon { width: 20px; }
   .section-heading > a { font-size: 13px; gap: 4px; }
   .article-cards, .topic-list { grid-template-columns: 1fr; }
   .article-cards { gap: 0; }
-  .article-card { display: grid; grid-template-columns: 1fr 31%; gap: 16px; align-items: center; padding-block: 16px; }
-  .article-card:first-child { padding-top: 2px; }
-  .article-card:last-child { padding-bottom: 0; }
-  .article-card + .article-card { border-top: 1px solid var(--line); }
-  .cover { order: 1; aspect-ratio: 1.45; border-radius: 8px; display: flex; justify-content: center; }
-  .cover img { flex: 0 0 170%; width: 170%; }
-  .card-meta { font-size: 12px; margin: 0 0 6px; gap: 8px; }
-  .card-meta time { font-size: 12px; }
-  .card-meta span::before { margin-right: 2px; }
-  .card-copy h3 { font-size: 17px; line-height: 1.5; }
-  .card-copy p { display: none; }
   .news-link { grid-template-columns: auto 1fr 20px; gap: 8px 16px; padding-block: 16px; }
   .news-link h3 { grid-column: 1/-1; grid-row: 2; }
   .news-link time, .news-link span { font-size: 13px; }
@@ -148,15 +58,6 @@
 
 /* Leave enough room for the article titles on short laptop displays. */
 @media (min-width: 761px) and (max-height: 850px) {
-  .intro { padding-block: 34px; }
   .latest { padding-top: 26px; }
   .latest .section-heading { margin-bottom: 16px; }
-  .card-meta { margin-block: 13px 6px; }
-}
-@media (min-width: 1080px) and (max-height: 780px) {
-  .header-inner { min-height: 68px; }
-  .intro { padding-block: 26px; }
-  .landscape { width: 94%; justify-self: end; }
-  .intro h1 { font-size: clamp(46px, 4.3vw, 59px); margin-block: 10px 16px; }
-  .intro-actions { margin-top: 22px; }
 }
