@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-13",
+  "headline": "企业级AI增长转向销售组织建设，模型应用探索降低存储与算力门槛",
+  "items": [
+    {
+      "title": "20VC: $100M ARR in Under 12 Months: Inside Factory's Enterprise Sales Playbook | How to Close Bigger Deals & Hire Elite Sales Reps | The Questions Sales Reps Are Too Scared to Ask But Crucial with Marcello Gallo, CRO @ Factory",
+      "summary": "Factory 通过向大型企业销售 AI 编程智能体，仅用 11 个月便实现了 1 亿美元的年营收。其销售方式注重建立稳固的客户关系、配备经验丰富的销售人员以及作出清晰的预测。讨论还涉及薪酬、招聘、谈判以及销售团队管理。",
+      "url": "https://app.podwise.ai/dashboard/episodes/9900575",
+      "insight": "大额企业合同正把AI编程从工具采购升级为高客单价业务，其可复制增长的关键已转向销售组织建设、预测准确性和高端人才招募。"
+    },
+    {
+      "title": "不建图谱、不用向量库，9B开源模型写代码读懂一周长视频",
+      "summary": "程序化多模态记忆 PMM 开源：把记忆决策留到读取时，五大长视频与个人记忆基准全面开源登顶",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080178&idx=3&sn=a8d163224582fdd03323d0b28ffe38bb",
+      "insight": "将记忆决策延后至读取时，有望降低长视频理解系统的存储与检索成本，同时借助开放基准降低企业选型和技术验证门槛。"
+    },
+    {
+      "title": "正面硬刚Runway！中国团队拿下SIGGRAPH Asia大奖，首度公开「单卡实时世界模型」底层秘密",
+      "summary": "SIGGRAPH Asia 现场观众把票投给了达瓦的实时世界模型 ScenesAI",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080178&idx=2&sn=8ca7e11e450c4a99c7b6c6eed4663ae4",
+      "insight": "单卡实时世界模型若能稳定复现，将显著降低世界模型在仿真、机器人和内容生产中的算力门槛，为中国团队打开软硬件一体化商业机会。"
+    },
+    {
+      "title": "速度、成功率双超GPT-6 Astra！北大DAGroup提出具身新范式",
+      "summary": "代码动作统一表征，让纯仿真训练的 27B 模型零样本、实时操控双臂真机。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080178&idx=1&sn=682b28793807fbe176c0e90a603856aa",
+      "insight": "代码—动作统一表征若能实现跨任务泛化，可减少机器人对真实场景数据的依赖并缩短部署周期，使工业自动化软件栈更具复制性。"
+    }
+  ]
+}
