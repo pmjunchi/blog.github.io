@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-14",
+  "headline": "AI落地聚焦成本治理与代理基础设施，企业规模化更依赖销售组织能力",
+  "items": [
+    {
+      "title": "openJiuwen首发多模型自适应编排MoA：降本超八成，效果逼近旗舰，沉淀经验还能持续提分",
+      "summary": "已上线WorkSwarm。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651079922&idx=2&sn=656428d64dfec5f294978331cbdc96e5",
+      "insight": "其商业吸引力在于把多模型路由塑造成成本治理工具：企业可按任务难度动态配置模型，以兼顾效果和推理支出，而持续积累的编排经验有望沉淀为可复用的优化资产。"
+    },
+    {
+      "title": "What Is Neuralese? How AI Agents Communicate Without Words",
+      "summary": "潜在通信的运作机制、与 MCP 和 A2A 的对比、2026 年基准测试的真实结果，以及当下值得关注的内容。",
+      "url": "https://www.turingpost.com/p/what-is-neuralese",
+      "insight": "AI代理通信可能形成新的基础设施层，协议网关、兼容适配和交互审计有望成为企业服务商的收费入口，并降低多代理系统的集成成本。"
+    },
+    {
+      "title": "不建图谱、不用向量库，9B开源模型写代码读懂一周长视频",
+      "summary": "程序化多模态记忆 PMM 开源：把记忆决策留到读取时，五大长视频与个人记忆基准全面开源登顶",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080178&idx=3&sn=a8d163224582fdd03323d0b28ffe38bb",
+      "insight": "程序化记忆若能稳定替代传统图谱与向量库，将显著降低长视频产品的存储、检索和运维门槛，为本地部署及行业定制打开更大的应用空间。"
+    },
+    {
+      "title": "20VC: $100M ARR in Under 12 Months: Inside Factory's Enterprise Sales Playbook | How to Close Bigger Deals & Hire Elite Sales Reps | The Questions Sales Reps Are Too Scared to Ask But Crucial with Marcello Gallo, CRO @ Factory",
+      "summary": "Factory 通过向大型企业销售 AI 编码智能体，在短短 11 个月内实现了 1 亿美元的年营收。其销售方式注重牢固的客户关系、优秀的销售人员以及明确的销售预测。讨论还涉及薪酬、招聘、谈判，以及如何领导销售团队。",
+      "url": "https://app.podwise.ai/dashboard/episodes/9900575",
+      "insight": "企业AI编码赛道的增长瓶颈正从技术验证转向销售组织建设，高质量销售人才、客户高层关系和可靠预测体系可能成为比模型参数更关键的规模化能力。"
+    },
+    {
+      "title": "16 Outstanding Research Papers from NeurIPS 2026",
+      "summary": "NeurIPS 2026 最佳论文及其他亮点：Nemotron-Cascade 的 140 亿参数推理模型、AI 招聘审计，以及一个会在睡梦中学习的 Minecraft 世界模型。",
+      "url": "https://www.turingpost.com/p/16-outstanding-research-papers-from-neurips-2026",
+      "insight": "研究价值正在从单纯追求旗舰模型转向可落地的成本与合规能力，企业可优先布局小模型推理降本和招聘审计，而持续学习类世界模型更适合作为中长期场景储备。"
+    }
+  ]
+}
