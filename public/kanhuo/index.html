@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>商品看货与报价</title>
+  <link rel="icon" href="/kanhuo/mark.svg">
+  <link rel="stylesheet" href="/kanhuo/shop.css">
+  <script src="/kanhuo/shop.js" defer></script>
+</head>
+<body>
+  <main class="store" id="store">
+   <div class="storetop">
+    <header class="mast">
+     <div class="identity"><img src="/kanhuo/mark.svg" width="36" height="36" alt=""><h1 id="title">商品报价</h1><span id="demo" class="demo" hidden>示例报价</span></div>
+     <div class="contacts">
+      <button id="phone" aria-label="联系电话" title="联系电话"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M6.6 2.5H4.1a2 2 0 0 0-2 2.2c.8 9.4 8 16.5 17.2 17.2a2 2 0 0 0 2.2-2v-2.5c0-1-.6-1.8-1.6-2l-3.5-.8c-.7-.2-1.3 0-1.8.5l-1.4 1.4a15.3 15.3 0 0 1-5.7-5.7l1.4-1.4c.5-.5.7-1.1.5-1.8l-.8-3.5c-.2-1-1-1.6-2-1.6Z"/></svg></button>
+      <button id="wechat" aria-label="微信二维码" title="微信二维码"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19.9 10.1C19 6.5 15.5 4 11.2 4 6.2 4 2 7.4 2 11.9c0 2.5 1.3 4.5 3.4 6.1l-.9 3.3 3.8-1.9 2.1.3"/><path d="M26 17.3c0-3.6-3.4-6.5-7.6-6.5s-7.6 2.9-7.6 6.5 3.4 6.5 7.6 6.5c.9 0 1.7-.1 2.5-.4l3 1.6-.6-2.8c1.7-1.2 2.7-2.9 2.7-4.9Z"/><path d="M8 10h.2m5.8 0h.2m1.8 6.3h.2m4.8 0h.2" stroke-width="2.2"/></svg></button>
+      <button id="qq" aria-label="QQ 群二维码" title="QQ 群二维码"><svg width="24" height="25" viewBox="0 0 26 27" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.3c-5 0-7.4 4.2-7.3 9.4C4 13.7 1.9 19 3.1 20c.7.5 1.7-.4 2.7-1.6.4 1.1.9 2 1.9 2.9-1.7.4-2.4 1.3-1.7 2.2.9 1.2 4.9 1.1 7-.1 2.1 1.2 6.1 1.3 7 .1.7-.9 0-1.8-1.7-2.2.9-.8 1.5-1.8 1.9-2.9 1 1.2 2 2.1 2.7 1.6 1.2-1-.9-6.3-2.6-8.3.1-5.2-2.3-9.4-7.3-9.4Z"/><path d="M5.8 11.8c4 1.9 10.4 1.9 14.4 0M10.7 7.7v.8M15.3 7.7v.8"/></svg></button>
+     </div>
+    </header>
+    <div class="search" id="search">
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="8"/><path d="M16.5 16.5 22 22"/></svg>
+     <input id="query" type="search" placeholder="搜索品名、机型、颜色" aria-label="搜索品名、机型、颜色" enterkeyhint="search" autocomplete="off">
+     <button id="clear" aria-label="清空搜索" hidden>×</button>
+    </div>
+    <div class="rowfilter" id="filter" hidden><div id="brands" class="strip"></div><span class="total" id="total"></span></div>
+    <div class="rowfilter models" id="line" hidden><div id="models" class="strip"></div><button class="allmodels" id="picker">全部机型 ▾</button></div>
+   </div>
+   <div id="notice" role="status" hidden></div>
+   <div class="matches" id="searchResult" aria-live="polite" hidden></div>
+   <div class="products" id="products"></div>
+   <div class="empty" id="empty" role="status">正在获取最新报价…</div>
+   <footer><p id="note" hidden>样品展示 · 图片和价格仅供体验</p><a href="https://shike-catalog-8736.wujunchi.chatgpt.site/" rel="noreferrer noopener">店主登录</a></footer>
+  </main>
+  <div id="shade" class="shade" hidden><div class="sheet" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="heading" id="sheet">
+   <header class="sh"><h2 id="heading"></h2><button class="close" id="close" aria-label="关闭">×</button></header>
+   <div id="body"></div>
+  </div></div>
+</body>
+</html>
