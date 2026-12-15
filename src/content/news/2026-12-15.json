@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-15",
+  "headline": "AI算力采购趋向可比定价，AI规划更需动态情景复盘。",
+  "items": [
+    {
+      "title": "Tokens as Commodities",
+      "summary": "AI 正在成为一项公用事业，人们越来越多地为其生成的词元（token）付费。但词元在成本、速度、隐私和质量等方面存在差异，因此尚未成为真正的大宗商品。目前，企业正开始转而交易计算时长，就像购买电力一样。",
+      "url": "https://kk.org/thetechnium/tokens-as-commodities/",
+      "insight": "词元尚未形成同质化标准，反而为计量、隐私与质量分层定价及算力交易平台留下商业空间，企业可据此从固定API采购转向可比较的算力采购。"
+    },
+    {
+      "title": "20VC: Inside Creandum: The Inner Workings of Europe's Leading Fund | Why Tripling Revenue Is No Longer Enough | Why Tranched Rounds are a Ponzi Scheme | Are Moats Dead in AI & Is Kingmaking Real with Peter Specht",
+      "summary": "Creandum 合伙人彼得·施佩特谈到了 AI 如何改变竞争格局，以及什么样的公司值得投资。他介绍了 Creandum 选择创始人、投资赢家及操盘融资轮次的方法，并回顾了过去交易中的经验以及风险投资领域正在发生的变化。",
+      "url": "https://app.podwise.ai/dashboard/episodes/9933718",
+      "insight": "当AI带来的技术领先与收入增长更容易被复制时，融资与并购决策应从追逐增速转向审视真实护城河、融资结构和现金流质量。"
+    },
+    {
+      "title": "FOD#180: How Do You Predict Anything in the Middle of the Singularity?",
+      "summary": "这个聊天机器人原本预计会在 2026 年被淘汰。我们回顾了去年 12 月关于 AI 的预测，看看哪些预测经得起检验。",
+      "url": "https://www.turingpost.com/p/how-do-you-predict-anything-in-the-middle-of-the-singularity",
+      "insight": "在技术迭代与产品淘汰周期高度不确定时，企业若将AI规划绑定单点预测，决策失误成本将上升，因此动态情景复盘和预算调整更具商业价值。"
+    }
+  ]
+}
