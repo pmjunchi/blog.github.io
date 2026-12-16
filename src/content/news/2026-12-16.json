@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-16",
+  "headline": "AI竞争转向推理成本与商业回报，选型更看重输出质量和可复现评测",
+  "items": [
+    {
+      "title": "State of AI 2026 : Office Hours with Peter Walker",
+      "summary": "彼得·沃克将在一次实时线上对话中探讨2026年人工智能的现状。AI智能体占据了OpenRouter的大部分流量，与此同时，Token成本大幅下降，新模型也迅速取代旧模型。开放权重模型处理了大多数Token，但闭源模型赚走了大部分收入。",
+      "url": "https://tomtunguz.com/state-of-ai-2026-office-hours/",
+      "insight": "调用规模与收入分化提示，模型流量不等于商业回报，推理路由、成本优化和高价值闭源能力更可能决定利润空间。"
+    },
+    {
+      "title": "单请求输出 1300 Token/s，清程极智首发华为昇腾 950 + DeepSeek 超高速推理方案",
+      "summary": "现已开放下载，即刻体验",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080768&idx=1&sn=14f7d9ba9ce2e2abde68f0630247962a",
+      "insight": "昇腾与DeepSeek协同的超高速推理方案有望降低企业部署及单位调用成本，并扩大国产算力生态和推理服务商的商业机会。"
+    },
+    {
+      "title": "Google is cooking: Inside DeepMind’s non-stop push to win the frontier",
+      "summary": "谷歌曾一度被认为在AI方面落后，但其Gemini Neon模型赢得了赞誉。梅尔文·约翰逊解释了他的团队如何塑造模型的行为与质量。这场对话涵盖谷歌的逆袭、AI训练以及未来展望。",
+      "url": "https://www.lennysnewsletter.com/p/google-is-cooking",
+      "insight": "前沿AI竞争的关键差异正转向模型行为塑造与输出质量，企业选型可更多依据真实任务表现而非品牌声量。"
+    },
+    {
+      "title": "数字对上≠真复现！Google提出ReproBridge重塑论文复现评测",
+      "summary": "当 AI 智能体提交出一份与论文主表完全吻合的分数时，我们究竟测出了什么？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651080768&idx=3&sn=374471481690576f3dc3eed9e4c8ce42",
+      "insight": "AI科研与采购决策将更依赖可审计的复现流程而非单一榜单吻合，ReproBridge类验证工具可能成为可信评估基础设施。"
+    },
+    {
+      "title": "There is a SaaSpocalypse due to AGI and denying it is wishful thinking",
+      "summary": "对于所有一直说AGI不会带来SaaS末日的人：下面的数据表明，末日确实存在，而认为它不存在纯粹是偏颇的一厢情愿……",
+      "url": "https://levels.io/saaspocalypse-due-to-agi",
+      "insight": "在AGI可能重塑软件能力的情境下，SaaS企业若将竞争优势绑定到专有数据、流程嵌入和可量化结果，其商业模式将更具抗替代性。"
+    }
+  ]
+}
