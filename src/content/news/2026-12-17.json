@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-17",
+  "headline": "企业级Agent规模化落地，云厂商延伸至全生命周期托管与治理",
+  "items": [
+    {
+      "title": "火山引擎亮出Managed Agents！一个API搞定Agent托管",
+      "summary": "大模型时代的云生意，在Agent身上再做一遍。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081103&idx=1&sn=e8fb054b654d0b4080d73bd880194be8",
+      "insight": "Agent托管被封装为单一API，显示云厂商正从算力和模型服务延伸到Agent全生命周期管理，有望通过托管、监控与按量计费创造新的云收入。"
+    },
+    {
+      "title": "Anthropic内部曝光：5300名员工，4.3万个Agent，AI工作时长暴增500倍",
+      "summary": "AI 时代，一个人就是一支队伍。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081103&idx=2&sn=1b67ebd1fc90ac938ca1f70d485afd06",
+      "insight": "企业级Agent的大规模内部应用将价值重心从辅助写工具转向流程重构，同时会放大权限管理、行为审计和ROI评估等治理需求。"
+    },
+    {
+      "title": "用隐状态给自己「看病」：EvoReasoner靠PCA几何孵化专家级联，推理步数减半、错误率降近七成",
+      "summary": "直接取出递归骨干里现成的 CLS token 隐状态，在中间检查点做 PCA 和二均值聚类（K-means），把隐空间划成「成功富集区」和「失败富集区」。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081103&idx=3&sn=131163c4ff76babb58fc6d7121ad76ba",
+      "insight": "利用隐状态进行推理诊断可同步降低算力消耗与错误成本，表明模型中间层路由和运行时优化有望成为兼具性能与经济性的基础设施。"
+    },
+    {
+      "title": "AI 101: The State of JEPA: The Boom of Research and What 2026 Leaves for JEPA in 2027",
+      "summary": "JEPA 为何成为 2026 年的热门词汇：是什么点燃了这一趋势，以及今年最引人注目的研究",
+      "url": "https://www.turingpost.com/p/jepa-world-models-2026",
+      "insight": "JEPA研究的升温可能推动AI商业价值从内容生成延伸至环境预测与仿真，为机器人、工业数字孪生和自动驾驶等场景打开新的模型采购机会。"
+    },
+    {
+      "title": "WestBridge Capital Bets $1 Billion on Silicon Valley’s Indian-Origin AI Founders",
+      "summary": "WestBridge Capital plans to invest at least $1 billion in U.S. AI companies founded by people of Indian origin. It may raise up to $2 billion and invest in about 30 companies.",
+      "url": "https://www.newcomer.co/p/westbridge-capital-bets-1-billion",
+      "insight": "面向印度裔AI创业者的专项巨额资本计划可能扩大优质项目供给并加剧头部竞争，同时为拥有技术、人才与资本整合能力的平台型企业创造并购和生态合作机会。"
+    }
+  ]
+}
