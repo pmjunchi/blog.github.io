@@ -1,36 +1,36 @@
 {
   "date": "2026-12-17",
-  "headline": "企业级Agent规模化落地，云厂商延伸至全生命周期托管与治理",
+  "headline": "智能体加速进入企业核心流程，竞争焦点转向托管运维、治理与组织重构。",
   "items": [
     {
       "title": "火山引擎亮出Managed Agents！一个API搞定Agent托管",
       "summary": "大模型时代的云生意，在Agent身上再做一遍。",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081103&idx=1&sn=e8fb054b654d0b4080d73bd880194be8",
-      "insight": "Agent托管被封装为单一API，显示云厂商正从算力和模型服务延伸到Agent全生命周期管理，有望通过托管、监控与按量计费创造新的云收入。"
-    },
-    {
-      "title": "Anthropic内部曝光：5300名员工，4.3万个Agent，AI工作时长暴增500倍",
-      "summary": "AI 时代，一个人就是一支队伍。",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081103&idx=2&sn=1b67ebd1fc90ac938ca1f70d485afd06",
-      "insight": "企业级Agent的大规模内部应用将价值重心从辅助写工具转向流程重构，同时会放大权限管理、行为审计和ROI评估等治理需求。"
+      "insight": "托管能力被封装为单一API，有望将Agent竞争从模型性能扩展到企业运维、权限治理与生态整合，并降低企业采用门槛。"
     },
     {
       "title": "用隐状态给自己「看病」：EvoReasoner靠PCA几何孵化专家级联，推理步数减半、错误率降近七成",
       "summary": "直接取出递归骨干里现成的 CLS token 隐状态，在中间检查点做 PCA 和二均值聚类（K-means），把隐空间划成「成功富集区」和「失败富集区」。",
       "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081103&idx=3&sn=131163c4ff76babb58fc6d7121ad76ba",
-      "insight": "利用隐状态进行推理诊断可同步降低算力消耗与错误成本，表明模型中间层路由和运行时优化有望成为兼具性能与经济性的基础设施。"
+      "insight": "若推理步数减半和错误率下降能在真实业务负载中复现，EvoReasoner将直接改善推理服务的成本、质量与规模化交付能力。"
+    },
+    {
+      "title": "How Would I Redesign My Organization Today?",
+      "summary": "Anthropic的员工越来越依赖AI智能体，目前这些智能体承担了大量编程和沟通工作。这初步展示了AI如何重塑工作方式、团队结构和研究。管理者应思考如何重新设计组织架构，并提高智能体系统的效率。",
+      "url": "https://tomtunguz.com/how-would-i-redesign-my-organization-today/",
+      "insight": "随着智能体承担更多任务，企业价值重心将由单点工具采购转向流程重构和组织调整，进而催生组织设计、智能体治理及AI管理服务需求。"
     },
     {
       "title": "AI 101: The State of JEPA: The Boom of Research and What 2026 Leaves for JEPA in 2027",
-      "summary": "JEPA 为何成为 2026 年的热门词汇：是什么点燃了这一趋势，以及今年最引人注目的研究",
+      "summary": "JEPA为何成为2026年的热词？是什么引爆了这一趋势？本文还将介绍本年度最引人注目的研究。",
       "url": "https://www.turingpost.com/p/jepa-world-models-2026",
-      "insight": "JEPA研究的升温可能推动AI商业价值从内容生成延伸至环境预测与仿真，为机器人、工业数字孪生和自动驾驶等场景打开新的模型采购机会。"
+      "insight": "JEPA研究热度上升提示企业应提前评估其数据效率与通用表征能力，并将开源生态、算力适配和人才储备纳入技术选型。"
     },
     {
       "title": "WestBridge Capital Bets $1 Billion on Silicon Valley’s Indian-Origin AI Founders",
-      "summary": "WestBridge Capital plans to invest at least $1 billion in U.S. AI companies founded by people of Indian origin. It may raise up to $2 billion and invest in about 30 companies.",
+      "summary": "WestBridge Capital计划向由印度裔人士创办的美国AI公司投资至少10亿美元。该基金可能募集最多20亿美元，并投资约30家公司。",
       "url": "https://www.newcomer.co/p/westbridge-capital-bets-1-billion",
-      "insight": "面向印度裔AI创业者的专项巨额资本计划可能扩大优质项目供给并加剧头部竞争，同时为拥有技术、人才与资本整合能力的平台型企业创造并购和生态合作机会。"
+      "insight": "这项拟议中的大规模专项基金若能落地，将强化美国AI创业的资本供给与创始人网络，并为产业整合、人才争夺和区域生态带来新的资金入口。"
     }
   ]
 }

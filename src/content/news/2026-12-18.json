@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "headline": "AI智能体重塑B2B软件竞争，开源本地音乐模型有望降低内容生产成本",
+  "items": [
+    {
+      "title": "20VC: Will OpenAI Be Acquired by Microsoft or IPO in 2027? | Meta Blocks Instinct: Who Wins the Agent Wars | Investment Committee; ClickHouse at $25B, Rogo at $3.75B or Exa at $7B? | Bitcoin Collapse and Cyber Stocks Surge: Too Late To Buy Cyber?",
+      "summary": "摘要：横向 AI 智能体正从根本上重塑 B2B 软件格局。它们让自主工作流能够绕过传统 UI/UX，从而威胁传统记录系统。随着 WhatsApp 和 Gmail 等平台收紧访问权限，开发者面临的平台风险不断上升，但对……的需求依然存在。",
+      "url": "https://app.podwise.ai/dashboard/episodes/9955089",
+      "insight": "AI智能体若能绕过传统界面直接执行企业流程，B2B软件的竞争壁垒将转向数据权限、工作流集成和平台独立性，厂商需强化开放接口与抗平台封锁能力以守住客户价值。"
+    },
+    {
+      "title": "AI音乐SOTA模型开源，ACE Music v1技术秘密大公开",
+      "summary": "一个能在笔记本上运行的模型，究竟能写出什么样的音乐？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081201&idx=1&sn=5105fb13ee35c9da886f21a3283462da",
+      "insight": "开源且可在本地运行的AI音乐模型有望降低内容生产成本并削弱闭源模型溢价，同时为算力优化、版权合规及垂直行业定制创造新的商业机会。"
+    },
+    {
+      "title": "I asked Fable 5.2 and Astra 6.3 when Europe will turn around and they said never",
+      "summary": "我已要求 Fable 5.2 和 Astra 6.3 均以最高推理强度，结合所有可用数据，对欧洲的未来作出预测（使用全新无痕会话……）",
+      "url": "https://levels.io/ai-says-europe-never-turns-around",
+      "insight": "模型对欧洲复苏时点的一致悲观判断凸显单一AI预测的决策风险，企业进行欧洲投资、库存和融资安排时，更应通过情景规划和压力测试控制误判成本。"
+    }
+  ]
+}
