@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-21",
+  "headline": "AI产品长期价值取决于系统整合与持续市场验证，智能体规模化应用须受隐私治理约束",
+  "items": [
+    {
+      "title": "The 2022–2026 AI Product Strategy Pillar Guide",
+      "summary": "随着客户需求和期望不断变化，AI 产品的市场契合度必须持续重新验证。选择 AI 模型时，应依据真实工作流、成本、安全性和准确性，而不只是基准测试分数。持久优势来自模型周边的整个系统，包括数据、工具和工作流整合。",
+      "url": "https://tomtunguz.com/guides/ai-product-strategy/",
+      "insight": "AI产品的长期商业价值取决于数据、工具与工作流的系统整合及持续市场验证，而非单一模型的基准成绩。"
+    },
+    {
+      "title": "16 KV Cache Compression Methods for Long-Context LLMs (2019–2026)",
+      "summary": "厘清哪些因素能节省 GPU 显存、哪些能加快解码，以及这一过程中会损失什么。",
+      "url": "https://www.turingpost.com/p/16-kv-cache-compression-methods",
+      "insight": "长上下文推理的显存与延迟优化可显著降低运行成本，但商业方案需明确压缩收益与准确性损失的权衡。"
+    },
+    {
+      "title": "告别长序列OOM与动态拖尾！浙大等将TTT引入前馈驾驶重建，提速5.9倍、跨数据集全面领跑",
+      "summary": "Local-to-Global时空解耦场景记忆与轻量级动态感知高斯建模",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081636&idx=3&sn=1c1add7e9f9d85e1ac79d2edf52d4889",
+      "insight": "驾驶重建技术若能在跨数据集场景中稳定实现提速与降显存，将直接改善自动驾驶项目的部署成本、交付效率与投资回报。"
+    },
+    {
+      "title": "#10. Your Agents Are Self-Improving. Is Your Company?",
+      "summary": "2026 年在组织学习方面带来的启示；Salesforce 的“自我感知企业”如何应对谷歌新推出的 30 天数据保留规则；以及我们在四月提出的一条建议，针对 2027 年作出的修订。",
+      "url": "https://www.turingpost.com/p/your-agents-are-self-improving-is-your-company",
+      "insight": "企业需要把智能体的自我改进转化为受隐私规则和治理机制约束的组织学习能力，才能在规模化应用中建立信任与效率优势。"
+    },
+    {
+      "title": "AI Industry Powers Through Nvidia Scandal Even as the Drama Heats Up",
+      "summary": "英伟达对华芯片销售面临日益增加的审查，但 AI 股票仍在这场争议中大涨。Mercor 遭遇网络攻击后引发客户担忧，同时还被指控与中国开展业务；该公司否认了相关指控。投资者继续支持 AI 和大型初创企业，受到业界……的鼓舞",
+      "url": "https://www.newcomer.co/p/ai-industry-powers-through-nvidia",
+      "insight": "资本对AI的热情可能掩盖地缘审查、网络安全和业务合规风险，企业与投资者将更重视具备供应链韧性、可信数据与安全治理能力的参与者。"
+    }
+  ]
+}
