@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-22",
+  "headline": "企业AI采购更重安全与开源定制，模型升级加剧性价比竞争",
+  "items": [
+    {
+      "title": "Security Saves SaaS?",
+      "summary": "AI 正在让网络攻击更加危险，也大幅推高了安全成本。这些成本可能抵消 AI 带来的部分节省，并促使企业放弃定制工具。封装式 AI 软件可能增长，因为其安全成本可由众多客户共同分摊。",
+      "url": "https://tomtunguz.com/security-saves-saas/",
+      "insight": "企业级AI采购将更看重安全总成本与风险分摊机制，具备统一防护、托管交付或安全成本可规模化摊薄的产品更有利于扩大渗透并提升客户粘性。"
+    },
+    {
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "summary": "Anthropic 今日发布了两款新模型，大概是圣诞节前的最后一批发布。Claude Sonnet 5.6 和 Claude Opus 5.6 的定价与前代产品相同，但能力似乎大幅升级。使用额度提高至两倍，并为 Anthropic 订阅者提供一次免费额度重置。",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "insight": "同价升级并扩大额度可降低企业试用和扩容门槛，推动模型调用量与订阅转化，但也会加剧同类模型的性价比竞争。"
+    },
+    {
+      "title": "Earendil",
+      "summary": "AI 编程工具正日益成为 indispensable，企业也希望拥有更多选择和控制权。Earendil 开发了 Pi，一款可由开发者和企业按需定制的开源编程智能体。USV 为 Earendil 提供支持，认为编程 AI 不应由少数公司掌控。",
+      "url": "https://www.usv.com/writing/earendil",
+      "insight": "可定制、可自托管的开源编程智能体为企业降低供应商锁定和治理风险，有望在敏感代码与多模型环境中形成差异化采购需求。"
+    },
+    {
+      "title": "Drug Discovery Startups Aim to Show How AI Can Save Lives. Expectations & Valuations Are Sky-High.",
+      "summary": "AI 初创公司称，其工具能让药物研发更快、更便宜，因而吸引了巨额投资和高估值。但专家表示，这些工具在现实世界中的效益仍未得到证实，实验室测试和临床试验仍不可或缺。这些公司最终必须研发出安全、有效的药物。",
+      "url": "https://www.newcomer.co/p/drug-discovery-startups-aim-to-show",
+      "insight": "AI药物研发企业的估值最终取决于能否把算法优势转化为临床价值和可批准管线，技术演示之外的里程碑将决定融资与商业化空间。"
+    },
+    {
+      "title": "T-RO | Haptic SLAM：让机器人在操作中感知世界，统一触觉感知、规划与控制",
+      "summary": "Haptic SLAM 把 SLAM 搬进了接触操作",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651081869&idx=3&sn=8e918c930931ecd219c0eade39d51105",
+      "insight": "将触觉感知纳入机器人规划和控制有望提升精密操作、装配及服务机器人场景的可靠性，并拓展原本依赖视觉方案的工业自动化市场。"
+    }
+  ]
+}
