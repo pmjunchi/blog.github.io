@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-23",
+  "headline": "AI商业化既需评测与授权配套，也更凸显信任人才的长期价值",
+  "items": [
+    {
+      "title": "让生图系统学会「用对参考」：LongBanana用4670项检查，拆解多图生成的错误",
+      "summary": "AI已经很会画图了，但真的会看参考图吗？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651082263&idx=3&sn=a37c020b23069b97a9237a15ac8418b4",
+      "insight": "多图生成能否商用取决于参考图是否被真正用对，将错误拆解为可量化检查项后，模型一致性评测与自动纠错有望成为生图工具链的新增付费能力，帮助企业降低人工调参与试错成本。"
+    },
+    {
+      "title": "The Durability Premium: What can only be cultivated, not generated?",
+      "summary": "随着人工智能让数字内容易于复制，人类创作的原创性将变得更有价值。信任、人才、社群、声誉和文化都需要时间积累，无法凭空生成。培育这些品质的个人和企业能够创造持久价值。",
+      "url": "https://www.implications.com/p/the-durability-premium-what-can-only",
+      "insight": "在AI内容更易被复制的背景下，企业真正稀缺的资产是信任、人才与声誉等需长期沉淀的品质，围绕这些品质经营用户关系与品牌叙事，才可能获得难以被复制的溢价与抗替代性。"
+    },
+    {
+      "title": "Sergey Levine – Will we unlock general-purpose robotics in 2027?",
+      "summary": "机器人仍需更多现实世界经验，才能学会灵活技能。谢尔盖·莱文认为，人工智能可以帮助机器人快速学习并完成多种不同任务。早期机器人可能会先用于高价值的工业工作，之后才会在家庭中普及。",
+      "url": "https://www.dwarkesh.com/p/sergey-levine-2",
+      "insight": "机器人商业化更可能先从回报可测算的工业场景切入，家庭通用场景仍受现实经验与可靠性约束，企业提前布局行业数据、仿真训练与交付能力有助于抢占先发渠道与定价权。"
+    },
+    {
+      "title": "Why AI is creating a boom of new artists | Inside the next creator economy",
+      "summary": "Suno 的人工智能音乐工具让更多人能够创作音乐。其产品主管 discusses 音乐版权以及该公司如何与大型唱片公司合作。他还解释了人工智能如何改变产品团队，并助力创意产品发展。",
+      "url": "https://www.lennysnewsletter.com/p/why-ai-is-creating-a-boom-of-new",
+      "insight": "AI音乐在扩大创作者规模的同时，把商业博弈的重心移到版权授权与分成机制，与唱片公司能否形成可持续的授权合作，是平台规模化变现的关键。"
+    },
+    {
+      "title": "India’s Startup Ecosystem Faces a Crisis of Confidence as the US AI Boom Beckons",
+      "summary": "随着创始人和投资者将印度创业生态与快速发展的美国人工智能行业相提并论，印度创业界的信心正在减弱。许多人担心印度缺乏有雄心的深科技公司和良好的商业机会。一些人正转向硅谷，另一些人则质疑是否应留在印度。",
+      "url": "https://www.newcomer.co/p/indias-startup-ecosystem-faces-a",
+      "insight": "人才与资本向美国AI集群流动，意味着印度本土创业机会面临虹吸风险，其生态要修复信心，除资金与算力外还需在面向新兴市场的AI应用等差异化方向上跑出可复制的商业案例。"
+    }
+  ]
+}
