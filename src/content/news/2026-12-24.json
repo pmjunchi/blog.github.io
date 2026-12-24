@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-24",
+  "headline": "国产AI推理框架提升吞吐，具身智能经验迁移方案开源",
+  "items": [
+    {
+      "title": "Your Ultimate Guide to AI Agent Harnesses",
+      "summary": "2026 年回顾、实用指南，以及 2027 年的发展方向。另附可打印小册子",
+      "url": "https://www.turingpost.com/p/state-of-ai-agent-harnesses-2026",
+      "insight": "一套覆盖行业复盘、实操方法与趋势预测的可打印指南，可被包装为开发者培训、咨询或内容产品，形成持续更新的专业品牌入口。"
+    },
+    {
+      "title": "超越DeepInfer！生产实测吞吐提升26.2%，智子芯元开源DeepSeek × 昇腾950DT推理方案",
+      "summary": "同样的芯片运行同一个大模型，推理框架能让性能相差多少？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651082444&idx=1&sn=4be6e683a50e7ccef37051740c871d88",
+      "insight": "以同芯片、同模型的生产吞吐对比展示框架价值并开源方案，可增强国产算力生态的选型说服力，降低客户迁移与部署决策成本。"
+    },
+    {
+      "title": "让人类经验成为灵巧手的训练教材：清华、生数科技推出DexWAM",
+      "summary": "模型权重与后训练代码已公开",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651082444&idx=3&sn=182b3e35393a3ddcdd4e0d89f9a177b4",
+      "insight": "公开模型权重与后训练代码，使DexWAM的经验迁移方法具备复现和二次开发条件，有望降低灵巧手项目研发门槛并扩大具身智能生态的协作价值。"
+    },
+    {
+      "title": "6 of my 50 startups made $100,000+",
+      "summary": "Marc Lou 在年终复盘中称，50个创业项目里有6个收入超过10万美元；其 DataFast 统计中，移动端占流量72%，ChatGPT 引荐关联的付费金额为82.1万美元，黑色星期五收入约为网购星期一的2.9倍。",
+      "url": "https://marclou.com/p/6-of-my-50-startups-made-100-000",
+      "insight": "从少数高收入创业项目中拆解移动端流量和AI获客的贡献，可帮助团队识别高回报渠道，把一次性爆款转化为可复制的商业化流程。"
+    },
+    {
+      "title": "Everyone vibecodes their own games but nobody really plays them",
+      "summary": "我不断看到如今每个人都在用氛围编程制作自己的游戏，这很好。但实际上也没人在玩彼此的游戏，或者只玩一小会儿。这其中有太多……",
+      "url": "https://levels.io/vibecoded-games-nobody-really-plays",
+      "insight": "当创作供给增长快于玩家注意力时，氛围编程的商业瓶颈可能从开发转向分发与留存，围绕试玩发现、流量聚合和持续运营的工具更可能获得付费需求。"
+    }
+  ]
+}
