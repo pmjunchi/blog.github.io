@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-27",
+  "headline": "今日聚焦AI Agent操作系统与机器人低数据泛化、指令跟随",
+  "items": [
+    {
+      "title": "AI Agent有自己的操作系统了，连屏幕都能按需生成",
+      "summary": "闲置电脑也能为 AI 上岗。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083275&idx=2&sn=a1d0fb704b563858a13c05ad5c284fe1",
+      "insight": "AI Agent操作系统与按需生成屏幕若能规模化落地，可将闲置算力转化为低成本执行资源，降低企业自动化部署门槛并扩大软件分发入口。"
+    },
+    {
+      "title": "只用20小时机器人数据，就能完成未见任务的泛化以及细粒度的指令跟随？字节跳动Seed、清华等提出VTA",
+      "summary": "通用基础模型已经能从画面和指令中判断接下来该做什么，这部分能力要不要在机器人身上再专门学一遍？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083275&idx=3&sn=bf06d80d3ec0b5dbb4dd6f37e858939f",
+      "insight": "若20小时数据训练出的跨任务泛化与指令跟随能力可复现，将显著压缩机器人模型的数据采集和适配周期成本，加快具身智能场景验证与商业化。"
+    },
+    {
+      "title": "冲进全球第一梯队的元宝搜索，到底有多能打？",
+      "summary": "机器之心实测，元宝搜索用起来不烧心",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083275&idx=1&sn=abc970f08b5d525d0cf927d16f13dc81",
+      "insight": "元宝搜索若以易用性进入全球第一梯队，竞争焦点将更多转向用户体验和用户留存，并强化其在流量分发、内容合作及搜索服务变现方面的价值。"
+    },
+    {
+      "title": "The Best AI Research Papers of 2026",
+      "summary": "And a few things we only found out because we asked the authors + the map of the year’s research",
+      "url": "https://www.turingpost.com/p/best-ai-research-papers-2026",
+      "insight": "年度论文筛选、作者解读与研究地图可降低企业获取前沿技术情报的成本，并具备转化为订阅、研发咨询及技术选型服务的商业潜力。"
+    }
+  ]
+}
