@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-28",
+  "headline": "小数据泛化与统一动作接口正降低具身智能训练和改造成本",
+  "items": [
+    {
+      "title": "一条Rollout就够了，多模态OPD提速11.5倍，性能反超在线蒸馏",
+      "summary": "代码和复现脚本都已经放在 GitHub 上了",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083424&idx=3&sn=78741c8e9f0a21790eb02b57231c6d6d",
+      "insight": "开源代码与复现脚本降低了企业验证和二次开发门槛，而效率优势有望进一步压缩多模态模型训练的算力成本、缩短产品迭代周期。"
+    },
+    {
+      "title": "只用20小时机器人数据，就能完成未见任务的泛化以及细粒度的指令跟随？字节跳动Seed、清华等提出VTA",
+      "summary": "通用基础模型已经能从画面和指令中判断接下来该做什么，这部分能力要不要在机器人身上再专门学一遍？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083275&idx=3&sn=bf06d80d3ec0b5dbb4dd6f37e858939f",
+      "insight": "小规模机器人数据若能稳定迁移至未见任务，可显著减少企业逐场景采集数据和单独训练的开销，加速具身智能在制造、仓储等场景的试点。"
+    },
+    {
+      "title": "仅用开源数据打穿具身预训练，潜界开源Versal，给Agent一双听话的「手」",
+      "summary": "一个连接物理世界的通用动作接口。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083111&idx=1&sn=9a4f99eed8d2ac62d4711199560d7d8b",
+      "insight": "统一动作接口能够降低机器人接入不同模型与数据的改造成本，扩大开源生态的复用价值，并减少产业链重复开发。"
+    },
+    {
+      "title": "从密集特征到紧凑隐空间，中科院、国防科大联合提出60Hz实时世界动作模型CoLa-WAM",
+      "summary": "0.5B模型实现60Hz实时推理",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083111&idx=3&sn=fa9090d260c954563693543a4dc86a88",
+      "insight": "小参数模型与实时推理的组合有望降低边缘侧算力、功耗和网络依赖，使实时控制技术具备规模化部署的经济可行性。"
+    },
+    {
+      "title": "AI Agent有自己的操作系统了，连屏幕都能按需生成",
+      "summary": "闲置电脑也能为 AI 上岗。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083275&idx=2&sn=a1d0fb704b563858a13c05ad5c284fe1",
+      "insight": "将闲置电脑转化为按需调度的Agent执行节点，可提升存量硬件利用率，并以较低弹性成本扩展企业自动化任务的执行能力。"
+    }
+  ]
+}
