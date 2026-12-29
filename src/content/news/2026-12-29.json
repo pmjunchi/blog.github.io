@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-29",
+  "headline": "物理AI探索统一基础模型跨领域复用，AI编程聚焦多角色协同与智能体任务分工",
+  "items": [
+    {
+      "title": "物理AI该Scale什么？通吃12大领域，物理仿真的「大一统」来了？",
+      "summary": "让芯片、赛车、飞机乃至机器人等领域，共享同一个物理基础模型",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083571&idx=1&sn=1394f152ea9e58c58045111ed8c216d8",
+      "insight": "若统一物理基础模型能跨芯片、交通与机器人复用，其商业价值将体现为减少各行业仿真研发和验证成本，并形成模型授权、算力及数据服务收入。"
+    },
+    {
+      "title": "Inside Loom’s AI playbook: Codex, Cursor, and tiny teams",
+      "summary": "Loom’s team rebuilt its Mac app from scratch in just six weeks using AI tools. Designers and product managers also helped write and ship code. The team shares practical lessons on teamwork, debugging, and using AI.",
+      "url": "https://www.lennysnewsletter.com/p/inside-looms-ai-playbook-codex-cursor",
+      "insight": "Loom的实践表明，AI带来的核心杠杆不只是加速编码，而是让产品、设计和研发角色共享交付责任，从而以更小团队缩短产品上市周期。"
+    },
+    {
+      "title": "Agent越多，写代码反而越差？CoCoder找到更优分工方式",
+      "summary": "比 Agent Teams更快、更省",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083571&idx=3&sn=70ac0fb9ab7fc9fdf0835663a8796053",
+      "insight": "企业对多Agent方案的采购重点应从数量转向任务分工、协同效率和单位产出，因为更优编排可直接降低算力消耗、返工成本与上线周期。"
+    },
+    {
+      "title": "154字节就能做一个AI模型？仅三行代码，准确率高达95%",
+      "summary": "百字节级 AI，纪录还在刷新",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083571&idx=2&sn=0212da10d05c090cd16471df3fc5cebf",
+      "insight": "模型体积降至百字节级若能在目标场景稳定复现精度，将显著降低端侧部署的存储、算力和运维门槛，为嵌入式与边缘AI打开规模化商用空间。"
+    },
+    {
+      "title": "2026 YEAR IN REVIEW: Top Newcomer Scoops & Insights From an Epic Year in Venture Capital",
+      "summary": "Tech dominated 2026, with huge IPOs, major acquisitions, and Anthropic’s rise. Newcomer revealed venture funds’ returns and tracked shifting investor confidence. Its stories also showed who profited from big exits and explored influential people in tech.",
+      "url": "https://www.newcomer.co/p/2026-year-in-review-top-newcomer",
+      "insight": "若头部IPO与大型并购继续主导科技类风险投资的退出回报，基金将更需要通过布局早期项目来分散集中退出风险。"
+    }
+  ]
+}
