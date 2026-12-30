@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-30",
+  "headline": "AI应用竞争转向生态入口与投入回报",
+  "items": [
+    {
+      "title": "告别Xcode？OpenAI在iPhone上接管你的App开发！",
+      "summary": "打破苹果开发生态的一步",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083806&idx=2&sn=be6bfae148469abcfbe0281297f2284f",
+      "insight": "若自然语言开发真正打通iPhone端，移动应用开发将从专业工程师工具扩展大众市场，AI平台有望争夺苹果生态入口价值，竞争焦点也将转向生成质量、上线合规与生态治理。"
+    },
+    {
+      "title": "600个模拟市场，11个大模型全员负分！SimMarketBench揭开AI商业决策的能力短板",
+      "summary": "头名Astra赢在「少亏钱」",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083806&idx=1&sn=47e4c3fd284214543e7122708906817c",
+      "insight": "AI商业决策产品的差异化机会不在承诺高收益，而在以风险调整后的回报、止损能力和资本保全建立客户信任，并催生面向企业决策审计与持续监控的服务。"
+    },
+    {
+      "title": "机器人需要每一步都「想象」未来吗？KIWI让世界模型带来的额外延迟减半",
+      "summary": "能否让机器人自己选择时机，把完整的预测留给关键动作？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083806&idx=3&sn=04be08062e6706ad0b8cb8d6b3e60942",
+      "insight": "机器人商业化的关键不仅是决策智能，还包括算力成本与实时响应之间的平衡；按需调用高成本预测有望提升可靠性、降低部署门槛并改善投资回收期。"
+    },
+    {
+      "title": "Top 10 Posts of 2026",
+      "summary": "The posts explore how AI is changing software, engineering, and sales. They show that efficient tools and strong workflows can cut costs and boost margins, even as computing gets more expensive. In 2027, success will depend on managing those costs and building durable businesses.",
+      "url": "https://tomtunguz.com/top-10-posts-2026/",
+      "insight": "企业评估AI项目应从单纯追求模型效果转向单位经济性与收入质量，将算力成本、流程重构、复购和利润改善纳入统一的投入回报框架。"
+    }
+  ]
+}
