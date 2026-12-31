@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-31",
+  "headline": "AI重塑企业软件采购与预算分配，开源视频模型降低开发者试验门槛",
+  "items": [
+    {
+      "title": "Shrink or Switch",
+      "summary": "Traditional software companies are losing customers and may shrink. AI spending is growing fast as businesses shift their budgets and add AI vendors. Software companies that fail to move into AI risk falling behind.",
+      "url": "https://tomtunguz.com/base-rates-for-ndr-in-2027/",
+      "insight": "AI正在重塑企业软件采购和预算分配，传统软件厂商可通过将AI能力嵌入现有产品并加速商业化来守住客户，否则可能面临持续流失与增长承压。"
+    },
+    {
+      "title": "3DGS后处理时代终结！浙大、ETH、微软联手，0.57秒照片直出可仿真3D网格，提速249倍",
+      "summary": "无需逐场景优化，TriSplat 将三维重建与仿真资产导出合为一步。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084024&idx=3&sn=28dc6df2bd85c1d2b63bd7b7e3a1c50b",
+      "insight": "将三维重建与仿真资产导出整合为一步，有助于降低三维内容生产的时间和算力成本，为游戏、AR/VR及数字孪生行业提供更具性价比的工具链。"
+    },
+    {
+      "title": "MAGI-2正式开源，全球开发者有了新的前沿视频模型",
+      "summary": "4800 亿参数、近 1 TB 权重。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084024&idx=1&sn=5ad4d020dd93269779be1b3c017ad01c",
+      "insight": "超大规模视频模型开源可降低开发者试验门槛并带动生态扩张，同时其高昂部署成本也为云端推理、模型服务和算力优化创造了商业空间。"
+    },
+    {
+      "title": "「为什么Anthropic是一家糟糕的公司？」一篇长文引爆开发者社区",
+      "summary": "开发者苦 Claude 久矣",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084024&idx=2&sn=0652620d8f201480522cc2fe2884a466",
+      "insight": "开发者对Claude的集中不满提示Anthropic应强化产品体验、定价透明度与服务稳定性，否则负面舆情可能转化为企业客户流失。"
+    }
+  ]
+}
