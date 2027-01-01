@@ -1,0 +1,18 @@
+{
+  "date": "2027-01-01",
+  "headline": "模型竞争聚焦算力效率与成本透明，文本机器人学习或挑战VLA并重塑软硬件价值分配",
+  "items": [
+    {
+      "title": "Grok 5 and River-1-Base",
+      "summary": "SpaceX 宣布了 Grok 5，这是一款使用 22 万块 GPU 训练的强大模型，但仍处于封闭测试阶段。由 xAI 联合创始人领导的 River 团队经过 60 天的构建，发布了开放权重的 River-1-Base 模型。两家实验室都分享了有关训练成本和算力的有用信息。",
+      "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+      "insight": "两家实验室同步披露训练成本与算力配置，表明模型竞争正从参数规模转向单位智能的算力效率与成本披露透明度，开放权重路线还可能迫使闭源模型以降价或生态让利守住份额。"
+    },
+    {
+      "title": "Meta蔡志鹏新作Robot Learning with Text（RoLT）：VLA时代正式结束",
+      "summary": "视觉语言模型在system-1机器人学习方面真的无法超越VLA吗？",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084414&idx=3&sn=c3379fb26a0dac258576adfc2a2a6291",
+      "insight": "若基于文本的机器人学习路线在系统级任务上追平或超越VLA，可能重排机器人基础模型、算力与传感器厂商的价值分配，并改变机器人厂商在软硬件栈上的采购与集成决策。"
+    }
+  ]
+}
