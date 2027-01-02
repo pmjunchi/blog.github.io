@@ -1,0 +1,18 @@
+{
+  "date": "2027-01-02",
+  "headline": "生成式AI正拓展至城市网络数据底座与数学猜想验证",
+  "items": [
+    {
+      "title": "Nature Scientific Data｜移动网络数据「求而不得」？清华、北邮团队基于生成式AI发布40城蜂窝网络数据集",
+      "summary": "大规模蜂窝网络合成数据集 MobileCN",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084494&idx=2&sn=1eab3b23e5feb8a6f2666ddca4fdcf44",
+      "insight": "生成式AI合成的40城蜂窝网络数据有望降低通信与城市研究的数据获取及隐私合规门槛，为网络优化、位置服务和城市规划产品提供可扩展的数据底座。"
+    },
+    {
+      "title": "OpenAI连发55篇论文，神秘AI挑战霍金赌局",
+      "summary": "半个世纪的猜想迎来新挑战。",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651084494&idx=1&sn=dfec2d4d5729363da11b5b1d6f98092a",
+      "insight": "OpenAI连发55篇论文并尝试用AI挑战长期数学猜想，释放出前沿模型加速假设验证与科研决策的潜力，企业可将其纳入研发提效和专利布局储备，但商业转化仍取决于成果可复现性与使用成本。"
+    }
+  ]
+}
